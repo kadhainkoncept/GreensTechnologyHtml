@@ -9498,5 +9498,91 @@
       }
     });
   </script>
+  <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
+  <style>
+    .fv-bad, .fv-bad:focus { border-color: #D93025 !important; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12) !important; }
+    .fv-msg { display: block; margin: 4px 2px 2px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #C5221F; text-align: left; }
+  </style>
+  <script>
+    (function () {
+      const NAME = /^[A-Za-z][A-Za-z .']*[A-Za-z.]$/;
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+      const kindOf = el => {
+        if (el.tagName === 'SELECT') return 'select';
+        if (el.type === 'tel') return 'phone';
+        if (el.type === 'email') return 'email';
+        if (el.tagName === 'INPUT' && (el.type === 'text' || !el.getAttribute('type')) &&
+            /name/i.test([el.name, el.placeholder, el.getAttribute('aria-label')].join(' '))) return 'name';
+        return '';
+      };
+      const message = el => {
+        const k = el.dataset.fv, v = el.value.trim(), need = el.required;
+        if (k === 'name') {
+          if (!v) return need ? 'Please enter your name.' : '';
+          if (v.replace(/[^A-Za-z]/g, '').length < 2 || !NAME.test(v)) return 'Name can contain letters and spaces only.';
+        }
+        if (k === 'phone') {
+          if (!v) return need ? 'Please enter your 10-digit mobile number.' : '';
+          if (!/^[6-9][0-9]{9}$/.test(v)) return v.length < 10 ? 'Mobile number must have 10 digits.' : 'Enter a valid mobile number starting with 6, 7, 8 or 9.';
+        }
+        if (k === 'email') {
+          if (!v) return need ? 'Please enter your email address.' : '';
+          if (!EMAIL.test(v)) return 'Please enter a valid email address, like name@example.com.';
+        }
+        if (k === 'select' && need && !el.value) return 'Please choose an option.';
+        return '';
+      };
+      const show = (el, msg) => {
+        let m = el.nextElementSibling && el.nextElementSibling.classList.contains('fv-msg') ? el.nextElementSibling : null;
+        el.classList.toggle('fv-bad', !!msg);
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) {
+          if (!m) { m = document.createElement('small'); m.className = 'fv-msg'; m.id = 'fv' + Math.random().toString(36).slice(2, 8); m.setAttribute('role', 'alert'); el.after(m); el.setAttribute('aria-describedby', m.id); }
+          m.textContent = msg;
+        } else if (m) { m.remove(); el.removeAttribute('aria-describedby'); }
+      };
+      const check = el => { const msg = message(el); el.setCustomValidity(msg); return msg; };
+      function enhance(el) {
+        if (el.dataset.fv !== undefined || !el.form) return;
+        const k = kindOf(el); if (!k) return;
+        el.dataset.fv = k;
+        if (k === 'name') { el.setAttribute('autocomplete', 'name'); el.setAttribute('maxlength', '50'); }
+        if (k === 'phone') { el.setAttribute('inputmode', 'numeric'); el.setAttribute('autocomplete', 'tel-national'); el.setAttribute('maxlength', '15'); }
+        if (k === 'email') { el.setAttribute('autocomplete', 'email'); el.setAttribute('autocapitalize', 'off'); el.setAttribute('spellcheck', 'false'); }
+        el.addEventListener('input', () => {
+          if (k === 'name') { const c = el.value.replace(/[^A-Za-z .']/g, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' '); if (c !== el.value) el.value = c; }
+          if (k === 'phone') {
+            // a typed or pasted +91 country code and a leading 0 are dropped, leaving the 10-digit number
+            if (/^\s*\+/.test(el.value)) el.dataset.cc = '1';
+            let d = el.value.replace(/\D/g, '');
+            if (el.dataset.cc && d.startsWith('91')) { d = d.slice(2); delete el.dataset.cc; }
+            else if (el.dataset.cc && d.length >= 2) delete el.dataset.cc;
+            if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+            d = d.replace(/^0+/, '').slice(0, 10); if (d !== el.value) el.value = d;
+          }
+          if (k === 'email') { const c = el.value.replace(/\s/g, ''); if (c !== el.value) el.value = c; }
+          const msg = check(el);
+          if (el.classList.contains('fv-bad')) show(el, msg);
+        });
+        el.addEventListener('change', () => { if (k === 'select') show(el, check(el)); });
+        el.addEventListener('blur', () => { if (el.value.trim()) show(el, check(el)); });
+        // our message under the field replaces the browser's pop-up bubble
+        el.addEventListener('invalid', e => { e.preventDefault(); show(el, check(el)); });
+        check(el);
+      }
+      const scan = root => root.querySelectorAll && root.querySelectorAll('form input, form select').forEach(enhance);
+      // the first invalid field gets focus when a form is submitted
+      document.addEventListener('submit', e => {
+        const f = e.target; if (!(f instanceof HTMLFormElement)) return;
+        const fields = [...f.querySelectorAll('[data-fv]')];
+        fields.forEach(el => show(el, check(el)));
+        const first = fields.find(el => el.validationMessage);
+        if (first) { e.preventDefault(); e.stopImmediatePropagation(); first.focus(); }
+      }, true);
+      scan(document);
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { scan(n); if (n.matches && n.matches('input, select')) enhance(n); } })))
+        .observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 </body>
 </html>
