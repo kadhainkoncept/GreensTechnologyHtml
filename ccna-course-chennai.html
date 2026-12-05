@@ -5481,6 +5481,104 @@
       .pap-actions .btn { flex: none; width: 100%; }
     }
 
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
   </style>
 </head>
 <body>
@@ -6662,387 +6760,66 @@
         <div class="section-header">
           <h2 class="section-title">Course Curriculum 2026 - One Course. A Clear Sequence.</h2>
           <p class="section-subtitle">
-            <strong>Master Networking from Fundamentals to Automation:</strong> the training is designed around practical, real-time scenarios that match what network teams actually run in production. We build your skills from first cable to network automation.
+            <strong>Master Networking from Fundamentals to Automation:</strong> the training is designed around practical, real-time scenarios that match what network teams actually run in production. We build your skills from first cable to network automation, in 16 modules. Open the course content and click any PDF to read it.
           </p>
         </div>
 
-        <div class="curriculum-exam-label">CCNA 200-301</div>
-
-        <div class="modules-accordion track-accordion">
-          <div class="accordion-item active">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">01</span>
-                <span class="track-module-head">
-                  <span>Networking Devices and Topologies</span>
+        <div class="phase-accordion pdf-accordion">
+            <div class="phase-item active">
+              <button class="phase-header" onclick="togglePhase(this)">
+                <span class="phase-header-left">
+                  <span class="track-phase-label">CCNA 200-301</span>
+                  <span>Course Content &middot; 16 Modules</span>
+                  <span class="pdf-count">3 PDFs</span>
                 </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Routers, Layer 2 and Layer 3 switches</li>
-                    <li>Next-generation firewalls and IPS</li>
-                    <li>Access points and controllers (Cisco DNA Center and WLC)</li>
-                    <li>Endpoints, servers and Power over Ethernet (PoE)</li>
-                    <li>Two-tier and three-tier campus architectures</li>
-                    <li>Spine-leaf data center architecture</li>
-                    <li>WAN and small office / home office (SOHO) designs</li>
-                    <li>On-premise and cloud deployments</li>
-                  </ul>
+                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+              </button>
+              <div class="phase-body">
+                <div class="modules-accordion track-accordion pdf-rows">
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/CCNA/ccna-network-fundamentals-and-switching.pdf" data-pdf-title="Network Fundamentals and Switching" data-pdf-track="CCNA 200-301" onclick="openPdf(this)">
+                      <div class="accordion-header-left">
+                        <span class="module-num">01</span>
+                        <span class="track-module-head">
+                          <span>Network Fundamentals and Switching</span>
+                          <span class="track-module-meta"><span>Modules 01&ndash;08 &middot; PDF &middot; 2 pages</span></span>
+                        </span>
+                      </div>
+                      <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+                    </button>
+                  </div>
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/CCNA/ccna-ip-connectivity-and-ip-services.pdf" data-pdf-title="IP Connectivity and IP Services" data-pdf-track="CCNA 200-301" onclick="openPdf(this)">
+                      <div class="accordion-header-left">
+                        <span class="module-num">02</span>
+                        <span class="track-module-head">
+                          <span>IP Connectivity and IP Services</span>
+                          <span class="track-module-meta"><span>Modules 09&ndash;13 &middot; PDF &middot; 1 page</span></span>
+                        </span>
+                      </div>
+                      <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+                    </button>
+                  </div>
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/CCNA/ccna-security-and-automation.pdf" data-pdf-title="Security and Automation" data-pdf-track="CCNA 200-301" onclick="openPdf(this)">
+                      <div class="accordion-header-left">
+                        <span class="module-num">03</span>
+                        <span class="track-module-head">
+                          <span>Security and Automation</span>
+                          <span class="track-module-meta"><span>Modules 14&ndash;16 &middot; PDF &middot; 1 page</span></span>
+                        </span>
+                      </div>
+                      <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">02</span>
-                <span class="track-module-head">
-                  <span>Cabling, Interfaces and Ethernet</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Single-mode fiber, multimode fiber and copper cabling</li>
-                    <li>Ethernet connections: shared media and point-to-point</li>
-                    <li>Cable categories, connectors (RJ-45, LC, SC) and termination</li>
-                    <li>Finding and fixing interface issues: collisions, errors, duplex and speed mismatches</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">03</span>
-                <span class="track-module-head">
-                  <span>OSI, TCP/IP and Transport Protocols</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>The OSI model and how its layers relate to networking</li>
-                    <li>The TCP/IP model and encapsulation</li>
-                    <li>Common application protocols and port numbers (FTP, TFTP, SMTP, DNS, SNMP)</li>
-                    <li>TCP versus UDP: reliability, handshake, windowing and when each is used</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">04</span>
-                <span class="track-module-head">
-                  <span>IPv4 Addressing and Subnetting</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Network ID, host ID and subnet masks</li>
-                    <li>Private and public IPv4 addresses</li>
-                    <li>Subnetting with VLSM and CIDR</li>
-                    <li>Supernetting and route summarization</li>
-                    <li>Verifying IP settings on Windows, Mac and Linux clients</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">05</span>
-                <span class="track-module-head">
-                  <span>IPv6 Addressing</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>IPv6 address format and prefixes</li>
-                    <li>Global unicast, unique local and link-local addresses</li>
-                    <li>Anycast and multicast addresses</li>
-                    <li>Modified EUI-64 addressing</li>
-                    <li>IPv4 to IPv6 transition basics</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">06</span>
-                <span class="track-module-head">
-                  <span>Switching, VLANs and Trunking</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>MAC learning, aging, frame switching and flooding</li>
-                    <li>The MAC address table</li>
-                    <li>VLANs, access ports (data and voice) and the default VLAN</li>
-                    <li>Inter-VLAN routing: router on a stick and Layer 3 switching</li>
-                    <li>Trunk ports, 802.1Q tagging and the native VLAN</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">07</span>
-                <span class="track-module-head">
-                  <span>Spanning Tree and EtherChannel</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Rapid PVST+ operations: root bridge, root ports and port states</li>
-                    <li>PortFast</li>
-                    <li>BPDU guard, BPDU filter, root guard and loop guard</li>
-                    <li>EtherChannel with LACP (Layer 2 and Layer 3)</li>
-                    <li>Layer 2 discovery: Cisco Discovery Protocol and LLDP</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">08</span>
-                <span class="track-module-head">
-                  <span>Wireless Networking</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Wireless principles: non-overlapping channels, SSID, RF and encryption</li>
-                    <li>Cisco wireless architectures and access point modes</li>
-                    <li>Connecting APs and the wireless LAN controller (access/trunk ports, LAG)</li>
-                    <li>WLAN creation in the controller GUI: security settings, QoS profiles and advanced settings</li>
-                    <li>Wireless security protocols: WPA, WPA2 and WPA3</li>
-                    <li>Configuring a WLAN with WPA2 PSK</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">09</span>
-                <span class="track-module-head">
-                  <span>Routing Fundamentals and Static Routing</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Routing table components: prefix, mask, next hop, administrative distance and metric</li>
-                    <li>How a router makes a forwarding decision (longest prefix match)</li>
-                    <li>Gateway of last resort</li>
-                    <li>IPv4 and IPv6 static routes: network, host and default routes</li>
-                    <li>Floating static routes</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">10</span>
-                <span class="track-module-head">
-                  <span>OSPF Single Area</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Link-state routing concepts</li>
-                    <li>OSPF neighbor adjacencies</li>
-                    <li>Point-to-point and broadcast network types</li>
-                    <li>DR/BDR selection</li>
-                    <li>Router ID</li>
-                    <li>Single-area OSPFv2 configuration and verification</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">11</span>
-                <span class="track-module-head">
-                  <span>First Hop Redundancy</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Why default gateways need redundancy</li>
-                    <li>FHRP purpose, functions and concepts</li>
-                    <li>HSRP, VRRP and GLBP overview</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">12</span>
-                <span class="track-module-head">
-                  <span>NAT, DHCP, DNS and Network Services</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Inside source NAT with static entries and pools</li>
-                    <li>NTP in client and server mode</li>
-                    <li>The role of DHCP and DNS in the network</li>
-                    <li>DHCP client and relay configuration</li>
-                    <li>SNMP in network operations</li>
-                    <li>Syslog features, facilities and levels</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">13</span>
-                <span class="track-module-head">
-                  <span>QoS, Device Access and Virtualization</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>QoS per-hop behavior: classification, marking, queuing, congestion management, policing and shaping</li>
-                    <li>Remote device access with SSH</li>
-                    <li>Management access options: Telnet, HTTP/HTTPS, console, TACACS+/RADIUS and cloud managed</li>
-                    <li>TFTP and FTP in the network</li>
-                    <li>Virtualization fundamentals: server virtualization, containers and VRFs</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">14</span>
-                <span class="track-module-head">
-                  <span>Security Fundamentals, VPNs and ACLs</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>Key security concepts: threats, vulnerabilities, exploits and mitigation</li>
-                    <li>Security program elements: user awareness, training and physical access control</li>
-                    <li>Device access control with local passwords</li>
-                    <li>Password policies: complexity, multifactor authentication, certificates and biometrics</li>
-                    <li>Authentication, authorization and accounting (AAA)</li>
-                    <li>IPsec remote-access and site-to-site VPNs</li>
-                    <li>Standard, extended and named access control lists</li>
-                    <li>Layer 2 security: port security, DHCP snooping and dynamic ARP inspection</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <div class="accordion-header-left">
-                <span class="module-num">15</span>
-                <span class="track-module-head">
-                  <span>Network Automation and Programmability</span>
-                </span>
-              </div>
-              <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-            </button>
-            <div class="accordion-body">
-              <div class="track-groups">
-                <div class="track-group wide">
-                  <ul>
-                    <li>How automation changes network management</li>
-                    <li>Traditional networks versus controller-based networking</li>
-                    <li>Software-defined architecture: overlay, underlay, fabric, control plane and data plane</li>
-                    <li>Northbound and southbound APIs</li>
-                    <li>AI (generative and predictive) and machine learning in network operations</li>
-                    <li>REST APIs: authentication, CRUD, HTTP verbs and data encoding</li>
-                    <li>Configuration management with Ansible and Terraform</li>
-                    <li>JSON data components</li>
-                    <li>Beyond the exam (job-skill depth): writing Python scripts and Ansible playbooks for network devices</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Curriculum CTAs -->
         <div class="curriculum-cta-box">
-          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/ccna-syllabus.pdf" download="Greens-Technologies-CCNA-Syllabus.pdf">
+          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/CCNA/ccna-course-syllabus.pdf" download="Greens-Technologies-CCNA-Syllabus.pdf">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download CCNA Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
@@ -7060,88 +6837,42 @@
         <div class="section-header">
           <h2 class="section-title">Build a Real Networking Portfolio</h2>
           <p class="section-subtitle">
-            Capstone projects that connect every skill in the course to a real network scenario. The project mix can vary by batch to reflect the latest industry demands.
+            Capstone projects that connect every skill in the course to a real network scenario. Open the project PDF to read the full briefing for each one. The project mix can vary by batch to reflect the latest industry demands.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 01</span>
-            <h3 class="project-title">1. Enterprise Branch Network on Cisco</h3>
-            <div class="project-platform">Platform: Cisco routers &amp; switches (lab or simulator)</div>
-            <p class="project-desc">
-              Design and build a multi-VLAN branch network from scratch. Configure inter-VLAN routing, single-area OSPF, DHCP and NAT for internet access, secure it with ACLs, port security and SSH, and add gateway redundancy with HSRP. Verify everything with show and debug commands.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">VLAN</span>
-              <span class="project-tag-pill">OSPF</span>
-              <span class="project-tag-pill">HSRP</span>
-              <span class="project-tag-pill">ACL</span>
-              <span class="project-tag-pill">NAT</span>
-            </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 02</span>
-            <h3 class="project-title">2. Network Automation with Python &amp; Ansible</h3>
-            <div class="project-platform">Platform: Python, REST APIs &amp; Ansible</div>
-            <p class="project-desc">
-              Automate day-to-day network operations across routers and switches. Write Python scripts to retrieve and parse device configurations, interact with a REST API, monitor devices with SNMP and Syslog, and push configuration changes with Ansible playbooks.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Python</span>
-              <span class="project-tag-pill">REST API</span>
-              <span class="project-tag-pill">Ansible</span>
-              <span class="project-tag-pill">SNMP</span>
-              <span class="project-tag-pill">Syslog</span>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 03</span>
-            <h3 class="project-title">3. Secure Campus Wireless Network</h3>
-            <div class="project-platform">Platform: Cisco Wireless LAN Controller &amp; access points</div>
-            <p class="project-desc">
-              Build a wireless network for a campus or office. Create WLANs on the controller, map each SSID to its own VLAN, secure the network with WPA2 PSK and WPA3, connect access points over trunk ports, and verify client connectivity, addressing with DHCP and protection with port security.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">WLC</span>
-              <span class="project-tag-pill">WPA2 / WPA3</span>
-              <span class="project-tag-pill">VLAN</span>
-              <span class="project-tag-pill">DHCP</span>
-              <span class="project-tag-pill">Port Security</span>
-            </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 04</span>
-            <h3 class="project-title">4. Site-to-Site VPN &amp; Network Hardening</h3>
-            <div class="project-platform">Platform: Cisco routers with IPsec (lab or simulator)</div>
-            <p class="project-desc">
-              Connect two office networks over the internet with an IPsec site-to-site VPN. Harden every device with local passwords, AAA and SSH, filter traffic with extended ACLs, and protect the LAN with DHCP snooping and dynamic ARP inspection. Monitor the whole setup with Syslog and SNMP.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">IPsec VPN</span>
-              <span class="project-tag-pill">AAA</span>
-              <span class="project-tag-pill">ACL</span>
-              <span class="project-tag-pill">SSH</span>
-              <span class="project-tag-pill">DHCP Snooping</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list single">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/CCNA/ccna-real-time-projects.pdf" data-pdf-title="CCNA Real-Time Projects" data-pdf-track="CCNA 200-301" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Cisco Lab &amp; Simulator</span>
+                  <span class="project-pdf-title">CCNA Real-Time Projects</span>
+                </span>
+              </span>
+              <ul class="project-pdf-names">
+                <li><b>01</b><span>Enterprise Branch Network on Cisco<small>VLANs, OSPF, DHCP, NAT, ACLs &amp; HSRP</small></span></li>
+                <li><b>02</b><span>Network Automation with Python &amp; Ansible<small>Python, REST APIs, JSON, SNMP, Syslog &amp; Ansible</small></span></li>
+                <li><b>03</b><span>Secure Campus Wireless Network<small>Cisco WLC, access points, WPA2 / WPA3 &amp; VLANs</small></span></li>
+                <li><b>04</b><span>Site-to-Site VPN &amp; Network Hardening<small>IPsec VPN, AAA, ACLs, DHCP snooping &amp; DAI</small></span></li>
+              </ul>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 4 real-time projects</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
-          <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
+          <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></div>
           <p>
-            <strong>Your portfolio tells the story:</strong> In technical interviews, show your network topology diagrams, device configurations, verification outputs and automation scripts. Clearly explain the business need and your design choices to stand out from other candidates.
+            <strong>Download the Sample Resume:</strong> See how a CCNA-certified Network Engineer&rsquo;s resume presents routing and switching, network services, security, wireless and project experience. Use it as a reference and replace every detail with your own.
           </p>
-          <button class="btn btn-accent btn-sm" onclick="openLeadModal('Portfolio Review Request')">
-            Review Sample Portfolio
-          </button>
+          <a class="btn btn-accent btn-sm" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/CCNA/ccna-sample-resume.pdf" download="Greens-Technologies-CCNA-Network-Engineer-Sample-Resume.pdf" onclick="directDownload(event)">
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Download Sample Resume
+          </a>
         </div>
       </div>
     </section>
@@ -8549,6 +8280,9 @@
       item.parentElement.querySelectorAll(':scope > .phase-item').forEach(el => el.classList.remove('active'));
       if (!wasActive) {
         item.classList.add('active');
+        if (item.closest('.pdf-accordion') && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          gsap.fromTo(item.querySelectorAll('.pdf-row'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .35, stagger: .05, ease: 'power2.out', clearProps: 'all' });
+        }
       }
     }
 
@@ -8561,7 +8295,7 @@
     // Chat assistant: canned answers from this page; typed questions are emailed to an advisor
     const CHAT_TOPICS = {
       'Upcoming batches': 'New batches start every Monday and Friday. Weekday slots run between 6:00 AM and 8:30 PM, and weekend batches are also available, in classroom or online live. <a href="#batches" onclick="toggleChat(false)">See batch timings</a>',
-      'Course curriculum': 'The course follows the Cisco CCNA 200-301 syllabus in 15 modules, from networking devices and subnetting to routing, security and network automation. <a href="#curriculum" onclick="toggleChat(false)">View the curriculum</a>',
+      'Course curriculum': 'The course follows the Cisco CCNA 200-301 syllabus in 16 modules, ending with troubleshooting labs and timed mock exams, from networking devices and subnetting to routing, security and network automation. <a href="#curriculum" onclick="toggleChat(false)">View the curriculum</a>',
       'Placement support': 'Our placement cell helps with resume preparation, mock interviews and interview coordination, through 500+ hiring partners. <a href="#placements" onclick="toggleChat(false)">See placement details</a>',
       'Course fees': 'Fees depend on the track and batch you choose. Share your details and an advisor will send you the current fees and offers. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Course Fee Details\')">Get fee details</a>',
       'Book a free demo': 'Great! Fill in your name, mobile number and email and we will confirm your free demo class. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Book a Free Demo Class\')">Book free demo</a>'
@@ -8754,6 +8488,23 @@
         .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
         .then(blob => { const obj = URL.createObjectURL(blob); save(obj); setTimeout(() => URL.revokeObjectURL(obj), 10000); })
         .catch(() => window.open(url, '_blank', 'noopener'));
+    }
+
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
     }
 
     function gateBrochureDownload(e) {
@@ -9127,6 +8878,275 @@
           .to(card.querySelectorAll('.pap-copy > *'), { opacity: 1, y: 0, duration: .5, stagger: .08, ease: 'power2.out' }, '-=.35')
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
+    })();
+  </script>
+  <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
+  <style>
+    .fv-bad, .fv-bad:focus { border-color: #D93025 !important; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12) !important; }
+    .fv-msg { display: block; margin: 4px 2px 2px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #C5221F; text-align: left; }
+  </style>
+  <script>
+    (function () {
+      const NAME = /^[A-Za-z][A-Za-z .']*[A-Za-z.]$/;
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+      const kindOf = el => {
+        if (el.tagName === 'SELECT') return 'select';
+        if (el.type === 'tel') return 'phone';
+        if (el.type === 'email') return 'email';
+        if (el.tagName === 'INPUT' && (el.type === 'text' || !el.getAttribute('type')) &&
+            /name/i.test([el.name, el.placeholder, el.getAttribute('aria-label')].join(' '))) return 'name';
+        return '';
+      };
+      const message = el => {
+        const k = el.dataset.fv, v = el.value.trim(), need = el.required;
+        if (k === 'name') {
+          if (!v) return need ? 'Please enter your name.' : '';
+          if (v.replace(/[^A-Za-z]/g, '').length < 2 || !NAME.test(v)) return 'Name can contain letters and spaces only.';
+        }
+        if (k === 'phone') {
+          if (!v) return need ? 'Please enter your 10-digit mobile number.' : '';
+          if (!/^[6-9][0-9]{9}$/.test(v)) return v.length < 10 ? 'Mobile number must have 10 digits.' : 'Enter a valid mobile number starting with 6, 7, 8 or 9.';
+        }
+        if (k === 'email') {
+          if (!v) return need ? 'Please enter your email address.' : '';
+          if (!EMAIL.test(v)) return 'Please enter a valid email address, like name@example.com.';
+        }
+        if (k === 'select' && need && !el.value) return 'Please choose an option.';
+        return '';
+      };
+      const show = (el, msg) => {
+        let m = el.nextElementSibling && el.nextElementSibling.classList.contains('fv-msg') ? el.nextElementSibling : null;
+        el.classList.toggle('fv-bad', !!msg);
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) {
+          if (!m) { m = document.createElement('small'); m.className = 'fv-msg'; m.id = 'fv' + Math.random().toString(36).slice(2, 8); m.setAttribute('role', 'alert'); el.after(m); el.setAttribute('aria-describedby', m.id); }
+          m.textContent = msg;
+        } else if (m) { m.remove(); el.removeAttribute('aria-describedby'); }
+      };
+      const check = el => { const msg = message(el); el.setCustomValidity(msg); return msg; };
+      function enhance(el) {
+        if (el.dataset.fv !== undefined || !el.form) return;
+        const k = kindOf(el); if (!k) return;
+        el.dataset.fv = k;
+        if (k === 'name') { el.setAttribute('autocomplete', 'name'); el.setAttribute('maxlength', '50'); }
+        if (k === 'phone') { el.setAttribute('inputmode', 'numeric'); el.setAttribute('autocomplete', 'tel-national'); el.setAttribute('maxlength', '15'); }
+        if (k === 'email') { el.setAttribute('autocomplete', 'email'); el.setAttribute('autocapitalize', 'off'); el.setAttribute('spellcheck', 'false'); }
+        el.addEventListener('input', () => {
+          if (k === 'name') { const c = el.value.replace(/[^A-Za-z .']/g, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' '); if (c !== el.value) el.value = c; }
+          if (k === 'phone') {
+            // a typed or pasted +91 country code and a leading 0 are dropped, leaving the 10-digit number
+            if (/^\s*\+/.test(el.value)) el.dataset.cc = '1';
+            let d = el.value.replace(/\D/g, '');
+            if (el.dataset.cc && d.startsWith('91')) { d = d.slice(2); delete el.dataset.cc; }
+            else if (el.dataset.cc && d.length >= 2) delete el.dataset.cc;
+            if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+            d = d.replace(/^0+/, '').slice(0, 10); if (d !== el.value) el.value = d;
+          }
+          if (k === 'email') { const c = el.value.replace(/\s/g, ''); if (c !== el.value) el.value = c; }
+          const msg = check(el);
+          if (el.classList.contains('fv-bad')) show(el, msg);
+        });
+        el.addEventListener('change', () => { if (k === 'select') show(el, check(el)); });
+        el.addEventListener('blur', () => { if (el.value.trim()) show(el, check(el)); });
+        // our message under the field replaces the browser's pop-up bubble
+        el.addEventListener('invalid', e => { e.preventDefault(); show(el, check(el)); });
+        check(el);
+      }
+      const scan = root => root.querySelectorAll && root.querySelectorAll('form input, form select').forEach(enhance);
+      // the first invalid field gets focus when a form is submitted
+      document.addEventListener('submit', e => {
+        const f = e.target; if (!(f instanceof HTMLFormElement)) return;
+        const fields = [...f.querySelectorAll('[data-fv]')];
+        fields.forEach(el => show(el, check(el)));
+        const first = fields.find(el => el.validationMessage);
+        if (first) { e.preventDefault(); e.stopImmediatePropagation(); first.focus(); }
+      }, true);
+      scan(document);
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { scan(n); if (n.matches && n.matches('input, select')) enhance(n); } })))
+        .observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  </script>
+  <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
+  <style>
+    .fv-bad, .fv-bad:focus { border-color: #D93025 !important; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12) !important; }
+    .fv-msg { display: block; margin: 4px 2px 2px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #C5221F; text-align: left; }
+  </style>
+  <script>
+    (function () {
+      const NAME = /^[A-Za-z][A-Za-z .']*[A-Za-z.]$/;
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+      const kindOf = el => {
+        if (el.tagName === 'SELECT') return 'select';
+        if (el.type === 'tel') return 'phone';
+        if (el.type === 'email') return 'email';
+        if (el.tagName === 'INPUT' && (el.type === 'text' || !el.getAttribute('type')) &&
+            /name/i.test([el.name, el.placeholder, el.getAttribute('aria-label')].join(' '))) return 'name';
+        return '';
+      };
+      const message = el => {
+        const k = el.dataset.fv, v = el.value.trim(), need = el.required;
+        if (k === 'name') {
+          if (!v) return need ? 'Please enter your name.' : '';
+          if (v.replace(/[^A-Za-z]/g, '').length < 2 || !NAME.test(v)) return 'Name can contain letters and spaces only.';
+        }
+        if (k === 'phone') {
+          if (!v) return need ? 'Please enter your 10-digit mobile number.' : '';
+          if (!/^[6-9][0-9]{9}$/.test(v)) return v.length < 10 ? 'Mobile number must have 10 digits.' : 'Enter a valid mobile number starting with 6, 7, 8 or 9.';
+        }
+        if (k === 'email') {
+          if (!v) return need ? 'Please enter your email address.' : '';
+          if (!EMAIL.test(v)) return 'Please enter a valid email address, like name@example.com.';
+        }
+        if (k === 'select' && need && !el.value) return 'Please choose an option.';
+        return '';
+      };
+      const show = (el, msg) => {
+        let m = el.nextElementSibling && el.nextElementSibling.classList.contains('fv-msg') ? el.nextElementSibling : null;
+        el.classList.toggle('fv-bad', !!msg);
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) {
+          if (!m) { m = document.createElement('small'); m.className = 'fv-msg'; m.id = 'fv' + Math.random().toString(36).slice(2, 8); m.setAttribute('role', 'alert'); el.after(m); el.setAttribute('aria-describedby', m.id); }
+          m.textContent = msg;
+        } else if (m) { m.remove(); el.removeAttribute('aria-describedby'); }
+      };
+      const check = el => { const msg = message(el); el.setCustomValidity(msg); return msg; };
+      function enhance(el) {
+        if (el.dataset.fv !== undefined || !el.form) return;
+        const k = kindOf(el); if (!k) return;
+        el.dataset.fv = k;
+        if (k === 'name') { el.setAttribute('autocomplete', 'name'); el.setAttribute('maxlength', '50'); }
+        if (k === 'phone') { el.setAttribute('inputmode', 'numeric'); el.setAttribute('autocomplete', 'tel-national'); el.setAttribute('maxlength', '15'); }
+        if (k === 'email') { el.setAttribute('autocomplete', 'email'); el.setAttribute('autocapitalize', 'off'); el.setAttribute('spellcheck', 'false'); }
+        el.addEventListener('input', () => {
+          if (k === 'name') { const c = el.value.replace(/[^A-Za-z .']/g, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' '); if (c !== el.value) el.value = c; }
+          if (k === 'phone') {
+            // a typed or pasted +91 country code and a leading 0 are dropped, leaving the 10-digit number
+            if (/^\s*\+/.test(el.value)) el.dataset.cc = '1';
+            let d = el.value.replace(/\D/g, '');
+            if (el.dataset.cc && d.startsWith('91')) { d = d.slice(2); delete el.dataset.cc; }
+            else if (el.dataset.cc && d.length >= 2) delete el.dataset.cc;
+            if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+            d = d.replace(/^0+/, '').slice(0, 10); if (d !== el.value) el.value = d;
+          }
+          if (k === 'email') { const c = el.value.replace(/\s/g, ''); if (c !== el.value) el.value = c; }
+          const msg = check(el);
+          if (el.classList.contains('fv-bad')) show(el, msg);
+        });
+        el.addEventListener('change', () => { if (k === 'select') show(el, check(el)); });
+        el.addEventListener('blur', () => { if (el.value.trim()) show(el, check(el)); });
+        // our message under the field replaces the browser's pop-up bubble
+        el.addEventListener('invalid', e => { e.preventDefault(); show(el, check(el)); });
+        check(el);
+      }
+      const scan = root => root.querySelectorAll && root.querySelectorAll('form input, form select').forEach(enhance);
+      // the first invalid field gets focus when a form is submitted
+      document.addEventListener('submit', e => {
+        const f = e.target; if (!(f instanceof HTMLFormElement)) return;
+        const fields = [...f.querySelectorAll('[data-fv]')];
+        fields.forEach(el => show(el, check(el)));
+        const first = fields.find(el => el.validationMessage);
+        if (first) { e.preventDefault(); e.stopImmediatePropagation(); first.focus(); }
+      }, true);
+      scan(document);
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { scan(n); if (n.matches && n.matches('input, select')) enhance(n); } })))
+        .observe(document.body, { childList: true, subtree: true });
     })();
   </script>
 </body>

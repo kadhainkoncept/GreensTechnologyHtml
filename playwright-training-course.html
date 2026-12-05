@@ -452,8 +452,29 @@
       }
     }
 
-    @media (max-width: 374px) {
+    @media (max-width: 389px) {
       .top-pill-btn .ico {
+        display: none;
+      }
+
+      /* Smallest phones: keep the pills and phone number on one row */
+      .top-announcement .container {
+        padding-left: 8px;
+        padding-right: 8px;
+        gap: 4px;
+      }
+
+      .top-hire-actions {
+        gap: 4px;
+      }
+
+      .top-pill-btn,
+      .top-phone-chip {
+        font-size: 0.68rem;
+        padding: 3px 7px;
+      }
+
+      .top-phone-chip .ico {
         display: none;
       }
     }
@@ -3086,6 +3107,14 @@
         align-items: stretch;
         gap: 12px;
       }
+
+      /* Long labels wrap instead of pushing the page wider than the phone */
+      .curriculum-cta-box .btn {
+        white-space: normal;
+        text-align: center;
+        padding-left: 18px;
+        padding-right: 18px;
+      }
     }
 
     /* ============================================================
@@ -5582,6 +5611,133 @@
       .pap-actions .btn { flex: none; width: 100%; }
     }
 
+    .project-pdf-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-pdf-sub { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1023px) { .project-pdf-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .project-pdf-list.cols-3 { grid-template-columns: 1fr; } }
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Single trainer: full-width card */
+    .faculty-grid.single { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .faculty-grid.single .faculty-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "head details" "badge details" "bio details";
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        column-gap: 44px; row-gap: 14px; align-items: start;
+        padding: 34px 40px;
+      }
+      .faculty-grid.single .faculty-card:not(:has(.faculty-placed-badge)) { grid-template-areas: "head details" "bio details"; grid-template-rows: auto 1fr; }
+      .faculty-grid.single .faculty-header { grid-area: head; }
+      .faculty-grid.single .faculty-placed-badge { grid-area: badge; justify-self: start; }
+      .faculty-grid.single .faculty-bio { grid-area: bio; font-size: 0.95rem; }
+      .faculty-grid.single .faculty-details-list { grid-area: details; align-self: start; justify-content: flex-start; gap: 12px; padding: 20px 22px; font-size: 0.88rem; }
+      .faculty-grid.single .faculty-detail-label { min-width: 150px; }
+    }
+    @media (max-width: 767px) {
+      .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
+    }
+
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
+    .pdf-flat { max-width: 960px; margin: 0 auto 36px; display: grid; gap: 12px; }
+    .pdf-flat .accordion-item { margin: 0; }
   </style>
 </head>
 <body>
@@ -6846,940 +7002,55 @@
           </div>
         </div>
 
-        <div class="curriculum-panel" id="currPlaywright" role="tabpanel">
-          <div class="phase-accordion">
-
-            <!-- PHASE 1 -->
-            <div class="phase-item active">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 1</span>
-                  <span>Programming Foundations</span>
-                  <span class="phase-meta">&middot; 4 Modules &middot; JavaScript &amp; TypeScript</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+        <div class="modules-accordion track-accordion pdf-rows pdf-flat">
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-01-javascript-typescript.pdf" data-pdf-title="JavaScript &amp; TypeScript" data-pdf-track="Playwright with Gen AI &middot; Weeks 1-4 &middot; Days 1-28" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">01</span>
+                  <span class="track-module-head">
+                    <span>JavaScript &amp; TypeScript</span>
+                    <span class="track-module-meta"><span>Weeks 1-4 &middot; Days 1-28 &middot; PDF &middot; 2 pages</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Master JavaScript and TypeScript fundamentals from scratch — syntax, OOP, async/await, and typing for robust test automation.</p>
-                <div class="tool-chips">
-                  <span class="project-tag-pill">JavaScript ES6+</span>
-                  <span class="project-tag-pill">TypeScript</span>
-                  <span class="project-tag-pill">Node.js</span>
-                  <span class="project-tag-pill">VS Code</span>
-                  <span class="project-tag-pill">Async/Await</span>
-                  <span class="project-tag-pill">Promises</span>
-                </div>
-                <div class="modules-accordion track-accordion">
-
-                  <!-- Module 01 -->
-                  <div class="accordion-item active">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>JavaScript Module 1 - Fundamentals, Control Flow &amp; Strings</span>
-                          <span class="track-module-meta"><span>Syntax &amp; Logic</span> &middot; <span>Core Foundations</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Fundamentals of JavaScript</h4>
-                          <ul>
-                            <li>What is JavaScript?, Key features &amp; benefits, JS versions &amp; history</li>
-                            <li>JavaScript components, memory management, tools &amp; installations</li>
-                            <li>JavaScript data types: primitive vs non-primitive, mutable vs immutable, literal vs non-literal</li>
-                            <li>Pass by value vs pass by reference; type conversion (casting &amp; coercion)</li>
-                            <li>Variables: var, let &amp; const explained, differences &amp; scoping rules, when to use which &amp; why, hoisting &amp; TDZ, best practices</li>
-                            <li>Operators: assignment, arithmetic, comparison, logical, concatenation, typeof &amp; instanceof</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Control Statements</h4>
-                          <ul>
-                            <li>Conditional statements: if, if...else, if...else if...else</li>
-                            <li>Ternary operator (short-hand if...else), switch statement</li>
-                            <li>Looping / iteration: for loop, while loop, do-while loop</li>
-                            <li>Loop control statements: break, continue</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Strings</h4>
-                          <ul>
-                            <li>Basic string properties, accessing characters</li>
-                            <li>Search &amp; check methods, extracting substrings</li>
-                            <li>Case conversion, string replacement &amp; repeat</li>
-                            <li>Trimming &amp; padding, splitting and joining</li>
-                            <li>Other useful methods: concat, valueOf, etc.</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 02 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>JavaScript Module 2 - Arrays, Collections, Functions &amp; OOP</span>
-                          <span class="track-module-meta"><span>Data Structures &amp; OOP</span> &middot; <span>Modular JS</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Arrays &amp; Collections</h4>
-                          <ul>
-                            <li>Arrays: creating, accessing, modifying, iterating</li>
-                            <li>Common array methods: adding, removing, finding, transforming, advanced operations</li>
-                            <li>Higher-order array methods: iterating, transforming &amp; filtering, reducing &amp; aggregating, searching &amp; checking; user-defined arrays</li>
-                            <li>Set &amp; Map: operations, methods, iteration, user-defined Set &amp; Map</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Error Handling &amp; OOP</h4>
-                          <ul>
-                            <li>JS exceptions &amp; runtime errors: ReferenceError, TypeError, SyntaxError</li>
-                            <li>Handling mechanism: try, catch, finally, throw; custom exceptions</li>
-                            <li>OOP: class, method &amp; object; inheritance and its types; polymorphism</li>
-                            <li>Abstraction &amp; encapsulation; constructors (default, user-defined, parameterized)</li>
-                            <li>Static methods &amp; variables; regular function vs class syntax constructors</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Functions &amp; Flow</h4>
-                          <ul>
-                            <li>Function declarations, parameters, return values, default parameters, hoisting</li>
-                            <li>Arrow functions: basic, parameters, return, implicit return; function expressions</li>
-                            <li>Function flow: callbacks, higher-order functions, functions returning functions, nested callbacks</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 03 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>JavaScript Module 3 - Objects, Async &amp; Built-in Modules</span>
-                          <span class="track-module-meta"><span>Asynchronous Execution</span> &middot; <span>Modern Flow</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Objects &amp; Utilities</h4>
-                          <ul>
-                            <li>JavaScript objects, nested arrays, object &amp; array destructuring</li>
-                            <li>Import / export: named, default, import everything, module exports</li>
-                            <li>Math functions: rounding, min/max, random numbers, exponentiation &amp; roots, absolute values &amp; signs</li>
-                            <li>Regular expressions: patterns, matching, regex methods for text manipulation</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Async JavaScript, Promises &amp; Await</h4>
-                          <ul>
-                            <li>Introduction to asynchronous thinking &amp; setTimeout patterns</li>
-                            <li>Promises: resolve, reject, resolve-only, return values, chaining with .then() &amp; .catch()</li>
-                            <li>async &amp; await: cleaner async code, error handling with try...catch</li>
-                            <li>Combining concepts: async/await with callbacks, timeouts and chained promises</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Built-in Modules &amp; Date</h4>
-                          <ul>
-                            <li>File operations (.txt files): write, read, append &amp; delete data</li>
-                            <li>Date functions: Date objects, formatting, get year, month, date, time</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 04 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>TypeScript</span>
-                          <span class="track-module-meta"><span>Static Typing</span> &middot; <span>Enterprise Testing</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Types &amp; Functions</h4>
-                          <ul>
-                            <li>Basic types: string, number, boolean, any, unknown, void</li>
-                            <li>Arrays, tuples, enums</li>
-                            <li>Typed parameters &amp; return types, optional/default parameters, function overloading</li>
-                            <li>Generics: generic functions, constraints &amp; default generics</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Classes, OOP &amp; Interfaces</h4>
-                          <ul>
-                            <li>Classes: properties, methods, inheritance</li>
-                            <li>Implementing interfaces and implementing in custom errors</li>
-                            <li>Type aliases &amp; advanced types</li>
-                            <li>Modules: import &amp; export syntax</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Utility &amp; Key Types</h4>
-                          <ul>
-                            <li>Utility types: Partial, Required, Readonly, Pick, Omit, Record</li>
-                            <li>Exclude, Extract, NonNullable</li>
-                            <li>Key types: keyof, typeof &amp; indexed access types</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
             </div>
-
-            <!-- PHASE 2 -->
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 2</span>
-                  <span>Playwright Automation (Web)</span>
-                  <span class="phase-meta">&middot; 6 Modules &middot; End-to-End Browser Testing</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-02-playwright.pdf" data-pdf-title="Playwright Automation, Framework, API Testing &amp; QA Workflow" data-pdf-track="Playwright with Gen AI &middot; Weeks 5-10 &middot; Days 29-70" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">02</span>
+                  <span class="track-module-head">
+                    <span>Playwright Automation, Framework, API Testing &amp; QA Workflow</span>
+                    <span class="track-module-meta"><span>Weeks 5-10 &middot; Days 29-70 &middot; PDF &middot; 2 pages</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Deep dive into Microsoft Playwright: multi-browser automation, robust locator strategies, actions, frames, dialogs, and video debugging.</p>
-                <div class="tool-chips">
-                  <span class="project-tag-pill">Playwright</span>
-                  <span class="project-tag-pill">Chromium</span>
-                  <span class="project-tag-pill">Firefox</span>
-                  <span class="project-tag-pill">WebKit</span>
-                  <span class="project-tag-pill">Trace Viewer</span>
-                  <span class="project-tag-pill">Auto-Wait</span>
-                </div>
-                <div class="modules-accordion track-accordion">
-
-                  <!-- Module 05 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Introduction to Playwright &amp; the Test Runner</span>
-                          <span class="track-module-meta"><span>Architecture &amp; Runner</span> &middot; <span>CLI &amp; Config</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>What is Playwright?</h4>
-                          <ul>
-                            <li>What is Playwright? Comparison with Selenium &amp; Cypress</li>
-                            <li>Advantages of Playwright</li>
-                            <li>Supported browsers (Chromium, Firefox, WebKit) &amp; platforms</li>
-                            <li>Installation &amp; setup with Node.js + Playwright; project structure</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Playwright Test Runner</h4>
-                          <ul>
-                            <li>Test runner basics: test(), expect(), describe()</li>
-                            <li>Hooks: beforeEach, afterEach, beforeAll, afterAll</li>
-                            <li>Parallel execution</li>
-                            <li>Running tests via CLI and playwright.config.js setup</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 06 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>Browser, Context &amp; Page Interaction</span>
-                          <span class="track-module-meta"><span>Multi-Context</span> &middot; <span>User Actions &amp; Waits</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Browser &amp; Context</h4>
-                          <ul>
-                            <li>Launching Chromium, Firefox, WebKit; headed vs headless modes</li>
-                            <li>Creating and managing browser contexts; multiple contexts &amp; incognito mode</li>
-                            <li>Playwright show-report generation</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Page Interaction</h4>
-                          <ul>
-                            <li>Navigating to URLs with page.goto()</li>
-                            <li>Actions: click, type, fill, press, dblclick, check, uncheck</li>
-                            <li>Waits: smart auto-waiting, explicit waits, waitForSelector</li>
-                            <li>Handling popups, dialogs, and native browser alerts</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 07 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>Selectors &amp; Assertions</span>
-                          <span class="track-module-meta"><span>Locators</span> &middot; <span>Expect API &amp; Soft Assertions</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Locator Strategies</h4>
-                          <ul>
-                            <li>Locator strategies: CSS selectors &amp; XPath</li>
-                            <li>Playwright locators vs traditional selectors; page.locator()</li>
-                            <li>Best practices in stable element selection</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Assertions &amp; Expect API</h4>
-                          <ul>
-                            <li>Using the expect() API: toHaveText, toBeVisible, toBeChecked &amp; more</li>
-                            <li>Soft assertions for non-blocking validations</li>
-                            <li>Debugging failed assertions</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 08 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">08</span>
-                        <span class="track-module-head">
-                          <span>Frames, Forms &amp; Inputs</span>
-                          <span class="track-module-meta"><span>iFrames</span> &middot; <span>Form Validation &amp; Uploads</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Frames &amp; iFrames</h4>
-                          <ul>
-                            <li>Identifying and switching frames and iframes</li>
-                            <li>Interacting inside frames; nested frames handling</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Forms &amp; Inputs</h4>
-                          <ul>
-                            <li>Working with input fields &amp; textareas</li>
-                            <li>Dropdowns: selectOption() &amp; evaluate() methods</li>
-                            <li>File uploads</li>
-                            <li>Form submission &amp; validation</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 09 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">09</span>
-                        <span class="track-module-head">
-                          <span>Keyboard, Mouse &amp; Advanced Features</span>
-                          <span class="track-module-meta"><span>Complex Gestures</span> &middot; <span>Web Tables &amp; Storage</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Keyboard &amp; Mouse Events</h4>
-                          <ul>
-                            <li>Simulating keyboard input &amp; special key presses (Enter, Tab &amp; more)</li>
-                            <li>Mouse movement, hover &amp; drag-and-drop</li>
-                            <li>Multi-tab &amp; multi-window handling</li>
-                            <li>Handling file downloads &amp; uploads</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Advanced Capabilities</h4>
-                          <ul>
-                            <li>Extracting data from HTML web tables</li>
-                            <li>Working with browser storage: cookies &amp; localStorage state</li>
-                            <li>Capturing console logs and performance metrics</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 10 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">10</span>
-                        <span class="track-module-head">
-                          <span>Screenshots, Video &amp; Cross-Browser Testing</span>
-                          <span class="track-module-meta"><span>Visual Media</span> &middot; <span>Mobile Emulation</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Visual Media &amp; Tracing</h4>
-                          <ul>
-                            <li>Full-page and element-level screenshots</li>
-                            <li>Recording test videos</li>
-                            <li>Trace viewer &amp; debugging with trace zip files</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Cross-Browser &amp; Mobile Emulation</h4>
-                          <ul>
-                            <li>Running test suites across Chromium, Firefox, WebKit</li>
-                            <li>Setting browser-specific capabilities</li>
-                            <li>Mobile emulation: iPhone, Pixel &amp; more</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
             </div>
-
-            <!-- PHASE 3 -->
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 3</span>
-                  <span>Framework, BDD &amp; Real-Time Projects</span>
-                  <span class="phase-meta">&middot; 3 Modules &middot; POM, Cucumber &amp; Domain Projects</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-03-generative-ai.pdf" data-pdf-title="Generative AI &amp; AI-Assisted QA" data-pdf-track="Playwright with Gen AI &middot; Weeks 11-12 &middot; Days 71-81" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">03</span>
+                  <span class="track-module-head">
+                    <span>Generative AI &amp; AI-Assisted QA</span>
+                    <span class="track-module-meta"><span>Weeks 11-12 &middot; Days 71-81 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Build robust enterprise automation architectures using Page Object Model, Cucumber BDD, and deliver complete capstone domains.</p>
-                <div class="tool-chips">
-                  <span class="project-tag-pill">POM</span>
-                  <span class="project-tag-pill">Cucumber BDD</span>
-                  <span class="project-tag-pill">Gherkin</span>
-                  <span class="project-tag-pill">Excel Data-Driven</span>
-                  <span class="project-tag-pill">Allure Reports</span>
-                  <span class="project-tag-pill">E-Commerce</span>
-                </div>
-                <div class="modules-accordion track-accordion">
-
-                  <!-- Module 11 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">11</span>
-                        <span class="track-module-head">
-                          <span>Page Object Model, Base Class &amp; Test Data Management</span>
-                          <span class="track-module-meta"><span>POM Architecture</span> &middot; <span>Data-Driven Testing</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Page Object Model (POM)</h4>
-                          <ul>
-                            <li>Page Object Model (POM) in Playwright: creating reusable page classes</li>
-                            <li>Implementing POM structure and separating test logic from page actions</li>
-                            <li>Best practices for long-term test suite maintainability</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Base Class &amp; Test Data</h4>
-                          <ul>
-                            <li>Base class creation: centralizing page objects and reducing duplication</li>
-                            <li>Reusable helper functions in base class</li>
-                            <li>Test data management with Excel files for data-driven testing</li>
-                            <li>Reading, writing, and updating test datasets from Excel</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 12 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">12</span>
-                        <span class="track-module-head">
-                          <span>Cucumber BDD</span>
-                          <span class="track-module-meta"><span>Gherkin Syntax</span> &middot; <span>Step Definitions &amp; Hooks</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Cucumber Setup &amp; Basics</h4>
-                          <ul>
-                            <li>Cucumber + Playwright setup: project structure, dependencies &amp; configuration</li>
-                            <li>What is BDD? Business readable feature files and Gherkin keywords</li>
-                            <li>Writing feature files (.feature) with Given, When, Then, And, But</li>
-                            <li>Writing step definitions: mapping Gherkin to code with async/await</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Execution, Hooks &amp; Reports</h4>
-                          <ul>
-                            <li>Test execution &amp; reports: running tagged scenarios, parallel execution</li>
-                            <li>HTML reports &amp; screenshots integration</li>
-                            <li>Hooks: Before, After, BeforeAll, AfterAll; creating a custom world</li>
-                            <li>Data-driven testing with Examples &amp; Data Tables</li>
-                            <li>Custom parameters, Background keyword, and retry logic in steps</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 13 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">13</span>
-                        <span class="track-module-head">
-                          <span>Real-Time Projects (Web + API)</span>
-                          <span class="track-module-meta"><span>Grocery, Hotel &amp; Flights</span> &middot; <span>Enterprise Architecture</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Grocery E-Commerce Application</h4>
-                          <ul>
-                            <li>End-to-end order placement, including order cancellation workflow</li>
-                            <li>User Authentication: Login and Logout</li>
-                            <li>Product Search &amp; Menu Navigation</li>
-                            <li>Cart Management: Add and Remove items</li>
-                            <li>Checkout Process: Address selection &amp; order summary</li>
-                            <li>Payment Integration: Debit/Credit card transactions</li>
-                            <li>Order Management: Placement, history &amp; tracking</li>
-                            <li>Favorites Module: Save and manage favorite items</li>
-                            <li>User Profile: Upload profile picture &amp; manage details</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Hotel Booking Application</h4>
-                          <ul>
-                            <li>End-to-end workflow from hotel search to booking and cancellation</li>
-                            <li>Hotel search based on location, date &amp; preferences</li>
-                            <li>Search results sorting and dynamic filtering</li>
-                            <li>Booking page: user details, special requests, card &amp; UPI payment</li>
-                            <li>Booking management: search existing reservations, update details, cancel booking</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Flight Domain &amp; Framework Stack</h4>
-                          <ul>
-                            <li>Travel domain: flight search, airline ticketing, travel management &amp; cancellation</li>
-                            <li>Framework stack: Base class for API &amp; Web, Support / Utils</li>
-                            <li>Playwright Test, Cucumber BDD, config.json, Allure reporting</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
             </div>
-
-            <!-- PHASE 4 -->
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 4</span>
-                  <span>API Automation</span>
-                  <span class="phase-meta">&middot; 1 Module &middot; REST Services &amp; Mocking</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-04-projects-capstone.pdf" data-pdf-title="Projects, Capstone &amp; Assessment" data-pdf-track="Playwright with Gen AI &middot; Days 82-90" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">04</span>
+                  <span class="track-module-head">
+                    <span>Projects, Capstone &amp; Assessment</span>
+                    <span class="track-module-meta"><span>Days 82-90 &middot; PDF &middot; 2 pages</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Direct HTTP request automation, payload serialization, authentication, and network response interception using Playwright request fixtures.</p>
-                <div class="tool-chips">
-                  <span class="project-tag-pill">API Testing</span>
-                  <span class="project-tag-pill">request Fixture</span>
-                  <span class="project-tag-pill">OAuth 2.0</span>
-                  <span class="project-tag-pill">JSON Path</span>
-                  <span class="project-tag-pill">Network Mocking</span>
-                  <span class="project-tag-pill">POJO Classes</span>
-                </div>
-                <div class="modules-accordion track-accordion">
-
-                  <!-- Module 14 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">14</span>
-                        <span class="track-module-head">
-                          <span>API Testing with Playwright</span>
-                          <span class="track-module-meta"><span>REST Endpoints</span> &middot; <span>Payloads &amp; Interception</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Playwright API Testing Core</h4>
-                          <ul>
-                            <li>Sending HTTP requests: GET, POST, PUT, DELETE</li>
-                            <li>Managing query and path parameters</li>
-                            <li>Headers, bearer tokens &amp; authorizations</li>
-                            <li>Using the Playwright request fixture</li>
-                            <li>Assertions on API responses, headers &amp; status codes</li>
-                            <li>Serialization &amp; de-serialization; POJO classes for payloads</li>
-                            <li>Intercepting network requests and responses; modifying data (mocking)</li>
-                            <li>Integration with Cucumber BDD project; reporting &amp; logging</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Project API Modules</h4>
-                          <ul>
-                            <li>Authentication services: Basic, Bearer, OAuth 2.0, API keys</li>
-                            <li>Account &amp; profile management: details &amp; profile pic upload</li>
-                            <li>Cart &amp; Checkout: add/remove items, address &amp; payment endpoints</li>
-                            <li>Orders: placement, history tracking, status updates</li>
-                            <li>Booking: search, book, modify, and cancel reservations</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>API Framework Architecture</h4>
-                          <ul>
-                            <li>Base class for API services</li>
-                            <li>POJO classes for request/response payloads</li>
-                            <li>JSON Path expressions for complex validation</li>
-                            <li>Playwright Test &amp; Allure reporting integration</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
             </div>
-
-            <!-- PHASE 5 -->
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 5</span>
-                  <span>Process-Oriented (DevOps, SQL, Agile &amp; Manual Testing)</span>
-                  <span class="phase-meta">&middot; 4 Modules &middot; CI/CD Pipelines &amp; QA Foundations</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">The complete software development and delivery process: Git version control, Jenkins CI/CD, SQL database validation, Agile ceremonies, and STLC.</p>
-                <div class="tool-chips">
-                  <span class="project-tag-pill">Git</span>
-                  <span class="project-tag-pill">GitHub</span>
-                  <span class="project-tag-pill">Jenkins CI/CD</span>
-                  <span class="project-tag-pill">SQL / MySQL</span>
-                  <span class="project-tag-pill">JIRA</span>
-                  <span class="project-tag-pill">Agile Scrum</span>
-                  <span class="project-tag-pill">STLC</span>
-                </div>
-                <div class="modules-accordion track-accordion">
-
-                  <!-- Module 15 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">15</span>
-                        <span class="track-module-head">
-                          <span>DevOps - Git &amp; Jenkins</span>
-                          <span class="track-module-meta"><span>Version Control</span> &middot; <span>Automated CI/CD Pipelines</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Git &amp; GitHub</h4>
-                          <ul>
-                            <li>Version control concepts</li>
-                            <li>Push &amp; pull, branching &amp; merging basics</li>
-                            <li>Essential Git commands</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Jenkins CI/CD</h4>
-                          <ul>
-                            <li>Running Playwright tests in Jenkins pipelines with reports</li>
-                            <li>Freestyle jobs &amp; pipeline jobs</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 16 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">16</span>
-                        <span class="track-module-head">
-                          <span>SQL</span>
-                          <span class="track-module-meta"><span>Database Testing</span> &middot; <span>Queries &amp; Joins</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>SQL Basics</h4>
-                          <ul>
-                            <li>SQL query basics: select, filtering, sorting, group by</li>
-                            <li>Data manipulation and database management</li>
-                            <li>MySQL relational database management system</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Advanced Querying</h4>
-                          <ul>
-                            <li>Advanced querying: joins</li>
-                            <li>Subqueries and nested queries</li>
-                            <li>Aggregate functions (COUNT, SUM, AVG) and analytical functions</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 17 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">17</span>
-                        <span class="track-module-head">
-                          <span>Agile-Scrum &amp; JIRA</span>
-                          <span class="track-module-meta"><span>Agile Ceremonies</span> &middot; <span>Defect Tracking</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Agile &amp; Scrum Methodologies</h4>
-                          <ul>
-                            <li>Agile principles; Scrum model — incremental &amp; iterative approach; sprint timebox</li>
-                            <li>Scrum meetings: Daily Stand-up (DSU), sprint planning, grooming, sprint demo, sprint retrospective</li>
-                            <li>Scrum artifacts: product backlog &amp; sprint backlog</li>
-                            <li>Scrum roles: development team (Dev &amp; QA), product owner, scrum master</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>JIRA Tooling</h4>
-                          <ul>
-                            <li>JIRA scrum board navigation and user stories</li>
-                            <li>Product backlog &amp; sprint backlog; acceptance criteria</li>
-                            <li>Task &amp; bug creation; other integrations</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 18 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">18</span>
-                        <span class="track-module-head">
-                          <span>Manual Testing Foundations</span>
-                          <span class="track-module-meta"><span>SDLC &amp; STLC</span> &middot; <span>Test Design Techniques</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Lifecycles &amp; Methodologies</h4>
-                          <ul>
-                            <li>Software Development Life Cycle (SDLC) &amp; Software Testing Life Cycle (STLC)</li>
-                            <li>Bug / defect lifecycle from discovery to closure</li>
-                            <li>Waterfall, V-Model &amp; iterative delivery models</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Design Techniques &amp; Documentation</h4>
-                          <ul>
-                            <li>Testing techniques: Boundary Value Analysis, Equivalence Partitioning</li>
-                            <li>State Transition, Decision Table, and Error Guessing</li>
-                            <li>Test strategy, test plan documents, and test case templates</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Testing Types &amp; Reporting</h4>
-                          <ul>
-                            <li>Functional and non-functional testing concepts</li>
-                            <li>Smoke, regression, sanity, end-to-end (E2E), integration, retesting &amp; adhoc testing</li>
-                            <li>Effective bug reporting: priority vs severity ratings</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-            <!-- PHASE 6 -->
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 6</span>
-                  <span>Gen AI for Test Automation</span>
-                  <span class="phase-meta">&middot; 2 Modules &middot; Playwright MCP, Copilot &amp; OpenAI</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">The modern AI-powered QA edge: prompt engineering for QA, self-healing scripts, AI test data generation, and Playwright MCP + Copilot workflows.</p>
-                <div class="tool-chips">
-                  <span class="project-tag-pill">Playwright MCP</span>
-                  <span class="project-tag-pill">GitHub Copilot</span>
-                  <span class="project-tag-pill">OpenAI</span>
-                  <span class="project-tag-pill">Prompt Engineering</span>
-                  <span class="project-tag-pill">Self-Healing</span>
-                  <span class="project-tag-pill">AI Test Generation</span>
-                </div>
-                <div class="modules-accordion track-accordion">
-
-                  <!-- Module 19 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">19</span>
-                        <span class="track-module-head">
-                          <span>GenAI for Test Automation</span>
-                          <span class="track-module-meta"><span>AI-Assisted QA</span> &middot; <span>Self-Healing Locators</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>AI in Testing Fundamentals</h4>
-                          <ul>
-                            <li>Introduction to AI, Machine Learning, Deep Learning &amp; Generative AI in test automation</li>
-                            <li>Configuring &amp; setting up OpenAI and other tools</li>
-                            <li>Basics of prompt engineering tailored for QA and test case design</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Intelligent Automation</h4>
-                          <ul>
-                            <li>AI-based locator suggestions &amp; self-healing automation scripts</li>
-                            <li>Using Gen AI for dynamic test data generation (Faker, AI models)</li>
-                            <li>AI-powered defect prediction &amp; root cause analysis</li>
-                            <li>Real-time case studies, hands-on projects, and the future of testing with Gen AI</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Module 20 -->
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">20</span>
-                        <span class="track-module-head">
-                          <span>Playwright MCP + Copilot</span>
-                          <span class="track-module-meta"><span>Model Context Protocol</span> &middot; <span>Scaffolding &amp; Codegen</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group">
-                          <h4>Prompt to Production Scripts</h4>
-                          <ul>
-                            <li>Generate meaningful, comprehensive tests from natural language requirements</li>
-                            <li>Record and scaffold robust automation scripts with Playwright Codegen</li>
-                            <li>Simulate advanced user interactions precisely using external tools</li>
-                          </ul>
-                        </div>
-                        <div class="track-group">
-                          <h4>Optimization &amp; CI Delivery</h4>
-                          <ul>
-                            <li>Execute, debug, and optimize Playwright test suites efficiently</li>
-                            <li>Integrate ChatGPT and GitHub Copilot suggestions safely and reliably</li>
-                            <li>Automate documentation &amp; reporting for faster delivery</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-          </div>
         </div>
 
         <!-- Curriculum CTAs -->
@@ -7789,10 +7060,10 @@
             class="btn btn-primary"
             id="brochureDownload"
             onclick="gateBrochureDownload(event)"
-            href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/playwright-gen-ai-syllabus.pdf"
+            href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-syllabus-2026.pdf"
             download="Greens-Technologies-Playwright-with-Gen-AI-Syllabus.pdf"
           >
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Playwright Brochure (PDF)</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Playwright Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
             <svg class="ico" aria-hidden="true"><use href="#i-message"/></svg> Book Free Counselling
@@ -7809,75 +7080,60 @@
         <div class="section-header">
           <h2 class="section-title">Build a Real Test Automation Portfolio</h2>
           <p class="section-subtitle">
-            Capstone projects that connect every tool in the stack to a real business scenario. The project mix can vary by batch to reflect the latest industry demands.
+            A mini project, an API practice project and an end-to-end capstone that bring UI, API, framework and AI skills together in a portfolio-ready project. Use a demo or authorized training application; real payments and customer data are never automated.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 01</span>
-            <h3 class="project-title">E-Commerce Web Automation Suite</h3>
-            <div class="project-platform">Platform: Playwright, Page Object Model &amp; Cucumber BDD</div>
-            <p class="project-desc">
-              Automate a complete grocery e-commerce application end to end: login, product search, cart management, checkout with card payment, order tracking and profile management. Built on a maintainable POM framework with data-driven scenarios and full HTML reporting.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Playwright</span>
-              <span class="project-tag-pill">POM</span>
-              <span class="project-tag-pill">Cucumber BDD</span>
-              <span class="project-tag-pill">Data-Driven</span>
-              <span class="project-tag-pill">HTML Reports</span>
-            </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 02</span>
-            <h3 class="project-title">Hotel Booking End-to-End Suite</h3>
-            <div class="project-platform">Platform: Playwright, Cucumber BDD &amp; Allure Reporting</div>
-            <p class="project-desc">
-              Automate the full hospitality workflow: search hotels by location, date and preferences, sort and filter results, complete bookings with card and UPI payments, then search, update and cancel reservations. Tagged scenarios, parallel execution and Allure reports included.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Playwright</span>
-              <span class="project-tag-pill">BDD</span>
-              <span class="project-tag-pill">Parallel Execution</span>
-              <span class="project-tag-pill">Allure</span>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 03</span>
-            <h3 class="project-title">Flight Booking &amp; Cancellation Flows</h3>
-            <div class="project-platform">Platform: Playwright, Cross-Browser &amp; Mobile Emulation</div>
-            <p class="project-desc">
-              Automate airline ticketing and travel management flows across Chromium, Firefox and WebKit, including mobile emulation. Covers complex UI interactions: calendars, dynamic content, popups and multi-window handling.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Cross-Browser</span>
-              <span class="project-tag-pill">Mobile Emulation</span>
-              <span class="project-tag-pill">Advanced Interactions</span>
-            </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="project-card">
-            <span class="project-number">Capstone Project 04</span>
-            <h3 class="project-title">API Test Automation Framework</h3>
-            <div class="project-platform">Platform: Playwright API Testing, OAuth 2.0 &amp; CI/CD with Jenkins</div>
-            <p class="project-desc">
-              Build a complete API automation framework: authenticated requests (Basic, Bearer, OAuth 2.0), CRUD operations on cart, orders and booking services, response assertions, request interception and mocking, integrated into Jenkins pipelines with reporting.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">API Automation</span>
-              <span class="project-tag-pill">OAuth 2.0</span>
-              <span class="project-tag-pill">Mocking</span>
-              <span class="project-tag-pill">Jenkins CI/CD</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list cols-3">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-project-01.pdf" data-pdf-title="Project 01: Mini Project: Grocery / E-commerce UI Automation" data-pdf-track="Playwright with Gen AI &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Project 01</span>
+                  <span class="project-pdf-title">Mini Project: Grocery / E-commerce UI Automation</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Login/logout • Product search • Cart • Checkout/address validation • Order history • Favorites • Profile</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-project-02.pdf" data-pdf-title="Project 02: API Practice Project: Booking / Account API Automation" data-pdf-track="Playwright with Gen AI &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Project 02</span>
+                  <span class="project-pdf-title">API Practice Project: Booking / Account API Automation</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">GET/POST/PUT/DELETE • Authentication • Profile • Booking/order flows • Response validation</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/playwright/pw-project-03.pdf" data-pdf-title="Project 03: Capstone: End-to-End Web + API Automation Framework" data-pdf-track="Playwright with Gen AI &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Project 03</span>
+                  <span class="project-pdf-title">Capstone: End-to-End Web + API Automation Framework</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">POM • Data-driven tests • UI + API • Cross-browser smoke • Reports • GitHub/Jenkins • AI-assisted analysis</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
           <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
@@ -9543,6 +8799,23 @@
         .catch(() => window.open(url, '_blank', 'noopener'));
     }
 
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
+    }
+
     function gateBrochureDownload(e) {
       e.preventDefault();
       const link = e.currentTarget;
@@ -9910,6 +9183,7 @@
       if (window.ResizeObserver) new ResizeObserver(set).observe(strip);
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     // Pay After Placement: gentle entrance when it scrolls into view
     (() => {
@@ -9924,6 +9198,189 @@
           .to(card.querySelectorAll('.pap-copy > *'), { opacity: 1, y: 0, duration: .5, stagger: .08, ease: 'power2.out' }, '-=.35')
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
+    })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  </script>
+  <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
+  <style>
+    .fv-bad, .fv-bad:focus { border-color: #D93025 !important; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12) !important; }
+    .fv-msg { display: block; margin: 4px 2px 2px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #C5221F; text-align: left; }
+  </style>
+  <script>
+    (function () {
+      const NAME = /^[A-Za-z][A-Za-z .']*[A-Za-z.]$/;
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+      const kindOf = el => {
+        if (el.tagName === 'SELECT') return 'select';
+        if (el.type === 'tel') return 'phone';
+        if (el.type === 'email') return 'email';
+        if (el.tagName === 'INPUT' && (el.type === 'text' || !el.getAttribute('type')) &&
+            /name/i.test([el.name, el.placeholder, el.getAttribute('aria-label')].join(' '))) return 'name';
+        return '';
+      };
+      const message = el => {
+        const k = el.dataset.fv, v = el.value.trim(), need = el.required;
+        if (k === 'name') {
+          if (!v) return need ? 'Please enter your name.' : '';
+          if (v.replace(/[^A-Za-z]/g, '').length < 2 || !NAME.test(v)) return 'Name can contain letters and spaces only.';
+        }
+        if (k === 'phone') {
+          if (!v) return need ? 'Please enter your 10-digit mobile number.' : '';
+          if (!/^[6-9][0-9]{9}$/.test(v)) return v.length < 10 ? 'Mobile number must have 10 digits.' : 'Enter a valid mobile number starting with 6, 7, 8 or 9.';
+        }
+        if (k === 'email') {
+          if (!v) return need ? 'Please enter your email address.' : '';
+          if (!EMAIL.test(v)) return 'Please enter a valid email address, like name@example.com.';
+        }
+        if (k === 'select' && need && !el.value) return 'Please choose an option.';
+        return '';
+      };
+      const show = (el, msg) => {
+        let m = el.nextElementSibling && el.nextElementSibling.classList.contains('fv-msg') ? el.nextElementSibling : null;
+        el.classList.toggle('fv-bad', !!msg);
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) {
+          if (!m) { m = document.createElement('small'); m.className = 'fv-msg'; m.id = 'fv' + Math.random().toString(36).slice(2, 8); m.setAttribute('role', 'alert'); el.after(m); el.setAttribute('aria-describedby', m.id); }
+          m.textContent = msg;
+        } else if (m) { m.remove(); el.removeAttribute('aria-describedby'); }
+      };
+      const check = el => { const msg = message(el); el.setCustomValidity(msg); return msg; };
+      function enhance(el) {
+        if (el.dataset.fv !== undefined || !el.form) return;
+        const k = kindOf(el); if (!k) return;
+        el.dataset.fv = k;
+        if (k === 'name') { el.setAttribute('autocomplete', 'name'); el.setAttribute('maxlength', '50'); }
+        if (k === 'phone') { el.setAttribute('inputmode', 'numeric'); el.setAttribute('autocomplete', 'tel-national'); el.setAttribute('maxlength', '15'); }
+        if (k === 'email') { el.setAttribute('autocomplete', 'email'); el.setAttribute('autocapitalize', 'off'); el.setAttribute('spellcheck', 'false'); }
+        el.addEventListener('input', () => {
+          if (k === 'name') { const c = el.value.replace(/[^A-Za-z .']/g, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' '); if (c !== el.value) el.value = c; }
+          if (k === 'phone') {
+            // a typed or pasted +91 country code and a leading 0 are dropped, leaving the 10-digit number
+            if (/^\s*\+/.test(el.value)) el.dataset.cc = '1';
+            let d = el.value.replace(/\D/g, '');
+            if (el.dataset.cc && d.startsWith('91')) { d = d.slice(2); delete el.dataset.cc; }
+            else if (el.dataset.cc && d.length >= 2) delete el.dataset.cc;
+            if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
+            d = d.replace(/^0+/, '').slice(0, 10); if (d !== el.value) el.value = d;
+          }
+          if (k === 'email') { const c = el.value.replace(/\s/g, ''); if (c !== el.value) el.value = c; }
+          const msg = check(el);
+          if (el.classList.contains('fv-bad')) show(el, msg);
+        });
+        el.addEventListener('change', () => { if (k === 'select') show(el, check(el)); });
+        el.addEventListener('blur', () => { if (el.value.trim()) show(el, check(el)); });
+        // our message under the field replaces the browser's pop-up bubble
+        el.addEventListener('invalid', e => { e.preventDefault(); show(el, check(el)); });
+        check(el);
+      }
+      const scan = root => root.querySelectorAll && root.querySelectorAll('form input, form select').forEach(enhance);
+      // the first invalid field gets focus when a form is submitted
+      document.addEventListener('submit', e => {
+        const f = e.target; if (!(f instanceof HTMLFormElement)) return;
+        const fields = [...f.querySelectorAll('[data-fv]')];
+        fields.forEach(el => show(el, check(el)));
+        const first = fields.find(el => el.validationMessage);
+        if (first) { e.preventDefault(); e.stopImmediatePropagation(); first.focus(); }
+      }, true);
+      scan(document);
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { scan(n); if (n.matches && n.matches('input, select')) enhance(n); } })))
+        .observe(document.body, { childList: true, subtree: true });
     })();
   </script>
 </body>
