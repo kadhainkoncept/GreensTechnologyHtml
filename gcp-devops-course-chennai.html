@@ -5607,6 +5607,133 @@
       .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
     }
 
+    .project-pdf-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-pdf-sub { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1023px) { .project-pdf-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .project-pdf-list.cols-3 { grid-template-columns: 1fr; } }
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Single trainer: full-width card */
+    .faculty-grid.single { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .faculty-grid.single .faculty-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "head details" "badge details" "bio details";
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        column-gap: 44px; row-gap: 14px; align-items: start;
+        padding: 34px 40px;
+      }
+      .faculty-grid.single .faculty-card:not(:has(.faculty-placed-badge)) { grid-template-areas: "head details" "bio details"; grid-template-rows: auto 1fr; }
+      .faculty-grid.single .faculty-header { grid-area: head; }
+      .faculty-grid.single .faculty-placed-badge { grid-area: badge; justify-self: start; }
+      .faculty-grid.single .faculty-bio { grid-area: bio; font-size: 0.95rem; }
+      .faculty-grid.single .faculty-details-list { grid-area: details; align-self: start; justify-content: flex-start; gap: 12px; padding: 20px 22px; font-size: 0.88rem; }
+      .faculty-grid.single .faculty-detail-label { min-width: 150px; }
+    }
+    @media (max-width: 767px) {
+      .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
+    }
+
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
+    .pdf-flat { max-width: 960px; margin: 0 auto 36px; display: grid; gap: 12px; }
+    .pdf-flat .accordion-item { margin: 0; }
   </style>
 </head>
 <body>
@@ -6726,461 +6853,49 @@
           <p class="section-subtitle">Two focused tracks, from beginner to advanced: build a solid Google Cloud foundation first, then automate deployment, scaling and monitoring on top of it with DevOps tools. Theory + hands-on labs + a real-time project.</p>
         </div>
 
-        <div class="curriculum-panel" id="currMain">
-          <div class="phase-accordion">
-            <div class="phase-item active">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Part A</span>
-                  <span>GCP Infrastructure Services</span>
-                  <span class="phase-meta">&middot; 10 Modules · 32 Hrs</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Core Google Cloud Platform services for compute, storage, networking and data.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>Compute Engine (GCE)</span>
-                          <span class="track-module-meta"><span>4 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Introduction to GCE — VM instances and machine types</li>
-                      <li>Custom images, snapshots and persistent disks</li>
-                      <li>Instance templates and managed instance groups (MIGs)</li>
-                      <li>Autoscaling and load balancing basics</li>
-                      <li>SSH access, startup scripts and billing/quotas</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Cloud Storage (GCS)</span>
-                          <span class="track-module-meta"><span>3 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Buckets, objects and storage classes (Standard, Nearline, Coldline, Archive)</li>
-                      <li>Access control: IAM vs ACLs, signed URLs</li>
-                      <li>Versioning, lifecycle management and retention policies</li>
-                      <li>Static website hosting and data transfer options</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Virtual Private Cloud (VPC)</span>
-                          <span class="track-module-meta"><span>4 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>VPC networks, subnets and IP addressing</li>
-                      <li>Firewall rules and routes</li>
-                      <li>VPC peering and shared VPC</li>
-                      <li>Cloud NAT and Cloud VPN/Interconnect overview</li>
-                      <li>Private Google Access and Serverless VPC Access</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Identity and Access Management (IAM)</span>
-                          <span class="track-module-meta"><span>3 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>IAM roles: basic, predefined and custom roles</li>
-                      <li>Service accounts and key management</li>
-                      <li>IAM policies, policy bindings and organization hierarchy</li>
-                      <li>Best practices for least-privilege access</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Cloud SQL</span>
-                          <span class="track-module-meta"><span>3 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Managed relational databases: MySQL, PostgreSQL, SQL Server</li>
-                      <li>Creating instances, connectivity and authorized networks</li>
-                      <li>Backups, point-in-time recovery and high availability</li>
-                      <li>Read replicas and connection from GCE/GKE/Cloud Run</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>Cloud Run</span>
-                          <span class="track-module-meta"><span>3 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Serverless container deployment fundamentals</li>
-                      <li>Building and deploying containerized services to Cloud Run</li>
-                      <li>Traffic splitting, revisions and autoscaling</li>
-                      <li>Connecting Cloud Run to Cloud SQL and other services</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>Cloud Functions</span>
-                          <span class="track-module-meta"><span>2 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Event-driven serverless functions overview</li>
-                      <li>HTTP-triggered and background (event-triggered) functions</li>
-                      <li>Deploying and versioning functions</li>
-                      <li>Use cases: automation, triggers, lightweight APIs</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">08</span>
-                        <span class="track-module-head">
-                          <span>Google Kubernetes Engine (GKE)</span>
-                          <span class="track-module-meta"><span>5 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>GKE cluster architecture: Standard vs Autopilot</li>
-                      <li>Creating clusters and node pools</li>
-                      <li>Deploying workloads: Deployments, Services, Ingress</li>
-                      <li>Scaling, rolling updates and namespaces</li>
-                      <li>Integrating GKE with Cloud Load Balancing and IAM</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">09</span>
-                        <span class="track-module-head">
-                          <span>Cloud Monitoring &amp; Cloud Logging</span>
-                          <span class="track-module-meta"><span>3 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Overview of Google Cloud's Operations Suite</li>
-                      <li>Metrics, dashboards and uptime checks</li>
-                      <li>Alerting policies and notification channels</li>
-                      <li>Log-based metrics and log exploration</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">10</span>
-                        <span class="track-module-head">
-                          <span>Cloud DNS</span>
-                          <span class="track-module-meta"><span>2 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Managed public and private DNS zones</li>
-                      <li>Creating and managing DNS records</li>
-                      <li>Routing policies (geo, weighted, failover)</li>
-                      <li>Integrating Cloud DNS with GCE, GKE and load balancers</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+        <div class="modules-accordion track-accordion pdf-rows pdf-flat">
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-01-gcp-infrastructure.pdf" data-pdf-title="GCP Infrastructure Services" data-pdf-track="GCP &amp; DevOps &middot; Part A &middot; 10 Modules &middot; 32 Hrs" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">01</span>
+                  <span class="track-module-head">
+                    <span>GCP Infrastructure Services</span>
+                    <span class="track-module-meta"><span>Part A &middot; 10 Modules &middot; 32 Hrs &middot; PDF &middot; 3 pages</span></span>
+                  </span>
                 </div>
-              </div>
-            </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Part B</span>
-                  <span>DevOps Tools &amp; Practices</span>
-                  <span class="phase-meta">&middot; 7 Modules · 31 Hrs</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Industry-standard tools for source control, CI/CD, containers, IaC and observability.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>Git &amp; Version Control</span>
-                          <span class="track-module-meta"><span>3 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Git fundamentals: init, clone, add, commit, push, pull</li>
-                      <li>Branching strategies: feature branches, Git Flow, trunk-based development</li>
-                      <li>Merge conflicts, rebasing and cherry-picking</li>
-                      <li>Working with remote repositories (GitHub/GitLab/Bitbucket)</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Jenkins — CI/CD Automation</span>
-                          <span class="track-module-meta"><span>5 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Jenkins architecture: master/agent, plugins</li>
-                      <li>Freestyle jobs vs declarative Jenkins pipelines</li>
-                      <li>Jenkinsfile: stages, steps and post actions</li>
-                      <li>Integrating Jenkins with Git, Docker and GCP</li>
-                      <li>Webhooks, build triggers and credentials management</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Docker — Containerization</span>
-                          <span class="track-module-meta"><span>4 Hrs</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Docker fundamentals: images, containers, Dockerfile</li>
-                      <li>Building, tagging and pushing images to a registry (Artifact Registry/Docker Hub)</li>
-                      <li>Docker networking and volumes</li>
-                      <li>Multi-stage builds and image optimization</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Kubernetes — Container Orchestration</span>
-                          <span class="track-module-meta"><span>5 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Kubernetes architecture: pods, nodes, control plane</li>
-                      <li>Deployments, Services, ConfigMaps and Secrets</li>
-                      <li>kubectl fundamentals and YAML manifests</li>
-                      <li>Helm basics for package management</li>
-                      <li>Deploying and managing workloads on GKE</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Terraform — Infrastructure as Code</span>
-                          <span class="track-module-meta"><span>5 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Introduction to Infrastructure as Code and Terraform basics</li>
-                      <li>Providers, resources, variables and state management</li>
-                      <li>Provisioning GCP resources: GCE, VPC, GKE, Cloud SQL with Terraform</li>
-                      <li>Modules, workspaces and remote state (GCS backend)</li>
-                      <li>Terraform plan/apply/destroy workflow in CI/CD</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>Prometheus &amp; Grafana — Monitoring</span>
-                          <span class="track-module-meta"><span>4 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Prometheus architecture: exporters, scraping and metrics</li>
-                      <li>Writing PromQL queries and setting up alert rules</li>
-                      <li>Integrating Prometheus with GKE and cloud infrastructure</li>
-                      <li>Building Grafana dashboards and visualizations</li>
-                      <li>Alerting and notification integrations</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>Real-Time Project &amp; Capstone</span>
-                          <span class="track-module-meta"><span>5 Hrs</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>End-to-end project: provisioning GCP infra with Terraform</li>
-                      <li>Building a Jenkins CI/CD pipeline for a containerized application</li>
-                      <li>Deploying to GKE with automated rollouts</li>
-                      <li>Setting up monitoring with Prometheus &amp; Grafana</li>
-                      <li>Mock interview questions and project portfolio building</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-02-devops-tools.pdf" data-pdf-title="DevOps Tools &amp; Practices" data-pdf-track="GCP &amp; DevOps &middot; Part B &middot; 6 Modules &middot; 26 Hrs" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">02</span>
+                  <span class="track-module-head">
+                    <span>DevOps Tools &amp; Practices</span>
+                    <span class="track-module-meta"><span>Part B &middot; 6 Modules &middot; 26 Hrs &middot; PDF &middot; 2 pages</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-03-projects-capstone.pdf" data-pdf-title="Real-Time Project, Capstone &amp; Mock Interviews" data-pdf-track="GCP &amp; DevOps &middot; Project &middot; 5 Hrs" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">03</span>
+                  <span class="track-module-head">
+                    <span>Real-Time Project, Capstone &amp; Mock Interviews</span>
+                    <span class="track-module-meta"><span>Project &middot; 5 Hrs &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
         </div>
 
         <!-- Curriculum CTAs -->
         <div class="curriculum-cta-box">
           <!-- Syllabus PDF: the enquiry form is shown first, the file downloads after it is submitted -->
-          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/gcp-devops-syllabus.pdf" download="Greens-Technologies-GCP-DevOps-Syllabus.pdf">
+          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-syllabus-2026.pdf" download="Greens-Technologies-GCP-DevOps-Syllabus.pdf">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download GCP &amp; DevOps Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
@@ -7197,71 +6912,83 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Build a Real GCP &amp; DevOps Project</h2>
-          <p class="section-subtitle">The capstone connects every tool in the course into one end-to-end delivery pipeline on Google Cloud, exactly as it appears in the syllabus.</p>
+          <p class="section-subtitle">The capstone connects every tool in the course into one end-to-end delivery pipeline on Google Cloud, exactly as it appears in the syllabus. Open a step to see its scope, the syllabus topics it uses and its deliverable.</p>
         </div>
 
-        <div class="projects-grid">
-          <div class="project-card">
-            <span class="project-number">Capstone Step 01</span>
-            <h3 class="project-title">Provision GCP Infrastructure with Terraform</h3>
-            <div class="project-platform">Platform: Terraform &amp; Google Cloud</div>
-            <p class="project-desc">
-              Write Terraform code to provision the VPC, Compute Engine, GKE cluster and Cloud SQL, with remote state in a GCS backend.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Terraform</span>
-              <span class="project-tag-pill">IaC</span>
-              <span class="project-tag-pill">GCS Backend</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Capstone Step 02</span>
-            <h3 class="project-title">Jenkins CI/CD Pipeline for a Containerized App</h3>
-            <div class="project-platform">Platform: Git, Jenkins &amp; Docker</div>
-            <p class="project-desc">
-              Build a declarative Jenkins pipeline that pulls from Git, builds and tags a Docker image, and pushes it to Artifact Registry.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Jenkins</span>
-              <span class="project-tag-pill">Docker</span>
-              <span class="project-tag-pill">Artifact Registry</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Capstone Step 03</span>
-            <h3 class="project-title">Deploy to GKE with Automated Rollouts</h3>
-            <div class="project-platform">Platform: Kubernetes, Helm &amp; GKE</div>
-            <p class="project-desc">
-              Deploy the application to GKE with Deployments, Services and Ingress, and roll out new versions automatically from the pipeline.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">GKE</span>
-              <span class="project-tag-pill">Kubernetes</span>
-              <span class="project-tag-pill">Helm</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Capstone Step 04</span>
-            <h3 class="project-title">Monitoring with Prometheus &amp; Grafana</h3>
-            <div class="project-platform">Platform: Prometheus, Grafana &amp; Cloud Monitoring</div>
-            <p class="project-desc">
-              Scrape application and cluster metrics, write PromQL alert rules and build Grafana dashboards for the running system.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Prometheus</span>
-              <span class="project-tag-pill">Grafana</span>
-              <span class="project-tag-pill">Alerting</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-project-01.pdf" data-pdf-title="Capstone Step 01: Provision GCP Infrastructure with Terraform" data-pdf-track="GCP &amp;amp; DevOps &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Capstone Step 01</span>
+                  <span class="project-pdf-title">Provision GCP Infrastructure with Terraform</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Network, compute and cluster as code • Modules, workspaces and remote state in GCS • plan/apply/destroy</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-project-02.pdf" data-pdf-title="Capstone Step 02: Jenkins CI/CD Pipeline for a Containerized App" data-pdf-track="GCP &amp;amp; DevOps &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Capstone Step 02</span>
+                  <span class="project-pdf-title">Jenkins CI/CD Pipeline for a Containerized App</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Jenkinsfile stages • Git, Docker and GCP integration • Webhooks and credentials • Push to Artifact Registry</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-project-03.pdf" data-pdf-title="Capstone Step 03: Deploy to GKE with Automated Rollouts" data-pdf-track="GCP &amp;amp; DevOps &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Capstone Step 03</span>
+                  <span class="project-pdf-title">Deploy to GKE with Automated Rollouts</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Deployments, Services and Ingress • Scaling and rolling updates • Helm • Workloads on GKE</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-project-04.pdf" data-pdf-title="Capstone Step 04: Monitoring with Prometheus &amp; Grafana" data-pdf-track="GCP &amp;amp; DevOps &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Capstone Step 04</span>
+                  <span class="project-pdf-title">Monitoring with Prometheus &amp; Grafana</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">PromQL and alert rules • Prometheus on GKE • Grafana dashboards • Notification integrations</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
           <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
           <p>
             <strong>Your portfolio tells the story:</strong> In interviews, walk through your Terraform code, the CI/CD pipeline, the GKE deployment and your monitoring dashboards. An end-to-end project you built yourself is what Cloud and DevOps hiring managers look for.
           </p>
-          <button class="btn btn-accent btn-sm" onclick="openLeadModal('Portfolio Review Request')">
-            Review Sample Portfolio
+          <button type="button" class="btn btn-accent btn-sm" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/gcp-devops/gcp-sample-resume.pdf" data-pdf-title="Sample Resume - Cloud DevOps Engineer (GCP)" data-pdf-track="GCP &amp; DevOps" onclick="openPdf(this)">
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View Sample Resume
           </button>
         </div>
       </div>
@@ -8859,6 +8586,23 @@
         .catch(() => window.open(url, '_blank', 'noopener'));
     }
 
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
+    }
+
     function gateBrochureDownload(e) {
       e.preventDefault();
       const link = e.currentTarget;
@@ -9216,6 +8960,7 @@
       if (window.ResizeObserver) new ResizeObserver(set).observe(strip);
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     // Pay After Placement: gentle entrance when it scrolls into view
     (() => {
@@ -9231,6 +8976,103 @@
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
     })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   </script>
   <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
   <style>

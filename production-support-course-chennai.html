@@ -5583,6 +5583,133 @@
       .pap-actions .btn { flex: none; width: 100%; }
     }
 
+    .project-pdf-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-pdf-sub { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1023px) { .project-pdf-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .project-pdf-list.cols-3 { grid-template-columns: 1fr; } }
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Single trainer: full-width card */
+    .faculty-grid.single { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .faculty-grid.single .faculty-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "head details" "badge details" "bio details";
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        column-gap: 44px; row-gap: 14px; align-items: start;
+        padding: 34px 40px;
+      }
+      .faculty-grid.single .faculty-card:not(:has(.faculty-placed-badge)) { grid-template-areas: "head details" "bio details"; grid-template-rows: auto 1fr; }
+      .faculty-grid.single .faculty-header { grid-area: head; }
+      .faculty-grid.single .faculty-placed-badge { grid-area: badge; justify-self: start; }
+      .faculty-grid.single .faculty-bio { grid-area: bio; font-size: 0.95rem; }
+      .faculty-grid.single .faculty-details-list { grid-area: details; align-self: start; justify-content: flex-start; gap: 12px; padding: 20px 22px; font-size: 0.88rem; }
+      .faculty-grid.single .faculty-detail-label { min-width: 150px; }
+    }
+    @media (max-width: 767px) {
+      .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
+    }
+
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
+    .pdf-flat { max-width: 960px; margin: 0 auto 36px; display: grid; gap: 12px; }
+    .pdf-flat .accordion-item { margin: 0; }
   </style>
 </head>
 <body>
@@ -6673,275 +6800,61 @@
           <p class="section-subtitle">Taken from the official Greens Technologies Production Support Programme syllabus: 2 months, about 3 classes a week, 8 modules from SQL basics to a real support ticket simulation. Week counts are approximate pacing guides and may vary a little between batches.</p>
         </div>
 
-        <div class="curriculum-panel" id="currMain">
-          <div class="phase-accordion">
-            <div class="phase-item active">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Part A</span>
-                  <span>SQL — Basics to Real-World</span>
-                  <span class="phase-meta">&middot; Weeks 1–5 · Topics 1–15</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Everything a support engineer needs to query, fix and tune data.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M01</span>
-                        <span class="track-module-head">
-                          <span>SQL Basics &amp; Table Design</span>
-                          <span class="track-module-meta"><span>Week 1</span> &middot; <span>6 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Database, table, row and column; SQL types: DDL, DML, DQL, DCL, TCL</li>
-                      <li>Data types: INT, VARCHAR, DATE, DECIMAL, BOOLEAN</li>
-                      <li>CREATE, ALTER, DROP, TRUNCATE</li>
-                      <li>Constraints: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, DEFAULT, CHECK</li>
-                      <li>SELECT and WHERE (=, &gt;, &lt;, AND, OR, NOT, IN, BETWEEN, LIKE, IS NULL)</li>
-                      <li>ORDER BY, LIMIT, DISTINCT and aliases (AS)</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M02</span>
-                        <span class="track-module-head">
-                          <span>Modify, Aggregate &amp; Functions</span>
-                          <span class="track-module-meta"><span>Week 2</span> &middot; <span>6 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>INSERT, UPDATE, DELETE</li>
-                      <li>COUNT, SUM, AVG, MIN, MAX; GROUP BY and HAVING</li>
-                      <li>String functions: CONCAT, SUBSTRING, UPPER, LOWER, TRIM, LENGTH</li>
-                      <li>Date functions: NOW, DATEDIFF, DATE_FORMAT, EXTRACT</li>
-                      <li>Number functions: ROUND, CEIL, FLOOR, ABS</li>
-                      <li>NULL handling: COALESCE, IFNULL; CASE WHEN</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M03</span>
-                        <span class="track-module-head">
-                          <span>Joins, Set Ops &amp; Subqueries</span>
-                          <span class="track-module-meta"><span>Week 3</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>INNER, LEFT, RIGHT, FULL, SELF and CROSS JOIN</li>
-                      <li>UNION, UNION ALL, INTERSECT, EXCEPT / MINUS</li>
-                      <li>Subqueries in WHERE, FROM and SELECT; correlated subqueries</li>
-                      <li>EXISTS and NOT EXISTS</li>
-                      <li>CTE (WITH) and recursive CTE</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M04</span>
-                        <span class="track-module-head">
-                          <span>Window Functions &amp; Advanced DB</span>
-                          <span class="track-module-meta"><span>Week 4</span> &middot; <span>6 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>ROW_NUMBER, RANK, DENSE_RANK; LAG, LEAD; NTILE</li>
-                      <li>Running totals (SUM OVER); PARTITION BY, ORDER BY</li>
-                      <li>Views; clustered, non-clustered and composite indexes</li>
-                      <li>EXPLAIN / execution plans</li>
-                      <li>Stored procedures, user-defined functions and triggers</li>
-                      <li>Transactions: COMMIT, ROLLBACK, SAVEPOINT; ACID, isolation levels, locks and deadlocks</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M05</span>
-                        <span class="track-module-head">
-                          <span>Design, Performance &amp; Real-World SQL</span>
-                          <span class="track-module-meta"><span>Week 5</span> &middot; <span>6 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Normalization (1NF–3NF, BCNF) and denormalization</li>
-                      <li>ER diagrams; star and snowflake schema; fact and dimension tables</li>
-                      <li>Query optimization techniques and indexing strategy</li>
-                      <li>Partitioning and avoiding common slow-query mistakes</li>
-                      <li>ETL / ELT basics; warehouse tools such as Amazon Redshift</li>
-                      <li>Security: roles, GRANT, REVOKE; backup and restore; PIVOT / UNPIVOT; JSON in SQL</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+        <div class="modules-accordion track-accordion pdf-rows pdf-flat">
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-01-sql-foundations.pdf" data-pdf-title="SQL Foundations: Basics, Functions, Joins &amp; CTE" data-pdf-track="Production Support &middot; Part A &middot; Weeks 1–3 &middot; Topics 1–9" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">01</span>
+                  <span class="track-module-head">
+                    <span>SQL Foundations: Basics, Functions, Joins &amp; CTE</span>
+                    <span class="track-module-meta"><span>Part A &middot; Weeks 1–3 &middot; Topics 1–9 &middot; PDF &middot; 1 page</span></span>
+                  </span>
                 </div>
-              </div>
-            </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Part B</span>
-                  <span>Jira, Cloud, Windows &amp; Linux Support</span>
-                  <span class="phase-meta">&middot; Weeks 6–8 · Topics 16–30</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">The day-to-day skills of a production support engineer, all lab-based.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M06</span>
-                        <span class="track-module-head">
-                          <span>Jira &amp; Cloud Basics</span>
-                          <span class="track-module-meta"><span>Week 6</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Jira: tickets, priority, status and workflow; how support teams work on issues</li>
-                      <li>Create and connect to a cloud server</li>
-                      <li>Access control and securing cloud resources</li>
-                      <li>Cloud storage basics and how to use it</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M07</span>
-                        <span class="track-module-head">
-                          <span>Windows Troubleshooting</span>
-                          <span class="track-module-meta"><span>Week 7</span> &middot; <span>6 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Windows commands to find system and user details</li>
-                      <li>Windows commands to diagnose network connectivity issues</li>
-                      <li>Slow PC and hanging applications: find and fix performance problems</li>
-                      <li>User accounts: forgotten passwords and creating new users</li>
-                      <li>Printer not working: step-by-step fault checks</li>
-                      <li>Windows repair: corrupted files and random errors</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">M08</span>
-                        <span class="track-module-head">
-                          <span>Support Practicals &amp; Ticket Simulation</span>
-                          <span class="track-module-meta"><span>Week 8</span> &middot; <span>5 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Mini ticket simulation: handle a support ticket end to end</li>
-                      <li>Hardware inventory: list and document system hardware</li>
-                      <li>Drivers and devices: check, update and fix</li>
-                      <li>Windows updates: manage and troubleshoot</li>
-                      <li>Disk and storage: check disk health and free up space</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">Linux</span>
-                        <span class="track-module-head">
-                          <span>Linux Basic Commands</span>
-                          <span class="track-module-meta"><span>Weeks 7–8</span> &middot; <span>6 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Navigation and files: pwd, ls, cd, mkdir, touch, cp, mv, rm</li>
-                      <li>Identify the server and user: uname -a, whoami, hostname</li>
-                      <li>Viewing and searching: cat, less, head, tail -f, grep and find</li>
-                      <li>Permissions and users: ls -l, chmod, chown, sudo, useradd</li>
-                      <li>Processes and resources: ps, top, kill, df -h, du -sh, free -m</li>
-                      <li>Network and logs: ping, ip a, ss / netstat, curl, ssh, /var/log, journalctl, systemctl status</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-02-advanced-sql.pdf" data-pdf-title="Advanced SQL: Window Functions, Design &amp; Performance" data-pdf-track="Production Support &middot; Part A &middot; Weeks 4–5 &middot; Topics 10–15" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">02</span>
+                  <span class="track-module-head">
+                    <span>Advanced SQL: Window Functions, Design &amp; Performance</span>
+                    <span class="track-module-meta"><span>Part A &middot; Weeks 4–5 &middot; Topics 10–15 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-03-jira-cloud-windows.pdf" data-pdf-title="Jira, Cloud &amp; Windows Troubleshooting" data-pdf-track="Production Support &middot; Part B &middot; Weeks 6–7 &middot; Topics 16–25" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">03</span>
+                  <span class="track-module-head">
+                    <span>Jira, Cloud &amp; Windows Troubleshooting</span>
+                    <span class="track-module-meta"><span>Part B &middot; Weeks 6–7 &middot; Topics 16–25 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-04-practicals-linux.pdf" data-pdf-title="Support Practicals, Ticket Simulation &amp; Linux" data-pdf-track="Production Support &middot; Part B &middot; Weeks 7–8 &middot; Topics 26–30 + Linux" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">04</span>
+                  <span class="track-module-head">
+                    <span>Support Practicals, Ticket Simulation &amp; Linux</span>
+                    <span class="track-module-meta"><span>Part B &middot; Weeks 7–8 &middot; Topics 26–30 + Linux &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
         </div>
 
         <!-- Curriculum CTAs -->
         <div class="curriculum-cta-box">
           <!-- Syllabus PDF: the enquiry form is shown first, the file downloads after it is submitted -->
-          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/production-support-syllabus.pdf" download="Greens-Technologies-Production-Support-Syllabus.pdf">
+          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-syllabus-2026.pdf" download="Greens-Technologies-Production-Support-Syllabus.pdf">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Production Support Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
@@ -6958,71 +6871,83 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Practise Real Support Work</h2>
-          <p class="section-subtitle">Every week is lab-based. These hands-on exercises come straight from the syllabus and mirror what support teams handle every day.</p>
+          <p class="section-subtitle">Every week is lab-based. These hands-on exercises come straight from the syllabus and mirror what support teams handle every day. Open a lab to see its focus and the syllabus topics it uses.</p>
         </div>
 
-        <div class="projects-grid">
-          <div class="project-card">
-            <span class="project-number">Capstone 01</span>
-            <h3 class="project-title">Mini Ticket Simulation</h3>
-            <div class="project-platform">Platform: Jira, SQL, Windows &amp; Linux</div>
-            <p class="project-desc">
-              Handle a support ticket from report to resolution, just like a real support shift: log it in Jira, investigate, fix and document.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Jira</span>
-              <span class="project-tag-pill">Incident Handling</span>
-              <span class="project-tag-pill">RCA</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Lab 02</span>
-            <h3 class="project-title">Find &amp; Fix Slow Queries</h3>
-            <div class="project-platform">Platform: SQL</div>
-            <p class="project-desc">
-              Use EXPLAIN plans, indexing strategy and query rewrites to speed up slow SQL, and fix data issues safely with transactions.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">SQL</span>
-              <span class="project-tag-pill">Indexes</span>
-              <span class="project-tag-pill">Transactions</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Lab 03</span>
-            <h3 class="project-title">Windows Troubleshooting Clinic</h3>
-            <div class="project-platform">Platform: Windows</div>
-            <p class="project-desc">
-              Diagnose network problems, slow PCs, printer faults, update failures and disk errors with Windows commands and tools.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Network</span>
-              <span class="project-tag-pill">Printers</span>
-              <span class="project-tag-pill">Updates</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Lab 04</span>
-            <h3 class="project-title">Linux Server Investigation</h3>
-            <div class="project-platform">Platform: Linux</div>
-            <p class="project-desc">
-              Trace an issue on a Linux server using logs, processes, disk and memory checks, and network commands.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">journalctl</span>
-              <span class="project-tag-pill">grep</span>
-              <span class="project-tag-pill">systemctl</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-lab-01.pdf" data-pdf-title="Capstone 01: Mini Ticket Simulation" data-pdf-track="Production Support &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Capstone 01</span>
+                  <span class="project-pdf-title">Mini Ticket Simulation</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Jira, SQL, Windows &amp; Linux • Topics 16 and 26</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-lab-02.pdf" data-pdf-title="Lab 02: Find &amp; Fix Slow Queries" data-pdf-track="Production Support &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 02</span>
+                  <span class="project-pdf-title">Find &amp; Fix Slow Queries</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">SQL • Topics 11, 12 and 14</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-lab-03.pdf" data-pdf-title="Lab 03: Windows Troubleshooting Clinic" data-pdf-track="Production Support &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 03</span>
+                  <span class="project-pdf-title">Windows Troubleshooting Clinic</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Windows • Topics 21, 22, 24, 29 and 30</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-lab-04.pdf" data-pdf-title="Lab 04: Linux Server Investigation" data-pdf-track="Production Support &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 04</span>
+                  <span class="project-pdf-title">Linux Server Investigation</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Linux • L2, L4 and L5</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
           <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
           <p>
             <strong>Your portfolio tells the story:</strong> In support interviews, walk through how you investigated and resolved tickets: the SQL you ran, the logs you checked and how you documented the fix. Real troubleshooting stories set you apart.
           </p>
-          <button class="btn btn-accent btn-sm" onclick="openLeadModal('Portfolio Review Request')">
-            Review Sample Portfolio
+          <button type="button" class="btn btn-accent btn-sm" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/production%20support/ps-sample-resume.pdf" data-pdf-title="Sample Resume - Production Support Engineer" data-pdf-track="Production Support" onclick="openPdf(this)">
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View Sample Resume
           </button>
         </div>
       </div>
@@ -8620,6 +8545,23 @@
         .catch(() => window.open(url, '_blank', 'noopener'));
     }
 
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
+    }
+
     function gateBrochureDownload(e) {
       e.preventDefault();
       const link = e.currentTarget;
@@ -8977,6 +8919,7 @@
       if (window.ResizeObserver) new ResizeObserver(set).observe(strip);
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     // Pay After Placement: gentle entrance when it scrolls into view
     (() => {
@@ -8992,6 +8935,103 @@
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
     })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   </script>
   <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
   <style>

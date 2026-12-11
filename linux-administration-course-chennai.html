@@ -5583,6 +5583,133 @@
       .pap-actions .btn { flex: none; width: 100%; }
     }
 
+    .project-pdf-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-pdf-sub { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1023px) { .project-pdf-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .project-pdf-list.cols-3 { grid-template-columns: 1fr; } }
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Single trainer: full-width card */
+    .faculty-grid.single { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .faculty-grid.single .faculty-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "head details" "badge details" "bio details";
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        column-gap: 44px; row-gap: 14px; align-items: start;
+        padding: 34px 40px;
+      }
+      .faculty-grid.single .faculty-card:not(:has(.faculty-placed-badge)) { grid-template-areas: "head details" "bio details"; grid-template-rows: auto 1fr; }
+      .faculty-grid.single .faculty-header { grid-area: head; }
+      .faculty-grid.single .faculty-placed-badge { grid-area: badge; justify-self: start; }
+      .faculty-grid.single .faculty-bio { grid-area: bio; font-size: 0.95rem; }
+      .faculty-grid.single .faculty-details-list { grid-area: details; align-self: start; justify-content: flex-start; gap: 12px; padding: 20px 22px; font-size: 0.88rem; }
+      .faculty-grid.single .faculty-detail-label { min-width: 150px; }
+    }
+    @media (max-width: 767px) {
+      .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
+    }
+
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
+    .pdf-flat { max-width: 960px; margin: 0 auto 36px; display: grid; gap: 12px; }
+    .pdf-flat .accordion-item { margin: 0; }
   </style>
 </head>
 <body>
@@ -6700,521 +6827,61 @@
           <p class="section-subtitle">Taken from the Greens Technologies RHCSA RHEL 10 training syllabus: 8 weeks, 17 Linux chapters plus 2 optional add-on modules (Docker and Ansible), with hands-on demonstrations, guided exercises and practice labs.</p>
         </div>
 
-        <div class="curriculum-panel" id="currMain">
-          <div class="phase-accordion">
-            <div class="phase-item active">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 1</span>
-                  <span>Foundations</span>
-                  <span class="phase-meta">&middot; Weeks 1–2 · Chapters 1–6</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Linux foundations, access control and performance.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>Access Systems and Obtain Support</span>
-                          <span class="track-module-meta"><span>Week 1</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Edit text files</li>
-                      <li>Configure SSH keys</li>
-                      <li>Access documentation and support</li>
-                      <li>System diagnostics and Insights</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Manage Files from the Command Line</span>
-                          <span class="track-module-meta"><span>Week 1</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Linux filesystem hierarchy</li>
-                      <li>Hard and symbolic links</li>
-                      <li>Globbing and shell expansion</li>
-                      <li>File management</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Manage Local Users and Groups</span>
-                          <span class="track-module-meta"><span>Week 1</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Users and groups</li>
-                      <li>Sudo and superuser access</li>
-                      <li>Account and password administration</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Control Access to Files</span>
-                          <span class="track-module-meta"><span>Week 2</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Ownership and permissions</li>
-                      <li>Umask and default permissions</li>
-                      <li>File access control lists (ACLs)</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Manage SELinux Security</span>
-                          <span class="track-module-meta"><span>Week 2</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>SELinux modes</li>
-                      <li>File contexts</li>
-                      <li>Booleans</li>
-                      <li>Troubleshoot access denials</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>Tune System Performance</span>
-                          <span class="track-module-meta"><span>Week 2</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Processes and signals</li>
-                      <li>Monitoring</li>
-                      <li>Tuning profiles</li>
-                      <li>Nice and renice</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+        <div class="modules-accordion track-accordion pdf-rows pdf-flat">
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-01-foundations.pdf" data-pdf-title="Foundations" data-pdf-track="Linux Administration (RHCSA) &middot; Phase 1 &middot; Weeks 1–2 &middot; Chapters 1–6" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">01</span>
+                  <span class="track-module-head">
+                    <span>Foundations</span>
+                    <span class="track-module-meta"><span>Phase 1 &middot; Weeks 1–2 &middot; Chapters 1–6 &middot; PDF &middot; 1 page</span></span>
+                  </span>
                 </div>
-              </div>
-            </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 2</span>
-                  <span>System Administration</span>
-                  <span class="phase-meta">&middot; Weeks 3–4 · Chapters 7–10</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Scheduling, software packages and storage administration.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>Schedule Future Tasks</span>
-                          <span class="track-module-meta"><span>Week 3</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Cron jobs</li>
-                      <li>Recurring system tasks</li>
-                      <li>Systemd timers</li>
-                      <li>Temporary file management</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">08</span>
-                        <span class="track-module-head">
-                          <span>Install and Update Software Packages</span>
-                          <span class="track-module-meta"><span>Week 3</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Red Hat registration</li>
-                      <li>DNF and RPM</li>
-                      <li>Repositories</li>
-                      <li>Software updates</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">09</span>
-                        <span class="track-module-head">
-                          <span>Manage Basic Storage</span>
-                          <span class="track-module-meta"><span>Week 4</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Mounting</li>
-                      <li>Partitions and filesystems</li>
-                      <li>Persistent fstab mounts</li>
-                      <li>Swap</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">10</span>
-                        <span class="track-module-head">
-                          <span>Manage Storage Stack</span>
-                          <span class="track-module-meta"><span>Week 4</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>LVM physical volumes, volume groups and logical volumes</li>
-                      <li>Extend storage</li>
-                      <li>Layered storage</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 3</span>
-                  <span>Security, Networking &amp; RHCSA Review</span>
-                  <span class="phase-meta">&middot; Weeks 5–7 · Chapters 11–17</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-02-system-administration.pdf" data-pdf-title="System Administration" data-pdf-track="Linux Administration (RHCSA) &middot; Phase 2 &middot; Weeks 3–4 &middot; Chapters 7–10" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">02</span>
+                  <span class="track-module-head">
+                    <span>System Administration</span>
+                    <span class="track-module-meta"><span>Phase 2 &middot; Weeks 3–4 &middot; Chapters 7–10 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Services, boot and logging, networking and security, then a full RHCSA review.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">11</span>
-                        <span class="track-module-head">
-                          <span>Control Services and Boot Process</span>
-                          <span class="track-module-meta"><span>Week 5</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Systemd units and targets</li>
-                      <li>Manage services</li>
-                      <li>Root password recovery</li>
-                      <li>Boot repair</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">12</span>
-                        <span class="track-module-head">
-                          <span>Analyze and Store Logs</span>
-                          <span class="track-module-meta"><span>Week 5</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>System logging</li>
-                      <li>Rsyslog and journalctl</li>
-                      <li>Persistent journal</li>
-                      <li>Time synchronization</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">13</span>
-                        <span class="track-module-head">
-                          <span>Manage Networking</span>
-                          <span class="track-module-meta"><span>Week 6</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Validate networking</li>
-                      <li>Configure IP with nmcli</li>
-                      <li>Hostnames and DNS</li>
-                      <li>Troubleshoot connectivity</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">14</span>
-                        <span class="track-module-head">
-                          <span>Access Network-Attached Storage</span>
-                          <span class="track-module-meta"><span>Week 6</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>NFS mounts</li>
-                      <li>Persistent network storage</li>
-                      <li>Autofs automount</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">15</span>
-                        <span class="track-module-head">
-                          <span>Manage Network Security</span>
-                          <span class="track-module-meta"><span>Week 6</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Firewalld zones, services and ports</li>
-                      <li>Test firewall rules</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">16</span>
-                        <span class="track-module-head">
-                          <span>Booting Process</span>
-                          <span class="track-module-meta"><span>Week 7</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Linux boot sequence</li>
-                      <li>GRUB2 bootloader</li>
-                      <li>Systemd targets</li>
-                      <li>Boot troubleshooting and recovery</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">17</span>
-                        <span class="track-module-head">
-                          <span>Comprehensive RHCSA Review</span>
-                          <span class="track-module-meta"><span>Week 7</span> &middot; <span>1 Topic</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Integrated labs: boot, storage, SELinux, users, networking and services</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 4</span>
-                  <span>Extensions (Optional Add-Ons)</span>
-                  <span class="phase-meta">&middot; Week 8 · Chapters 18–19</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-03-security-networking-review.pdf" data-pdf-title="Security, Networking &amp; RHCSA Review" data-pdf-track="Linux Administration (RHCSA) &middot; Phase 3 &middot; Weeks 5–7 &middot; Chapters 11–17" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">03</span>
+                  <span class="track-module-head">
+                    <span>Security, Networking &amp; RHCSA Review</span>
+                    <span class="track-module-meta"><span>Phase 3 &middot; Weeks 5–7 &middot; Chapters 11–17 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Optional modules included in the Linux + Docker + Ansible package.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">18</span>
-                        <span class="track-module-head">
-                          <span>Docker Containers</span>
-                          <span class="track-module-meta"><span>Week 8</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Docker images, containers and commands</li>
-                      <li>Dockerfiles</li>
-                      <li>Volumes, networking and Compose basics</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">19</span>
-                        <span class="track-module-head">
-                          <span>Ansible Automation</span>
-                          <span class="track-module-meta"><span>Week 8</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Inventory and SSH</li>
-                      <li>Ad-hoc commands</li>
-                      <li>YAML playbooks</li>
-                      <li>Variables, handlers, roles and administration automation</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-04-docker-ansible.pdf" data-pdf-title="Extensions (Optional Docker &amp; Ansible)" data-pdf-track="Linux Administration (RHCSA) &middot; Phase 4 &middot; Week 8 &middot; Chapters 18–19" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">04</span>
+                  <span class="track-module-head">
+                    <span>Extensions (Optional Docker &amp; Ansible)</span>
+                    <span class="track-module-meta"><span>Phase 4 &middot; Week 8 &middot; Chapters 18–19 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
         </div>
 
         <!-- Curriculum CTAs -->
         <div class="curriculum-cta-box">
           <!-- Syllabus PDF: the enquiry form is shown first, the file downloads after it is submitted -->
-          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/linux-administration-syllabus.pdf" download="Greens-Technologies-Linux-Administration-Syllabus.pdf">
+          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-syllabus-2026.pdf" download="Greens-Technologies-Linux-Administration-Syllabus.pdf">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Linux Administration Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
@@ -7231,71 +6898,83 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Build Real Linux Administration Skills</h2>
-          <p class="section-subtitle">Hands-on labs taken from the syllabus, practised the way the RHCSA exam tests them: on live systems, against the clock.</p>
+          <p class="section-subtitle">Hands-on labs taken from the syllabus, practised the way the RHCSA exam tests them: on live systems, against the clock. Open a lab to see its focus and the syllabus chapters it uses.</p>
         </div>
 
-        <div class="projects-grid">
-          <div class="project-card">
-            <span class="project-number">Lab 01</span>
-            <h3 class="project-title">Storage with LVM</h3>
-            <div class="project-platform">Platform: Partitions, LVM &amp; fstab</div>
-            <p class="project-desc">
-              Create partitions and filesystems, build volume groups and logical volumes, extend storage and make mounts and swap persistent.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">LVM</span>
-              <span class="project-tag-pill">fstab</span>
-              <span class="project-tag-pill">Swap</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Lab 02</span>
-            <h3 class="project-title">SELinux &amp; Firewall Hardening</h3>
-            <div class="project-platform">Platform: SELinux &amp; firewalld</div>
-            <p class="project-desc">
-              Set SELinux modes, fix file contexts and booleans, troubleshoot access denials, and lock down services with firewalld zones.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">SELinux</span>
-              <span class="project-tag-pill">firewalld</span>
-              <span class="project-tag-pill">Security</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Lab 03</span>
-            <h3 class="project-title">Boot Recovery &amp; Root Password Reset</h3>
-            <div class="project-platform">Platform: GRUB2 &amp; systemd</div>
-            <p class="project-desc">
-              Recover a system that will not boot, reset a lost root password, and switch systemd targets safely.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">GRUB2</span>
-              <span class="project-tag-pill">systemd</span>
-              <span class="project-tag-pill">Recovery</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Review 04</span>
-            <h3 class="project-title">Comprehensive RHCSA Practice</h3>
-            <div class="project-platform">Platform: All RHCSA objectives</div>
-            <p class="project-desc">
-              Integrated labs covering boot, storage, SELinux, users, networking and services, run as an exam-style practice.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">RHCSA</span>
-              <span class="project-tag-pill">EX200</span>
-              <span class="project-tag-pill">Exam Practice</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-lab-01.pdf" data-pdf-title="Lab 01: Storage with LVM" data-pdf-track="Linux Administration (RHCSA) &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 01</span>
+                  <span class="project-pdf-title">Storage with LVM</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Partitions, LVM &amp; fstab • Chapters 9-10</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-lab-02.pdf" data-pdf-title="Lab 02: SELinux &amp; Firewall Hardening" data-pdf-track="Linux Administration (RHCSA) &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 02</span>
+                  <span class="project-pdf-title">SELinux &amp; Firewall Hardening</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">SELinux &amp; firewalld • Chapters 5 and 15</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-lab-03.pdf" data-pdf-title="Lab 03: Boot Recovery &amp; Root Password Reset" data-pdf-track="Linux Administration (RHCSA) &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 03</span>
+                  <span class="project-pdf-title">Boot Recovery &amp; Root Password Reset</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">GRUB2 &amp; systemd • Chapters 11 and 16</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-lab-04.pdf" data-pdf-title="Review 04: Comprehensive RHCSA Practice" data-pdf-track="Linux Administration (RHCSA) &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Review 04</span>
+                  <span class="project-pdf-title">Comprehensive RHCSA Practice</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">All RHCSA objectives • Chapter 17</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
           <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
           <p>
             <strong>Your portfolio tells the story:</strong> In interviews, explain how you would recover a failed boot, extend a full filesystem with LVM, or fix an SELinux denial. Practical, step-by-step answers from real labs are what Linux hiring managers look for.
           </p>
-          <button class="btn btn-accent btn-sm" onclick="openLeadModal('Portfolio Review Request')">
-            Review Sample Portfolio
+          <button type="button" class="btn btn-accent btn-sm" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/linux%20administration/lx-sample-resume.pdf" data-pdf-title="Sample Resume - Linux System Administrator (RHCSA)" data-pdf-track="Linux Administration (RHCSA)" onclick="openPdf(this)">
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View Sample Resume
           </button>
         </div>
       </div>
@@ -8893,6 +8572,23 @@
         .catch(() => window.open(url, '_blank', 'noopener'));
     }
 
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
+    }
+
     function gateBrochureDownload(e) {
       e.preventDefault();
       const link = e.currentTarget;
@@ -9250,6 +8946,7 @@
       if (window.ResizeObserver) new ResizeObserver(set).observe(strip);
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     // Pay After Placement: gentle entrance when it scrolls into view
     (() => {
@@ -9265,6 +8962,103 @@
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
     })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   </script>
   <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
   <style>

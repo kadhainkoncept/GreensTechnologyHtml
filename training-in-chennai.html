@@ -20,6 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <script>/* entrance animations: hide animated elements before first paint (only when motion is allowed) */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tc-anim');</script>
   <style>    /* ============ THEME – greens from the Greens Technologies logo ============ */
     :root {
       --green:        #1b3a1c;   /* logo text green */
@@ -686,7 +688,7 @@
 
     .reveal { opacity: 0; transform: translateY(30px); transition: all .7s ease; }
     .reveal.show { opacity: 1; transform: none; }
-    .gsap-on .reveal { opacity: 1; transform: none; transition: none; }
+    .gsap-on .reveal { transition: none; }
 
     /* ============ MOBILE MENU (top drop-down drawer, same as course pages) ============ */
     .nav-cta-m { display: none; white-space: nowrap; }
@@ -1019,47 +1021,116 @@
     }
 
     /* ============ TRAINING IN CHENNAI (branch directory) ============ */
-    .tc-hero { position: relative; padding: 64px 0 56px; background: radial-gradient(120% 140% at 85% 0%, #2e5a2f 0%, var(--green) 45%, var(--green-dark) 100%); color: var(--white); overflow: hidden; }
-    .tc-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000 30%, transparent); pointer-events: none; }
-    .tc-hero .container { position: relative; z-index: 1; }
-    .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 18px; }
-    .crumbs a { color: rgba(255,255,255,.9); }
-    .crumbs a:hover { color: var(--accent); }
-    .tc-hero h1 { color: var(--white); font-size: clamp(32px, 5vw, 54px); font-weight: 800; max-width: 760px; }
-    .tc-hero h1 em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--accent); }
-    .tc-hero p.lead { margin-top: 14px; max-width: 640px; font-size: 17px; color: rgba(255,255,255,.82); }
-    .tc-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; }
-    .tc-search { position: relative; flex: 1 1 320px; max-width: 440px; }
-    .tc-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; }
-    .tc-search input { width: 100%; padding: 15px 18px 15px 46px; border-radius: 14px; border: 2px solid transparent; font: inherit; font-size: 15px; color: var(--text); background: var(--white); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
-    .tc-search input:focus { outline: none; border-color: var(--accent); }
-    .tc-stats { display: flex; flex-wrap: wrap; gap: 10px; }
-    .tc-stats span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font-size: 13.5px; }
-    .tc-stats b { color: var(--accent); }
+    /* hero: light split layout with a fanned stack of centre photos */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .tc-hero { position: relative; padding: 56px 0 70px; background: linear-gradient(180deg, var(--white) 0%, var(--green-tint) 100%); overflow: hidden; }
+    .tc-hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(27,58,28,.09) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(70% 80% at 75% 40%, #000 20%, transparent 75%); pointer-events: none; }
+    .tc-hero-glow { position: absolute; width: 620px; height: 620px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,63,.22), transparent 65%); pointer-events: none; }
+    .tc-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .crumbs a { color: var(--green-mid); font-weight: 600; }
+    .crumbs a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .tc-eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .tc-eyebrow span { color: var(--accent-dark); padding: 0 4px; }
+    .tc-hero h1 { font-size: clamp(34px, 5.2vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
+    .tc-hero h1 em, .tc-head h2 em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--accent-dark); letter-spacing: -.01em; }
+    .tc-hero p.lead { margin-top: 18px; max-width: 540px; font-size: 17px; color: var(--muted); }
+    .tc-hero-search { display: flex; gap: 10px; margin-top: 28px; max-width: 560px; padding: 8px; background: var(--white); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); transition: box-shadow .25s, border-color .25s; }
+    .tc-hero-search:focus-within { border-color: var(--green-mid); box-shadow: 0 0 0 4px rgba(140,198,63,.22), var(--shadow); }
+    .tc-search { position: relative; flex: 1; min-width: 0; }
+    .tc-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; }
+    .tc-search input { width: 100%; height: 100%; min-height: 48px; padding: 0 12px 0 44px; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--text); }
+    .tc-search input:focus { outline: none; }
+    .tc-hero-search .btn { padding: 12px 20px; border-radius: 12px; white-space: nowrap; }
+    .tc-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+    .tc-chips > span { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 2px; }
+    .tc-chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); color: var(--green); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+    .tc-chip:hover, .tc-chip:focus-visible { background: var(--green); border-color: var(--green); color: var(--white); outline: none; }
 
-    .tc-branches { background: var(--green-tint); padding: 64px 0 90px; }
+    .tc-hero-art { position: relative; height: 440px; }
+    .fan { position: absolute; inset: 20px 30px 30px 50px; }
+    .fan-card { position: absolute; inset: 0; margin: 0; border-radius: 22px; overflow: hidden; background: var(--green-soft); box-shadow: 0 24px 50px rgba(16,37,18,.22); border: 6px solid var(--white); transform-origin: 50% 110%; transition: transform .9s cubic-bezier(.2,.8,.2,1); will-change: transform; backface-visibility: hidden; }
+    .fan-card::after { content: ""; position: absolute; inset: 0; background: var(--green-dark); opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+    .fan-card[data-pos="1"]::after { opacity: .1; }
+    .fan-card[data-pos="2"]::after, .fan-card[data-pos="3"]::after { opacity: .2; }
+    .fan-card img { width: 100%; height: 100%; object-fit: cover; }
+    .fan-card figcaption { position: absolute; right: 14px; bottom: 14px; transition: opacity .5s ease; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--green); font-size: 13px; font-weight: 700; }
+    .fan-card figcaption svg { color: var(--accent-dark); }
+    .fan-card:not([data-pos="0"]) figcaption { opacity: 0; }
+    .fan-card[data-pos="0"] { z-index: 4; transform: rotate(0deg) translate(0, 0); }
+    .fan-card[data-pos="1"] { z-index: 3; transform: rotate(6deg) translate(26px, 6px) scale(.97); }
+    .fan-card[data-pos="2"] { z-index: 2; transform: rotate(12deg) translate(52px, 16px) scale(.94); }
+    .fan-card[data-pos="3"] { z-index: 1; transform: rotate(-7deg) translate(-30px, 10px) scale(.94); }
+    .fan-badge { position: absolute; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-lg); }
+    .fan-badge-a { left: 0; bottom: 6px; }
+    .fan-badge-a b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 36px; line-height: 1; color: var(--green); letter-spacing: -.03em; }
+    .fan-badge-a span { font-size: 13px; line-height: 1.3; color: var(--muted); font-weight: 600; }
+    .fan-badge-b { right: 0; top: 0; background: var(--green); border-color: var(--green); color: var(--white); font-size: 14px; line-height: 1.35; }
+    .fan-badge-b svg { font-size: 22px; color: var(--accent); }
+    .fan-badge-b b { color: var(--accent); }
+    .fan-badge-b small { color: rgba(255,255,255,.72); font-size: 12px; }
+
+    /* infinite marquee of every centre area */
+    .tc-marquee { position: relative; background: var(--green); padding: 16px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .tc-marquee-track { display: flex; width: max-content; animation: tcMarquee 60s linear infinite; will-change: transform; }
+    .tc-marquee:hover .tc-marquee-track, .tc-marquee:focus-within .tc-marquee-track { animation-play-state: paused; }
+    .tc-marquee-list { display: flex; gap: 10px; padding-right: 10px; }
+    .tc-marquee-list a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.88); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+    .tc-marquee-list a svg { color: var(--accent); }
+    .tc-marquee-list a:hover, .tc-marquee-list a:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--green-dark); outline: none; }
+    .tc-marquee-list a:hover svg, .tc-marquee-list a:focus-visible svg { color: var(--green-dark); }
+    @keyframes tcMarquee { to { transform: translateX(-50%); } }
+
+    /* centres */
+    .tc-branches { background: var(--green-tint); padding: 72px 0 96px; }
+    .tc-head { text-align: center; max-width: 640px; margin: 0 auto 28px; }
+    .tc-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; }
+    .tc-head p { margin-top: 10px; color: var(--muted); font-size: 16.5px; }
+    .tc-bar { position: sticky; top: var(--tc-stick, 0px); z-index: 40; display: flex; align-items: center; gap: 16px; margin: 0 auto 30px; max-width: 760px; padding: 8px 8px 8px 8px; border-radius: 18px; background: rgba(255,255,255,.86); border: 1px solid rgba(221,230,218,.9); box-shadow: 0 12px 30px rgba(27,58,28,.08); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+    .tc-bar-search { position: relative; flex: 1; min-width: 0; }
+    .tc-bar-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 17px; }
+    .tc-bar-search input { width: 100%; min-height: 46px; padding: 0 40px 0 42px; border-radius: 12px; border: 1px solid transparent; background: var(--white); font: inherit; font-size: 15px; color: var(--text); }
+    .tc-bar-search input:focus { outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(140,198,63,.25); }
+    .tc-bar-search input::-webkit-search-cancel-button { display: none; }
+    .tc-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--green-soft); color: var(--green); font-size: 20px; line-height: 1; cursor: pointer; }
+    .tc-clear[hidden] { display: none; }
+    .tc-count { flex-shrink: 0; padding: 0 12px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .tc-count b { color: var(--green); font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; }
+
     .tc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .bc-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; transition: box-shadow .3s ease, border-color .3s ease; }
-    .bc-card:hover { box-shadow: var(--shadow-lg); border-color: var(--green-mid); }
+    .bc-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; transition: box-shadow .3s ease, border-color .3s ease; }
+    .bc-card::before { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; background: radial-gradient(260px circle at var(--mx) var(--my), rgba(140,198,63,.95), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+    .bc-card:hover { box-shadow: var(--shadow-lg); border-color: transparent; }
+    .bc-card:hover::before { opacity: 1; }
     .bc-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .bc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--green-soft); }
-    .bc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .bc-card:hover .bc-media img { transform: scale(1.05); }
-    .bc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,37,18,.55), transparent 55%); }
-    .bc-view { position: absolute; z-index: 1; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--green); font-size: 12.5px; font-weight: 700; }
+    .bc-card.is-hit { box-shadow: 0 0 0 3px var(--accent), var(--shadow-lg); }
+    .bc-media { position: relative; aspect-ratio: 16 / 11; overflow: hidden; background: var(--green-soft); }
+    .bc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .bc-card:hover .bc-media img { transform: scale(1.07); }
+    .bc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,37,18,.82) 0%, rgba(16,37,18,.25) 45%, transparent 70%); }
+    .bc-view { position: absolute; z-index: 1; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--green); font-size: 12px; font-weight: 700; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .bc-name { position: absolute; z-index: 1; left: 18px; right: 70px; bottom: 16px; color: var(--white); font-size: 23px; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+    .bc-go { position: absolute; z-index: 1; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--green-dark); font-size: 17px; transform: rotate(-45deg) scale(.85); opacity: .9; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+    .bc-card:hover .bc-go, .bc-card:focus-visible .bc-go { transform: rotate(0) scale(1); opacity: 1; }
     .bc-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
-    .bc-name { font-size: 20px; margin-bottom: 10px; }
     .bc-loc { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 13.5px; line-height: 1.55; border-radius: 8px; }
-    .bc-loc svg { margin-top: 3px; color: var(--green-mid); font-size: 16px; }
+    .bc-loc svg { margin-top: 3px; color: var(--accent-dark); font-size: 16px; }
     .bc-loc address { font-style: normal; }
     .bc-loc:hover address { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .bc-landmark { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .bc-landmark { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--green-tint); font-size: 12.5px; color: var(--muted); }
     .bc-landmark b { color: var(--green-mid); }
-    .bc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 16px; }
-    .bc-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 13.5px; font-weight: 700; color: var(--green); transition: all .2s ease; }
-    .bc-actions a:hover { border-color: var(--green); }
+    .bc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 18px; }
+    .bc-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 10px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 13.5px; font-weight: 700; color: var(--green); transition: all .2s ease; }
+    .bc-actions a:hover { border-color: var(--green); background: var(--green-tint); }
     .bc-actions a.primary { background: var(--green); border-color: var(--green); color: var(--white); }
-    .bc-actions a.primary:hover { background: var(--green-mid); }
+    .bc-actions a.primary:hover { background: var(--green-mid); border-color: var(--green-mid); }
+    /* hidden until GSAP reveals them; the class is removed if GSAP is unavailable */
+    .tc-anim .tc-reveal, .tc-anim .tc-reveal-s, .tc-anim .fan, .tc-anim .fan-badge, .tc-anim .bc-card { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .tc-marquee-track { animation: none; }
+      .tc-marquee { overflow-x: auto; }
+      .fan-card, .bc-media img, .bc-go { transition: none; }
+    }
     .tc-empty { display: none; text-align: center; padding: 40px 20px; color: var(--muted); }
     .tc-empty.show { display: block; }
     .tc-empty a { color: var(--green); font-weight: 700; text-decoration: underline; }
@@ -1096,15 +1167,43 @@
     body.bm-open { overflow: hidden; }
     .bc-card[hidden], .bm-facts li[hidden] { display: none; }
 
-    @media (max-width: 1024px) { .tc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) {
+      .tc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tc-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .tc-hero-art { height: 380px; max-width: 560px; width: 100%; margin: 0 auto; }
+    }
     @media (max-width: 820px) {
       .bm-sheet { grid-template-columns: 1fr; }
       .bm-info { padding: 22px 20px; }
     }
     @media (max-width: 600px) {
-      .tc-hero { padding: 40px 0 36px; }
+      .tc-hero { padding: 32px 0 44px; }
+      .tc-hero-search { flex-direction: column; padding: 6px; }
+      .tc-hero-search .btn { width: 100%; }
+      .tc-hero-art { height: 290px; }
+      .fan { inset: 22px 20px 26px 24px; }
+      .fan-card { border-width: 4px; border-radius: 18px; }
+      .fan-card[data-pos="1"] { transform: rotate(5deg) translate(14px, 4px) scale(.97); }
+      .fan-card[data-pos="2"] { transform: rotate(9deg) translate(26px, 10px) scale(.94); }
+      .fan-card[data-pos="3"] { transform: rotate(-6deg) translate(-16px, 8px) scale(.94); }
+      .fan-badge { padding: 10px 13px; gap: 9px; }
+      .fan-badge-a b { font-size: 28px; }
+      .fan-badge-a span { font-size: 12px; }
+      .fan-badge-b { font-size: 12.5px; }
       .tc-grid { grid-template-columns: 1fr; gap: 18px; }
-      .tc-branches { padding: 40px 0 70px; }
+      .tc-branches { padding: 48px 0 70px; }
+      .tc-eyebrow { font-size: 11px; letter-spacing: .1em; }
+      .tc-eyebrow span { padding: 0 2px; }
+      .tc-bar { gap: 8px; padding: 6px; border-radius: 16px; }
+      .tc-bar-search input { min-height: 42px; font-size: 14.5px; }
+      .tc-count { padding: 0 6px 0 0; font-size: 12.5px; }
+      .fan-badge-b { right: auto; left: 0; top: 0; }
+      .fan-badge-a { left: auto; right: 0; bottom: 0; }
+      .fan-card figcaption { right: auto; left: 12px; }
+    }
+    @media (max-width: 420px) {
+      .tc-cw { display: none; }
+      .bc-name { font-size: 21px; }
       .bm { padding: 0; align-items: end; }
       .bm-sheet { max-height: 92vh; border-radius: 20px 20px 0 0; }
       .bm-actions { grid-template-columns: 1fr 1fr; }
@@ -1345,37 +1444,82 @@
 
   <!-- ================= PAGE HERO ================= -->
   <section class="tc-hero" id="home">
-    <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="landing-page.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Training in Chennai</span></nav>
-      <h1 class="tc-reveal">Software Training in Chennai, <em>near you</em></h1>
-      <p class="lead tc-reveal">20 Greens Technologies centres across Chennai. Pick the one closest to you for a free demo class and career counselling, or tap a centre to see photos and details.</p>
-      <div class="tc-hero-row tc-reveal">
-        <label class="tc-search">
-          <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search by area or pincode</span>
-          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="search" id="tcSearch" placeholder="Search by area or pincode, e.g. Velachery or 600042" autocomplete="off" />
-        </label>
-        <div class="tc-stats">
-          <span><b>20</b> Centres in Chennai</span>
-          <span><b>Free</b> Demo Class</span>
-          <span><b>Classroom</b> &amp; Online</span>
+    <div class="tc-hero-glow" aria-hidden="true"></div>
+    <div class="container tc-hero-grid">
+      <div class="tc-hero-copy">
+        <nav class="crumbs tc-reveal" aria-label="Breadcrumb"><a href="landing-page.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Training in Chennai</span></nav>
+        <p class="tc-eyebrow tc-reveal">Classroom training <span aria-hidden="true">&middot;</span> Free demo class <span aria-hidden="true">&middot;</span> Career counselling</p>
+        <h1 class="tc-reveal">Software Training in Chennai, <em>near you</em></h1>
+        <p class="lead tc-reveal">20 Greens Technologies centres across Chennai. Pick the one closest to you for a free demo class and career counselling, or tap a centre to see photos and details.</p>
+        <form class="tc-hero-search tc-reveal" id="tcHeroForm" role="search">
+          <label class="tc-search">
+            <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search by area or pincode</span>
+            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="tcHeroSearch" placeholder="Area or pincode, e.g. Velachery or 600042" autocomplete="off" />
+          </label>
+          <button type="submit" class="btn btn-green">Find centre <svg class="i"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="tc-chips tc-reveal" role="group" aria-label="Popular areas"><span>Popular:</span><button type="button" class="tc-chip" data-q="Velachery">Velachery</button><button type="button" class="tc-chip" data-q="OMR (Thoraipakkam)">OMR (Thoraipakkam)</button><button type="button" class="tc-chip" data-q="Anna Nagar">Anna Nagar</button><button type="button" class="tc-chip" data-q="T. Nagar">T. Nagar</button><button type="button" class="tc-chip" data-q="Porur">Porur</button><button type="button" class="tc-chip" data-q="Tambaram Sanatorium">Tambaram Sanatorium</button></div>
+      </div>
+      <div class="tc-hero-art" aria-hidden="true">
+        <div class="fan" id="tcFan">
+            <figure class="fan-card" data-k="0">
+              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Adyar centre" width="720" height="450" />
+              <figcaption><svg class="i"><use href="#i-pin"/></svg> Adyar</figcaption>
+            </figure>
+            <figure class="fan-card" data-k="1">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies OMR (Thoraipakkam) centre" width="720" height="450" loading="lazy" />
+              <figcaption><svg class="i"><use href="#i-pin"/></svg> OMR (Thoraipakkam)</figcaption>
+            </figure>
+            <figure class="fan-card" data-k="2">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Tambaram Sanatorium centre" width="720" height="450" loading="lazy" />
+              <figcaption><svg class="i"><use href="#i-pin"/></svg> Tambaram Sanatorium</figcaption>
+            </figure>
+            <figure class="fan-card" data-k="3">
+              <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Navalur centre" width="720" height="450" loading="lazy" />
+              <figcaption><svg class="i"><use href="#i-pin"/></svg> Navalur</figcaption>
+            </figure>
         </div>
+        <div class="fan-badge fan-badge-a"><b>20</b><span>Centres in<br />Chennai</span></div>
+        <div class="fan-badge fan-badge-b"><svg class="i"><use href="#i-calendar"/></svg><span><b>Free</b> demo class<br /><small>Classroom &amp; Online</small></span></div>
       </div>
     </div>
   </section>
 
+  <!-- ================= AREA MARQUEE ================= -->
+  <div class="tc-marquee" aria-label="Centre areas">
+    <div class="tc-marquee-track">
+      <ul class="tc-marquee-list"><li><a href="#adyar" data-goto="adyar"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Adyar</a></li><li><a href="#omr-thoraipakkam" data-goto="omr-thoraipakkam"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>OMR (Thoraipakkam)</a></li><li><a href="#tambaram-sanatorium" data-goto="tambaram-sanatorium"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Tambaram Sanatorium</a></li><li><a href="#navalur" data-goto="navalur"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Navalur</a></li><li><a href="#porur" data-goto="porur"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Porur</a></li><li><a href="#perumbakkam" data-goto="perumbakkam"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Perumbakkam</a></li><li><a href="#anna-nagar" data-goto="anna-nagar"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Anna Nagar</a></li><li><a href="#west-tambaram" data-goto="west-tambaram"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>West Tambaram</a></li><li><a href="#velachery" data-goto="velachery"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Velachery</a></li><li><a href="#vadapalani" data-goto="vadapalani"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Vadapalani</a></li><li><a href="#avadi" data-goto="avadi"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Avadi</a></li><li><a href="#mugalivakkam" data-goto="mugalivakkam"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Mugalivakkam</a></li><li><a href="#mount-road" data-goto="mount-road"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Mount Road</a></li><li><a href="#kolathur" data-goto="kolathur"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kolathur</a></li><li><a href="#t-nagar" data-goto="t-nagar"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>T. Nagar</a></li><li><a href="#ambattur" data-goto="ambattur"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Ambattur</a></li><li><a href="#guduvancheri" data-goto="guduvancheri"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Guduvancheri</a></li><li><a href="#gowriwakkam" data-goto="gowriwakkam"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Gowriwakkam</a></li><li><a href="#tiruvottiyur" data-goto="tiruvottiyur"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Tiruvottiyur</a></li><li><a href="#poonamallee" data-goto="poonamallee"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Poonamallee</a></li></ul>
+      <ul class="tc-marquee-list" aria-hidden="true"><li><a href="#adyar" data-goto="adyar" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Adyar</a></li><li><a href="#omr-thoraipakkam" data-goto="omr-thoraipakkam" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>OMR (Thoraipakkam)</a></li><li><a href="#tambaram-sanatorium" data-goto="tambaram-sanatorium" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Tambaram Sanatorium</a></li><li><a href="#navalur" data-goto="navalur" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Navalur</a></li><li><a href="#porur" data-goto="porur" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Porur</a></li><li><a href="#perumbakkam" data-goto="perumbakkam" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Perumbakkam</a></li><li><a href="#anna-nagar" data-goto="anna-nagar" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Anna Nagar</a></li><li><a href="#west-tambaram" data-goto="west-tambaram" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>West Tambaram</a></li><li><a href="#velachery" data-goto="velachery" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Velachery</a></li><li><a href="#vadapalani" data-goto="vadapalani" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Vadapalani</a></li><li><a href="#avadi" data-goto="avadi" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Avadi</a></li><li><a href="#mugalivakkam" data-goto="mugalivakkam" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Mugalivakkam</a></li><li><a href="#mount-road" data-goto="mount-road" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Mount Road</a></li><li><a href="#kolathur" data-goto="kolathur" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Kolathur</a></li><li><a href="#t-nagar" data-goto="t-nagar" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>T. Nagar</a></li><li><a href="#ambattur" data-goto="ambattur" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Ambattur</a></li><li><a href="#guduvancheri" data-goto="guduvancheri" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Guduvancheri</a></li><li><a href="#gowriwakkam" data-goto="gowriwakkam" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Gowriwakkam</a></li><li><a href="#tiruvottiyur" data-goto="tiruvottiyur" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Tiruvottiyur</a></li><li><a href="#poonamallee" data-goto="poonamallee" tabindex="-1"><svg class="i"><use href="#i-pin"/></svg>Poonamallee</a></li></ul>
+    </div>
+  </div>
+
   <!-- ================= BRANCH GRID ================= -->
   <section class="tc-branches" id="branches">
     <div class="container">
+      <div class="tc-head">
+        <h2 class="tc-reveal-s">Every centre, <em>one tap away</em></h2>
+        <p class="tc-reveal-s">Tap a centre to see its photos, map and directions, or call us to book a free demo class there.</p>
+      </div>
+      <div class="tc-bar" id="tcBar">
+        <label class="tc-bar-search">
+          <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Filter centres by area or pincode</span>
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="tcSearch" placeholder="Filter by area or pincode" autocomplete="off" />
+          <button type="button" class="tc-clear" id="tcClear" aria-label="Clear search" hidden>&times;</button>
+        </label>
+        <p class="tc-count" id="tcCount" aria-live="polite"><span class="tc-cw">Showing </span><b>20</b> of 20<span class="tc-cw"> centres</span></p>
+      </div>
       <div class="tc-grid" id="tcGrid">
         <article class="bc-card" id="adyar" data-i="0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Adyar centre photos and details">
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Adyar centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Adyar</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Adyar</h3>
-            <a class="bc-loc" href="https://share.google/a6orw7BDvFhW0e0Ly" target="_blank" rel="noopener" aria-label="Open Adyar centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/a6orw7BDvFhW0e0Ly" target="_blank" rel="noopener" aria-label="Open Adyar centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>11 First Street, Padmanabha Nagar<br />Adyar, Chennai - 600020</address>
             </a>
@@ -1390,10 +1534,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies OMR (Thoraipakkam) centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">OMR (Thoraipakkam)</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">OMR (Thoraipakkam)</h3>
-            <a class="bc-loc" href="https://share.google/8oWecnVgKQJA5nOYW" target="_blank" rel="noopener" aria-label="Open OMR (Thoraipakkam) centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/8oWecnVgKQJA5nOYW" target="_blank" rel="noopener" aria-label="Open OMR (Thoraipakkam) centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>19, Balamurugan Garden, Rajiv Gandhi Salai<br />Thoraipakkam, Chennai - 600097</address>
             </a>
@@ -1408,10 +1553,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Tambaram Sanatorium centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Tambaram Sanatorium</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Tambaram Sanatorium</h3>
-            <a class="bc-loc" href="https://share.google/TbZAIGuiIaxMOLgEr" target="_blank" rel="noopener" aria-label="Open Tambaram Sanatorium centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/TbZAIGuiIaxMOLgEr" target="_blank" rel="noopener" aria-label="Open Tambaram Sanatorium centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 1, Appa Rao Colony<br />Tambaram Sanatorium, Chennai - 600047</address>
             </a>
@@ -1426,10 +1572,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Navalur centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Navalur</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Navalur</h3>
-            <a class="bc-loc" href="https://share.google/EDr8HiWDCKGBcfWu8" target="_blank" rel="noopener" aria-label="Open Navalur centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/EDr8HiWDCKGBcfWu8" target="_blank" rel="noopener" aria-label="Open Navalur centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 12, Rajiv Gandhi Salai (OMR), Egattur Village<br />Navalur (just before Navalur Tollgate), Chennai - 600035</address>
             </a>
@@ -1444,10 +1591,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Porur centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Porur</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Porur</h3>
-            <a class="bc-loc" href="https://share.google/PCT3sKhhUAtNq5iad" target="_blank" rel="noopener" aria-label="Open Porur centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/PCT3sKhhUAtNq5iad" target="_blank" rel="noopener" aria-label="Open Porur centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>149, 1C/1D, 1st Floor, Opp. to DLF IT Park<br />Ramapuram, Chennai - 600089</address>
             </a>
@@ -1462,10 +1610,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Perumbakkam centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Perumbakkam</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Perumbakkam</h3>
-            <a class="bc-loc" href="https://share.google/JrdDMVCqQmcdn6J7q" target="_blank" rel="noopener" aria-label="Open Perumbakkam centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/JrdDMVCqQmcdn6J7q" target="_blank" rel="noopener" aria-label="Open Perumbakkam centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>1st Floor, Plot No. 19 &amp; 20, American Advent Christian Layout<br />Sholinganallur to Medavakkam Main Road, Perumbakkam, Chennai - 600100</address>
             </a>
@@ -1480,10 +1629,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Anna Nagar centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Anna Nagar</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Anna Nagar</h3>
-            <a class="bc-loc" href="https://share.google/2EjHCxXg20uET0OLQ" target="_blank" rel="noopener" aria-label="Open Anna Nagar centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/2EjHCxXg20uET0OLQ" target="_blank" rel="noopener" aria-label="Open Anna Nagar centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>Ground Floor, New No. W125, Old No. W42, 3rd Avenue, W Block<br />Anna Nagar, Chennai - 600040</address>
             </a>
@@ -1498,10 +1648,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies West Tambaram centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">West Tambaram</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">West Tambaram</h3>
-            <a class="bc-loc" href="https://share.google/eRmf7qPqqklN17San" target="_blank" rel="noopener" aria-label="Open West Tambaram centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/eRmf7qPqqklN17San" target="_blank" rel="noopener" aria-label="Open West Tambaram centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 05, Bakthavachalam Street<br />West Tambaram, Chennai - 600045</address>
             </a>
@@ -1516,10 +1667,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Velachery centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Velachery</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Velachery</h3>
-            <a class="bc-loc" href="https://share.google/ZyOh1xcZ3z6wmFa2A" target="_blank" rel="noopener" aria-label="Open Velachery centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/ZyOh1xcZ3z6wmFa2A" target="_blank" rel="noopener" aria-label="Open Velachery centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>51-A, 2nd Floor, Velachery Road, Dhadeswaram Nagar<br />Velachery, Chennai - 600042</address>
             </a>
@@ -1534,10 +1686,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Vadapalani centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Vadapalani</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Vadapalani</h3>
-            <a class="bc-loc" href="https://share.google/D0SoO9Or2nO36cPE9" target="_blank" rel="noopener" aria-label="Open Vadapalani centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/D0SoO9Or2nO36cPE9" target="_blank" rel="noopener" aria-label="Open Vadapalani centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>79, 100 Feet Road, Thiru Nagar Colony, NGO Colony<br />Vadapalani, Chennai - 600026</address>
             </a>
@@ -1552,10 +1705,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Avadi centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Avadi</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Avadi</h3>
-            <a class="bc-loc" href="https://share.google/niX88xLf9ZFhIkqOM" target="_blank" rel="noopener" aria-label="Open Avadi centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/niX88xLf9ZFhIkqOM" target="_blank" rel="noopener" aria-label="Open Avadi centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>New No. 398, Old No. 577, CTH Road, Avadi Checkpost<br />Avadi, Chennai - 600054</address>
             </a>
@@ -1570,10 +1724,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Mugalivakkam centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Mugalivakkam</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Mugalivakkam</h3>
-            <a class="bc-loc" href="https://share.google/np21kIy6Dtu5m3RSp" target="_blank" rel="noopener" aria-label="Open Mugalivakkam centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/np21kIy6Dtu5m3RSp" target="_blank" rel="noopener" aria-label="Open Mugalivakkam centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 01, Adithi Colony, Mugalivakkam Main Road<br />Mugalivakkam, Porur, Chennai - 600116</address>
             </a>
@@ -1588,10 +1743,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Mount Road centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Mount Road</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Mount Road</h3>
-            <a class="bc-loc" href="https://share.google/nmxVbGgRqixWtjyMW" target="_blank" rel="noopener" aria-label="Open Mount Road centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/nmxVbGgRqixWtjyMW" target="_blank" rel="noopener" aria-label="Open Mount Road centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>162, Second Floor, Anna Salai, Express Estate<br />Triplicane, Chennai - 600002</address>
             </a>
@@ -1606,10 +1762,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Kolathur centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Kolathur</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Kolathur</h3>
-            <a class="bc-loc" href="https://share.google/V8w2mcjSHm6wk3wQ2" target="_blank" rel="noopener" aria-label="Open Kolathur centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/V8w2mcjSHm6wk3wQ2" target="_blank" rel="noopener" aria-label="Open Kolathur centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 7, 2nd Floor, Perambur Paper Mills Road<br />Kolathur, Chennai - 600099</address>
             </a>
@@ -1624,10 +1781,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies T. Nagar centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">T. Nagar</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">T. Nagar</h3>
-            <a class="bc-loc" href="https://share.google/75PLx9DJorttvTKck" target="_blank" rel="noopener" aria-label="Open T. Nagar centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/75PLx9DJorttvTKck" target="_blank" rel="noopener" aria-label="Open T. Nagar centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>160, North Usman Road<br />T. Nagar, Chennai - 600017</address>
             </a>
@@ -1642,10 +1800,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Ambattur centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Ambattur</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Ambattur</h3>
-            <a class="bc-loc" href="https://share.google/M6XB1gHSmK8ubrV3z" target="_blank" rel="noopener" aria-label="Open Ambattur centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/M6XB1gHSmK8ubrV3z" target="_blank" rel="noopener" aria-label="Open Ambattur centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>3rd Floor, No. 27/A, North Park Street, Secretariat Colony, Venkatapuram<br />Ambattur, Chennai - 600053</address>
             </a>
@@ -1660,10 +1819,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Guduvancheri centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Guduvancheri</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Guduvancheri</h3>
-            <a class="bc-loc" href="https://share.google/wb9oSEAuI86mIHyQr" target="_blank" rel="noopener" aria-label="Open Guduvancheri centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/wb9oSEAuI86mIHyQr" target="_blank" rel="noopener" aria-label="Open Guduvancheri centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>162, Grand Southern Trunk Road, near Guduvancheri Railway Station<br />Nandivaram, Guduvancheri - 603202</address>
             </a>
@@ -1678,10 +1838,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Gowriwakkam centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Gowriwakkam</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Gowriwakkam</h3>
-            <a class="bc-loc" href="https://share.google/SJ6foQBR851yqvEoX" target="_blank" rel="noopener" aria-label="Open Gowriwakkam centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/SJ6foQBR851yqvEoX" target="_blank" rel="noopener" aria-label="Open Gowriwakkam centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 280 K, Saranya Complex, Velachery Road, Shanthi Nagar<br />New Kunagkurichi, Gowriwakkam, Sembakkam, Chennai - 600073</address>
             </a>
@@ -1696,10 +1857,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Tiruvottiyur centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Tiruvottiyur</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Tiruvottiyur</h3>
-            <a class="bc-loc" href="https://share.google/CxF1GLMPJwzGtTDeo" target="_blank" rel="noopener" aria-label="Open Tiruvottiyur centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/CxF1GLMPJwzGtTDeo" target="_blank" rel="noopener" aria-label="Open Tiruvottiyur centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>No. 1050, 2nd Floor, Tiruvottiyur High Road, Thangal<br />Near Kaladipet, Rajakadai Metro, Chennai - 600019</address>
             </a>
@@ -1714,10 +1876,11 @@
           <div class="bc-media">
             <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=720&q=70" alt="Greens Technologies Poonamallee centre" loading="lazy" width="720" height="450" />
             <span class="bc-view"><svg class="i"><use href="#i-camera"/></svg> View centre</span>
+            <h3 class="bc-name">Poonamallee</h3>
+            <span class="bc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="bc-body">
-            <h3 class="bc-name">Poonamallee</h3>
-            <a class="bc-loc" href="https://share.google/kVZMYJx1huDLxTzK2" target="_blank" rel="noopener" aria-label="Open Poonamallee centre location in Google Maps">
+                        <a class="bc-loc" href="https://share.google/kVZMYJx1huDLxTzK2" target="_blank" rel="noopener" aria-label="Open Poonamallee centre location in Google Maps">
               <svg class="i"><use href="#i-pin"/></svg>
               <address>Om Sakthi Plaza, First Floor, Old No. 1, New No. 126, Avadi Road<br />Karayanchavadi, Poonamallee, Chennai - 600056</address>
             </a>
@@ -1788,7 +1951,7 @@
             <label class="enq-field"><span>Full name *</span><input name="name" autocomplete="name" required minlength="2" placeholder="Your name" /></label>
             <label class="enq-field"><span>Mobile number *</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile" /></label>
             <label class="enq-field enq-wide"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
-            <label class="enq-field"><span>Course *</span><select name="course" required><option value="">Select a course</option><option>Java Full Stack</option><option>Data Engineering</option><option>Data Analytics</option><option>Data Science with ML &amp; MLOps</option><option>Artificial Intelligence</option><option>AWS DevOps</option><option>Azure DevOps</option><option>GCP &amp; DevOps</option><option>Cyber Security</option><option>CCNA Networking</option><option>Linux Administration</option><option>Production Support</option><option>APM Engineering</option><option>Playwright with Gen AI</option><option>Workday HCM</option><option>AutoCAD</option><option>Graphic Design</option><option>Interior Design</option><option>Video &amp; Audio Editing</option><option>Python Programming</option><option>Digital Marketing</option><option>Other / Not sure</option></select></label>
+            <label class="enq-field"><span>Course *</span><select name="course" required><option value="">Select a course</option><option>Java Full Stack</option><option>Data Engineering</option><option>Data Analytics</option><option>Data Science with GenAI</option><option>Artificial Intelligence</option><option>AWS DevOps</option><option>Azure DevOps</option><option>GCP &amp; DevOps</option><option>Cyber Security</option><option>CCNA Networking</option><option>Linux Administration</option><option>Production Support</option><option>APM Engineering</option><option>Playwright with Gen AI</option><option>Workday HCM</option><option>AutoCAD</option><option>Graphic Design</option><option>Interior Design</option><option>Video &amp; Audio Editing</option><option>Python Programming</option><option>Digital Marketing</option><option>Other / Not sure</option></select></label>
             <label class="enq-field"><span>Training mode</span><select name="mode"><option>Classroom</option><option>Live Online</option><option>Not sure yet</option></select></label>
             <label class="enq-field enq-wide"><span>Preferred centre</span><select name="branch" id="enqBranch"><option value="">Nearest to me</option></select></label>
           </div>
@@ -1906,8 +2069,11 @@
     /* ---------- Search by area / pincode ---------- */
     const tcCards = [...document.querySelectorAll('.bc-card')];
     const tcEmpty = document.getElementById('tcEmpty');
-    document.getElementById('tcSearch').addEventListener('input', e => {
-      const q = e.target.value.trim().toLowerCase();
+    const tcSearch = document.getElementById('tcSearch');
+    const tcCount = document.getElementById('tcCount');
+    const tcClear = document.getElementById('tcClear');
+    function filterCentres(q) {
+      q = q.trim().toLowerCase();
       let shown = 0;
       tcCards.forEach(c => {
         const b = BRANCHES[c.dataset.i];
@@ -1915,7 +2081,59 @@
         c.hidden = !hit; if (hit) shown++;
       });
       tcEmpty.classList.toggle('show', !shown);
-    });
+      tcCount.innerHTML = `<span class="tc-cw">Showing </span><b>${shown}</b> of ${tcCards.length}<span class="tc-cw"> centres</span>`;
+      tcClear.hidden = !q;
+      if (window.tcRevealAll) window.tcRevealAll();
+    }
+    tcSearch.addEventListener('input', e => filterCentres(e.target.value));
+    tcClear.addEventListener('click', () => { tcSearch.value = ''; filterCentres(''); tcSearch.focus(); });
+
+    // Hero search and the popular-area chips filter the grid, then bring it into view
+    const heroSearch = document.getElementById('tcHeroSearch');
+    const toGrid = () => document.getElementById('branches').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    function runSearch(q) { heroSearch.value = q; tcSearch.value = q; filterCentres(q); toGrid(); }
+    document.getElementById('tcHeroForm').addEventListener('submit', e => { e.preventDefault(); runSearch(heroSearch.value); });
+    document.querySelectorAll('.tc-chip').forEach(ch => ch.addEventListener('click', () => runSearch(ch.dataset.q)));
+
+    // Marquee: a centre name scrolls to its card and pulses it
+    document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      if (tcSearch.value) { tcSearch.value = ''; filterCentres(''); }
+      const card = document.getElementById(a.dataset.goto);
+      card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      card.classList.add('is-hit'); setTimeout(() => card.classList.remove('is-hit'), 1800);
+      setTimeout(() => card.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+    }));
+
+    // Sticky filter bar sits just under the pinned header
+    (function () {
+      const nav = document.getElementById('navbar');
+      const set = () => {
+        const top = parseFloat(getComputedStyle(nav).top) || 0;
+        const pinned = getComputedStyle(nav).position === 'sticky';
+        document.documentElement.style.setProperty('--tc-stick', ((pinned ? top + nav.offsetHeight : 0) + 12) + 'px');
+      };
+      set(); addEventListener('resize', set); addEventListener('load', set);
+      if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+    })();
+
+    // Fan deck: the photo stack deals a new centre to the front every few seconds
+    (function () {
+      const fan = [...document.querySelectorAll('.fan-card')];
+      let order = fan.map((_, k) => k);
+      const paint = () => order.forEach((k, pos) => fan[k].dataset.pos = pos);
+      paint();
+      if (reduceMotion || fan.length < 2) return;
+      let timer = setInterval(() => { order.push(order.shift()); paint(); }, 3200);
+      const art = document.querySelector('.tc-hero-art');
+      document.addEventListener('visibilitychange', () => { clearInterval(timer); if (!document.hidden) timer = setInterval(() => { order.push(order.shift()); paint(); }, 3200); });
+    })();
+
+    // Mouse-tracking glow border on centre cards
+    if (matchMedia('(hover: hover)').matches) tcCards.forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
 
     /* ---------- Branch details dialog ---------- */
     const bm = document.getElementById('bm');
@@ -2000,13 +2218,20 @@
       gsap.registerPlugin(ScrollTrigger);
       document.documentElement.classList.add('gsap-on');
       const clear = { clearProps: 'transform,opacity' };
-      gsap.from('.tc-hero .crumbs, .tc-reveal', { y: 30, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', ...clear });
-      ScrollTrigger.batch('.bc-card', { start: 'top 92%', once: true,
-        onEnter: els => gsap.from(els, { y: 40, opacity: 0, duration: .65, stagger: .08, ease: 'power3.out', ...clear }) });
+      const ct = { clearProps: 'transform' };
+      gsap.fromTo('.tc-reveal', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .09, ease: 'power3.out', ...ct });
+      gsap.fromTo('.fan', { y: 50, rotate: -4, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.1, delay: .15, ease: 'power3.out', ...ct });
+      gsap.fromTo('.fan-badge', { scale: .8, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, delay: .55, stagger: .15, ease: 'back.out(1.7)', ...ct });
+      gsap.fromTo('.tc-reveal-s', { y: 30, opacity: 0 }, { scrollTrigger: { trigger: '.tc-head', start: 'top 88%', once: true }, y: 0, opacity: 1, duration: .7, stagger: .1, ease: 'power3.out', ...ct });
+      // Centre cards start hidden (CSS) and fade up once as they scroll in; searching reveals everything at once
+      const cardST = ScrollTrigger.batch('.bc-card', { start: 'top 94%', once: true,
+        onEnter: els => gsap.fromTo(els, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .07, ease: 'power3.out', overwrite: true, clearProps: 'transform' }) });
+      window.tcRevealAll = () => { cardST.forEach(t => t.kill()); gsap.set('.bc-card', { opacity: 1, clearProps: 'transform' }); window.tcRevealAll = null; ScrollTrigger.refresh(); };
       ScrollTrigger.batch('.reveal', { start: 'top 88%', once: true,
-        onEnter: els => gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .12, overwrite: true, ...clear }) });
+        onEnter: els => { gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .12, overwrite: true, ...clear }); els.forEach(e => e.classList.add('show')); } });
       gsap.from('.enq-form', { scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }, y: 40, opacity: 0, duration: .8, ease: 'power3.out', ...clear });
     } else {
+      document.documentElement.classList.remove('tc-anim'); // no GSAP: show everything
       const ro = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('show'); ro.unobserve(x.target); } }), { threshold: 0.12 });
       document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
     }

@@ -5660,6 +5660,133 @@
       .pap-actions .btn { flex: none; width: 100%; }
     }
 
+    .project-pdf-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-pdf-sub { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1023px) { .project-pdf-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .project-pdf-list.cols-3 { grid-template-columns: 1fr; } }
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Single trainer: full-width card */
+    .faculty-grid.single { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .faculty-grid.single .faculty-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "head details" "badge details" "bio details";
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        column-gap: 44px; row-gap: 14px; align-items: start;
+        padding: 34px 40px;
+      }
+      .faculty-grid.single .faculty-card:not(:has(.faculty-placed-badge)) { grid-template-areas: "head details" "bio details"; grid-template-rows: auto 1fr; }
+      .faculty-grid.single .faculty-header { grid-area: head; }
+      .faculty-grid.single .faculty-placed-badge { grid-area: badge; justify-self: start; }
+      .faculty-grid.single .faculty-bio { grid-area: bio; font-size: 0.95rem; }
+      .faculty-grid.single .faculty-details-list { grid-area: details; align-self: start; justify-content: flex-start; gap: 12px; padding: 20px 22px; font-size: 0.88rem; }
+      .faculty-grid.single .faculty-detail-label { min-width: 150px; }
+    }
+    @media (max-width: 767px) {
+      .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
+    }
+
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
+    .pdf-flat { max-width: 960px; margin: 0 auto 36px; display: grid; gap: 12px; }
+    .pdf-flat .accordion-item { margin: 0; }
   </style>
 </head>
 <body>
@@ -6880,262 +7007,61 @@
           <p class="section-subtitle">Master the complete Selenium automation stack, from your first line of Java to a complete Selenium framework with CI/CD. Total duration: 200 hours (80 hrs instructor-led training, 40 hrs assignments, 40 hrs project work, 40 hrs self-paced videos).</p>
         </div>
 
-        <div class="curriculum-panel" id="currMain">
-          <div class="phase-accordion">
-            <div class="phase-item active">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 1</span>
-                  <span>Core Java Foundations</span>
-                  <span class="phase-meta">&middot; 4 Modules</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Core Java from the fundamentals, before any Selenium.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">01</span><span>Core Java Basics</span></h4>
-                    <ul>
-                      <li>Introduction to Java, features of Java, JDK, JRE &amp; JVM overview; installing JDK and Eclipse IDE; coding &amp; naming standards</li>
-                      <li>Data types, variables &amp; types of variables, operators, type conversion, upcasting &amp; downcasting</li>
-                      <li>Conditional statements (if, if-else, switch) and loops (for, while, do-while); break, continue &amp; return</li>
-                      <li>Scanner class, debugging with breakpoints, packages &amp; import statements</li>
-                      <li>Logic-building programs: even/odd, factorial, Fibonacci, palindrome, Armstrong, reverse &amp; digit sum</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">02</span><span>Object-Oriented Programming in Java</span></h4>
-                    <ul>
-                      <li>Classes &amp; objects, methods, constructors, constructor chaining &amp; overloading</li>
-                      <li>Abstraction: interfaces &amp; abstract classes</li>
-                      <li>Inheritance: extends &amp; implements, super &amp; this, aggregation &amp; association</li>
-                      <li>Polymorphism: method overloading &amp; overriding</li>
-                      <li>Encapsulation: POJO, getters &amp; setters; access modifiers</li>
-                      <li>Singleton class, Factory design pattern &amp; Builder pattern</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">03</span><span>Strings, Collections &amp; Core APIs</span></h4>
-                    <ul>
-                      <li>Strings, StringBuilder, StringTokenizer &amp; string methods; arrays &amp; multi-dimensional arrays</li>
-                      <li>Wrapper classes, autoboxing &amp; unboxing; generics</li>
-                      <li>Collections framework: List, Set, Queue &amp; Map (HashMap, LinkedHashMap, TreeMap)</li>
-                      <li>Exception handling: try, catch, throw, throws, finally &amp; custom exceptions</li>
-                      <li>Java Regex, date &amp; time, multi-threading basics</li>
-                      <li>Java 8 features: Lambda, functional interfaces, Streams &amp; Optional; JVM memory management</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">04</span><span>File Handling &amp; Data Formats</span></h4>
-                    <ul>
-                      <li>File operations: FileReader, FileWriter &amp; BufferedReader</li>
-                      <li>Serialization &amp; deserialization</li>
-                      <li>Reading XML (DOM &amp; SAX parser), JSON (json-simple) and CSV (OpenCSV)</li>
-                      <li>SQL basics: tables, select, insert, update, delete, joins &amp; keys; JDBC connection</li>
-                    </ul>
-                  </div>
+        <div class="modules-accordion track-accordion pdf-rows pdf-flat">
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-01-java.pdf" data-pdf-title="Core Java Programming" data-pdf-track="Java Selenium with AI &middot; Weeks 1-4 &middot; Days 1-23" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">01</span>
+                  <span class="track-module-head">
+                    <span>Core Java Programming</span>
+                    <span class="track-module-meta"><span>Weeks 1-4 &middot; Days 1-23 &middot; PDF &middot; 1 page</span></span>
+                  </span>
                 </div>
-              </div>
-            </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 2</span>
-                  <span>Selenium WebDriver Automation</span>
-                  <span class="phase-meta">&middot; 4 Modules</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Automate real browsers with Selenium WebDriver.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">05</span><span>Introduction to Selenium &amp; WebDriver</span></h4>
-                    <ul>
-                      <li>Types of applications; manual vs automation testing; Selenium vs other tools</li>
-                      <li>Selenium components: IDE, WebDriver &amp; Grid; Selenium architecture</li>
-                      <li>Launching Chrome, Firefox, Edge &amp; other browsers; driver setup &amp; desired capabilities</li>
-                      <li>WebDriver methods &amp; commands: navigate, click, sendKeys, clear, close &amp; quit</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">06</span><span>Locators &amp; XPath</span></h4>
-                    <ul>
-                      <li>Inspecting elements; id, name, className, tagName, linkText, partialLinkText &amp; cssSelector</li>
-                      <li>XPath: relative vs absolute, contains, text(), following, preceding, ancestor, parent &amp; sibling axes</li>
-                      <li>Dynamic locators using index, multiple attributes &amp; sibling/ancestor concepts</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">07</span><span>Web Elements &amp; Waits</span></h4>
-                    <ul>
-                      <li>Check boxes, text boxes, radio buttons, dropdowns (Select class) &amp; dropdowns without Select tag</li>
-                      <li>Links &amp; broken-link validation with HTTP response codes; images &amp; broken images</li>
-                      <li>Waits: static, implicit, explicit &amp; fluent waits</li>
-                      <li>Tooltips, screenshots (full page &amp; element) with random file names</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">08</span><span>Advanced Interactions</span></h4>
-                    <ul>
-                      <li>Actions class: drag and drop, mouseover, right click, double click &amp; modifier keys</li>
-                      <li>Robot class and AutoIT for file upload &amp; download</li>
-                      <li>JavaScriptExecutor: click, scroll (by pixel, element, bottom &amp; horizontal) &amp; element highlighting</li>
-                      <li>Frames &amp; nested frames, multiple windows handling using Set &amp; List</li>
-                      <li>Web tables &amp; dynamic web tables</li>
-                      <li>Cross-browser and cloud testing with BrowserStack and Sauce Labs</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 3</span>
-                  <span>Frameworks, Build Tools &amp; CI/CD</span>
-                  <span class="phase-meta">&middot; 3 Modules</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-02-sql-manual-testing.pdf" data-pdf-title="Manual Testing, Agile &amp; SQL for Testers" data-pdf-track="Java Selenium with AI &middot; Week 4 &middot; Days 24-28 + SQL" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">02</span>
+                  <span class="track-module-head">
+                    <span>Manual Testing, Agile &amp; SQL for Testers</span>
+                    <span class="track-module-meta"><span>Week 4 &middot; Days 24-28 + SQL &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Turn scripts into a maintainable framework that runs in a pipeline.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">09</span><span>Test Frameworks</span></h4>
-                    <ul>
-                      <li>TestNG &amp; JUnit frameworks: annotations, assertions, grouping &amp; parallel execution, reports</li>
-                      <li>Data-driven testing with Apache POI: read, write &amp; update Excel data</li>
-                      <li>Page Object Model (POM) framework</li>
-                      <li>Cucumber BDD and JBehave frameworks, keyword-driven &amp; hybrid frameworks</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">10</span><span>Build Tools, Version Control &amp; CI/CD</span></h4>
-                    <ul>
-                      <li>Maven: dependencies, plugins, build control &amp; release process</li>
-                      <li>Git &amp; GitHub: local &amp; remote work, branching, merging &amp; rebasing, teamwork</li>
-                      <li>Jenkins: CI/CD concepts, freestyle projects, pipelines &amp; multi-branch pipelines</li>
-                      <li>Ant, Bitbucket and Bamboo overview</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">11</span><span>Test Management Tools</span></h4>
-                    <ul>
-                      <li>JIRA: test management with Zephyr, JQL, reports &amp; JIRA Agile</li>
-                      <li>qTest and HP ALM: test plans, requirements, test cases, runs &amp; defect management</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 4</span>
-                  <span>Real-Time Projects &amp; Domains</span>
-                  <span class="phase-meta">&middot; 1 Module</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-03-selenium-ai.pdf" data-pdf-title="Selenium WebDriver, Framework, BDD, API Testing &amp; AI Integration" data-pdf-track="Java Selenium with AI &middot; Weeks 5-12 &middot; Days 29-80" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">03</span>
+                  <span class="track-module-head">
+                    <span>Selenium WebDriver, Framework, BDD, API Testing &amp; AI Integration</span>
+                    <span class="track-module-meta"><span>Weeks 5-12 &middot; Days 29-80 &middot; PDF &middot; 2 pages</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Apply everything to real business applications.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">12</span><span>Real-Time Projects</span></h4>
-                    <ul>
-                      <li>Travel domain: ticket booking &amp; travel management flows</li>
-                      <li>E-commerce domain: product search, cart, checkout &amp; order management</li>
-                      <li>Other domains covered</li>
-                      <li>Real-time scenarios and work culture of a testing team</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 5</span>
-                  <span>Manual Testing, Agile &amp; API Testing</span>
-                  <span class="phase-meta">&middot; 2 Modules</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-04-projects-capstone.pdf" data-pdf-title="Projects, Capstone &amp; Portfolio" data-pdf-track="Java Selenium with AI &middot; Days 81-90" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">04</span>
+                  <span class="track-module-head">
+                    <span>Projects, Capstone &amp; Portfolio</span>
+                    <span class="track-module-meta"><span>Days 81-90 &middot; PDF &middot; 2 pages</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">The testing fundamentals and adjacent skills employers expect.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">13</span><span>Manual Testing &amp; Agile</span></h4>
-                    <ul>
-                      <li>Manual testing foundations: SDLC &amp; STLC, test case design, defect lifecycle</li>
-                      <li>Agile methodologies and Scrum</li>
-                    </ul>
-                  </div>
-                  <div class="track-group">
-                    <h4><span class="chapter-no">14</span><span>Mobile &amp; API Testing</span></h4>
-                    <ul>
-                      <li>Appium for mobile testing</li>
-                      <li>API testing with Postman and SoapUI</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 6</span>
-                  <span>AI-Assisted Test Automation</span>
-                  <span class="phase-meta">&middot; 1 Module</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Use Generative AI to speed up test design and maintenance.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">15</span><span>Gen AI for Selenium Test Automation</span></h4>
-                    <ul>
-                      <li>AI-assisted test case generation</li>
-                      <li>AI-generated test scenarios and automated test script creation</li>
-                      <li>Intelligent locator strategies and test maintenance with AI tools</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 7</span>
-                  <span>Career Readiness</span>
-                  <span class="phase-meta">&middot; 1 Module</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Get interview-ready and placed.</p>
-                <div class="track-groups chapter-grid">
-                  <div class="track-group">
-                    <h4><span class="chapter-no">16</span><span>Resume, Mock Interviews &amp; Placement Preparation</span></h4>
-                    <ul>
-                      <li>Resume preparation guidance session by a dedicated team</li>
-                      <li>Mock interview sessions and technical reviews</li>
-                      <li>Soft skills sessions: verbal &amp; written communication</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Curriculum CTAs -->
         <div class="curriculum-cta-box">
           <!-- Syllabus PDF: the enquiry form is shown first, the file downloads after it is submitted -->
-          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/java-selenium-syllabus.pdf" download="Greens-Technologies-Java-Selenium-Syllabus.pdf">
+          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-syllabus-2026.pdf" download="Greens-Technologies-Java-Selenium-Syllabus.pdf">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Java Selenium Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
@@ -7152,62 +7078,69 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Build a Real Test Automation Portfolio</h2>
-          <p class="section-subtitle">Capstone projects that connect every tool in the stack to a real business scenario. The project mix can vary by batch to reflect the latest industry demands.</p>
+          <p class="section-subtitle">
+            A mini project, an API practice project and a capstone framework with AI-assisted QA, built on demo or training applications you have permission to test. Open a project to see its scope and the days it covers.
+          </p>
         </div>
 
-        <div class="projects-grid">
-          <div class="project-card">
-            <span class="project-number">Capstone 01 01</span>
-            <h3 class="project-title">E-Commerce Web Automation Suite</h3>
-            <div class="project-platform">Platform: Java, Selenium WebDriver, TestNG &amp; Page Object Model</div>
-            <p class="project-desc">
-              Automate an e-commerce application end to end: login, product search, cart management, checkout and order tracking, on a maintainable POM framework with data-driven scenarios from Excel and full test reports.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Java</span>
-              <span class="project-tag-pill">Selenium</span>
-              <span class="project-tag-pill">POM</span>
-              <span class="project-tag-pill">Data-Driven</span>
-              <span class="project-tag-pill">TestNG Reports</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Capstone 02 02</span>
-            <h3 class="project-title">Travel Booking End-to-End Suite</h3>
-            <div class="project-platform">Platform: Java, Selenium WebDriver &amp; Cucumber BDD</div>
-            <p class="project-desc">
-              Automate ticketing and travel flows: search, booking and cancellation, covering calendars, dynamic content, popups, frames and multi-window handling, written as Cucumber feature files.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Cucumber BDD</span>
-              <span class="project-tag-pill">Dynamic Elements</span>
-              <span class="project-tag-pill">Multi-Window</span>
-              <span class="project-tag-pill">Cross-Browser</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Capstone 03 03</span>
-            <h3 class="project-title">Framework with CI/CD &amp; API Testing</h3>
-            <div class="project-platform">Platform: Maven, Git, Jenkins &amp; Postman</div>
-            <p class="project-desc">
-              Build a hybrid automation framework managed with Maven and Git, executed through Jenkins pipelines, and extend it with API tests using Postman.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">Maven</span>
-              <span class="project-tag-pill">Git</span>
-              <span class="project-tag-pill">Jenkins CI/CD</span>
-              <span class="project-tag-pill">API Testing</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list cols-3">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-project-01.pdf" data-pdf-title="Project 01: Mini Project: E-commerce UI Automation" data-pdf-track="Java Selenium with AI &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Project 01</span>
+                  <span class="project-pdf-title">Mini Project: E-commerce UI Automation</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Login • Product search • Filters • Cart • Checkout validation • Selenium, POM &amp; TestNG</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-project-02.pdf" data-pdf-title="Project 02: API Practice: REST API Test Suite" data-pdf-track="Java Selenium with AI &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Project 02</span>
+                  <span class="project-pdf-title">API Practice: REST API Test Suite</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">CRUD requests • Status codes • Response payloads • Negative scenarios • Java API testing</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-project-03.pdf" data-pdf-title="Project 03: Capstone: Java Selenium Framework with AI-Assisted QA" data-pdf-track="Java Selenium with AI &middot; Real-Time Project" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Project 03</span>
+                  <span class="project-pdf-title">Capstone: Java Selenium Framework with AI-Assisted QA</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Base Class • POM • Maven • TestNG/Cucumber • Test data • Reports • GitHub • AI workflow</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
           <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
           <p>
             <strong>Your portfolio tells the story:</strong> In technical interviews, show the framework design, clean code, test reports, CI pipelines and AI-assisted workflows. Clearly explain the business scenario and your technical choices to stand out from other candidates.
           </p>
-          <button class="btn btn-accent btn-sm" onclick="openLeadModal('Portfolio Review Request')">
-            Review Sample Portfolio
+          <button type="button" class="btn btn-accent btn-sm" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/java%20selenium/js-sample-resume.pdf" data-pdf-title="Sample Resume - Software Test Engineer" data-pdf-track="Java Selenium with AI" onclick="openPdf(this)">
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View Sample Resume
           </button>
         </div>
       </div>
@@ -8792,6 +8725,23 @@
         .catch(() => window.open(url, '_blank', 'noopener'));
     }
 
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
+    }
+
     function gateBrochureDownload(e) {
       e.preventDefault();
       const link = e.currentTarget;
@@ -9149,6 +9099,7 @@
       if (window.ResizeObserver) new ResizeObserver(set).observe(strip);
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     // Pay After Placement: gentle entrance when it scrolls into view
     (() => {
@@ -9164,6 +9115,103 @@
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
     })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   </script>
   <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
   <style>

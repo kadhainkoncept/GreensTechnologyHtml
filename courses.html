@@ -1019,65 +1019,197 @@
       html { scroll-padding-top: calc(var(--top-strip-h, 0px) + 90px); }
     }
 
-    /* ============ ALL COURSES ============ */
-    .tc-hero { position: relative; padding: 64px 0 56px; background: radial-gradient(120% 140% at 85% 0%, #2e5a2f 0%, var(--green) 45%, var(--green-dark) 100%); color: var(--white); overflow: hidden; }
-    .tc-hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000 30%, transparent); pointer-events: none; }
-    .tc-hero .container { position: relative; z-index: 1; }
-    .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 18px; }
-    .crumbs a { color: rgba(255,255,255,.9); }
-    .crumbs a:hover { color: var(--accent); }
-    .tc-hero h1 { color: var(--white); font-size: clamp(32px, 5vw, 54px); font-weight: 800; max-width: 760px; }
-    .tc-hero h1 em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--accent); }
-    .tc-hero p.lead { margin-top: 14px; max-width: 640px; font-size: 17px; color: rgba(255,255,255,.82); }
-    .tc-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; }
-    .tc-search { position: relative; flex: 1 1 320px; max-width: 440px; }
-    .tc-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; }
-    .tc-search input { width: 100%; padding: 15px 18px 15px 46px; border-radius: 14px; border: 2px solid transparent; font: inherit; font-size: 15px; color: var(--text); background: var(--white); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
-    .tc-search input:focus { outline: none; border-color: var(--accent); }
-    .tc-stats { display: flex; flex-wrap: wrap; gap: 10px; }
-    .tc-stats span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font-size: 13.5px; }
-    .tc-stats b { color: var(--accent); }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* ============ ALL COURSES: HERO ============ */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .ch-hero { position: relative; padding: 26px 0 0; overflow: hidden; background: linear-gradient(180deg, #f6f8f4 0%, var(--white) 78%); }
+    .ch-bg { position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(27,58,28,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(27,58,28,.05) 1px, transparent 1px);
+      background-size: 56px 56px; -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 75%); mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 75%); }
+    .ch-wrap { position: relative; z-index: 1; }
+    .crumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 13px; color: #8a958b; margin-bottom: 26px; }
+    .crumbs a { color: var(--muted); font-weight: 600; }
+    .crumbs a:hover { color: var(--accent-dark); }
+    .ch-main { display: grid; grid-template-columns: 236px minmax(0, 1fr) 236px; align-items: center; gap: 28px; }
+    .ch-center { text-align: center; max-width: 660px; margin: 0 auto; }
+    .ch-eyebrow { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #8a958b; }
+    .ch-eyebrow i { font-style: normal; color: #c3cbc3; }
+    .ch-hero h1 { font-size: clamp(34px, 4.4vw, 58px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; color: var(--green-dark); margin-bottom: 18px; }
+    .ch-hero .hl, .cc-advisor .hl { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; }
+    .ch-hero .hl { color: var(--accent-dark); }
+    .ch-lead { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+    .ch-field { position: relative; display: block; max-width: 580px; margin: 0 auto; }
+    .ch-field > svg { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--green-mid); pointer-events: none; }
+    .ch-field input { width: 100%; height: 62px; padding: 0 64px 0 56px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--white); font: inherit; font-size: 16px; color: var(--text);
+      box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -18px rgba(27,58,28,.28); transition: border-color .2s, box-shadow .2s; }
+    .ch-field input::placeholder { color: #8a958b; }
+    .ch-field input:focus { outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 5px rgba(140,198,63,.22), 0 18px 40px -18px rgba(27,58,28,.3); }
+    .ch-field input::-webkit-search-cancel-button { cursor: pointer; }
+    .ch-field kbd { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--border); background: var(--green-tint); color: var(--muted); font: 600 13px/1 "Inter", sans-serif; transition: opacity .2s; }
+    .ch-field input:focus ~ kbd, .ch-field input:not(:placeholder-shown) ~ kbd { opacity: 0; }
+    .ch-try { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; color: #8a958b; }
+    .ch-try button { border: 1px solid var(--border); background: rgba(255,255,255,.8); color: var(--green); font: 600 13px/1 "Inter", sans-serif; padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: all .2s; }
+    .ch-try button:hover { border-color: var(--green-mid); background: var(--green-soft); }
 
-    .cc-section { background: var(--green-tint); padding: 40px 0 90px; }
-    .cc-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-    .cc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--white); color: var(--green); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
-    .cc-pill span { min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--green-soft); font-size: 12px; font-weight: 700; text-align: center; }
-    .cc-pill:hover { border-color: var(--green-mid); }
-    .cc-pill[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
-    .cc-pill[aria-pressed="true"] span { background: rgba(255,255,255,.18); color: var(--white); }
-    .cc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .cc-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: box-shadow .3s ease, border-color .3s ease; }
+    .ch-card { background: rgba(255,255,255,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: 0 24px 50px -28px rgba(27,58,28,.35); text-align: left; }
+    .ch-left { transform: rotate(-2.5deg); }
+    .ch-right { transform: rotate(2.5deg); }
+    .ch-card-head { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a958b; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .ch-facts { display: grid; gap: 14px; }
+    .ch-facts li { display: flex; align-items: center; gap: 11px; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .ch-facts b { display: block; color: var(--green); font-size: 13.5px; }
+    .ch-facts .fi { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--green-tint); color: var(--green); font-size: 16px; }
+    .ch-big b { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--green-dark); line-height: 1.1; }
+    .ch-big span, .ch-split span { font-size: 12px; color: var(--muted); }
+    .ch-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--border); }
+    .ch-split b { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; color: var(--green); }
+    .ch-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green); }
+    .ch-link svg { transition: transform .25s; }
+    .ch-link:hover svg { transform: translateX(4px); }
+
+    /* course-name marquee (edge fade, pauses on hover) */
+    .ch-marquee { position: relative; margin-top: 52px; padding: 18px 0 34px; display: grid; gap: 12px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .mq-row { overflow: hidden; }
+    .mq-track { display: flex; gap: 12px; width: max-content; animation: mq 70s linear infinite; }
+    .mq-rev .mq-track { animation-direction: reverse; animation-duration: 80s; }
+    .ch-marquee:hover .mq-track, .ch-marquee:focus-within .mq-track { animation-play-state: paused; }
+    @keyframes mq { to { transform: translateX(calc(-50% - 6px)); } }
+    .mq-chip { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--green); white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+    .mq-chip { padding-left: 7px; }
+    .mq-ic { width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--white); border: 1px solid var(--border); }
+    .mq-ic img { width: 18px; height: 18px; object-fit: contain; }
+    .mq-ic-gen { background: var(--green-soft); border-color: transparent; color: var(--green); font-size: 15px; }
+    .mq-chip:hover .mq-ic { border-color: transparent; }
+    .mq-chip:hover .mq-ic-gen { background: var(--white); }
+    .mq-chip:hover { background: var(--green); border-color: var(--green); color: var(--white); }
+    @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } .mq-row { overflow-x: auto; scrollbar-width: none; } }
+    .mq-track { will-change: transform; }
+    /* hero entrance: CSS keyframes run from the very first paint, so nothing is shown and then hidden */
+    @keyframes chUp { from { opacity: 0; transform: translateY(22px); } }
+    @keyframes chL { from { opacity: 0; transform: translateX(-36px) rotate(-2.5deg); } }
+    @keyframes chR { from { opacity: 0; transform: translateX(36px) rotate(2.5deg); } }
+    .ch-hero .crumbs, .ch-in, .ch-marquee { animation: chUp .8s cubic-bezier(.2,.8,.2,1) both; }
+    .ch-hero .crumbs { animation-delay: 0s; } .ch-eyebrow { animation-delay: .06s; } .ch-hero h1 { animation-delay: .12s; }
+    .ch-lead { animation-delay: .2s; } .ch-search { animation-delay: .28s; } .ch-marquee { animation-delay: .4s; }
+    .ch-left { animation: chL 1s .3s cubic-bezier(.2,.8,.2,1) both; }
+    .ch-right { animation: chR 1s .38s cubic-bezier(.2,.8,.2,1) both; }
+    @media (prefers-reduced-motion: reduce) { .ch-hero .crumbs, .ch-in, .ch-marquee, .ch-left, .ch-right { animation: none; } }
+
+    /* ============ ALL COURSES: FILTER BAR ============ */
+    .cc-section { background: var(--green-tint); padding: 0 0 96px; }
+    .cc-sentinel { height: 1px; margin-bottom: -1px; }
+    .cc-bar { position: sticky; top: var(--cc-top, 0px); z-index: 40; background: rgba(245,248,243,.82); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid transparent; transition: border-color .25s, box-shadow .25s; }
+    .cc-bar.stuck { border-bottom-color: var(--border); box-shadow: 0 10px 30px -22px rgba(27,58,28,.45); }
+    .cc-bar-in { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+    .cc-pills { position: relative; display: flex; gap: 1px; padding: 5px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .cc-pills::-webkit-scrollbar { display: none; }
+    .cc-ind { position: absolute; top: 5px; left: 0; height: calc(100% - 10px); width: 0; opacity: 0; border-radius: 999px; background: var(--green); transition: transform .45s cubic-bezier(.3,1.2,.4,1), width .45s cubic-bezier(.3,1.2,.4,1); z-index: 0; }
+    .ind-on .cc-ind { opacity: 1; }
+    .cc-pill { position: relative; z-index: 1; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 9px 9px; border: 0; border-radius: 999px; background: transparent; color: var(--green); font: 600 13px/1 "Inter", sans-serif; cursor: pointer; white-space: nowrap; transition: color .3s; }
+    .cc-pill span { min-width: 19px; padding: 3px 5px; border-radius: 999px; background: var(--green-soft); font-size: 11.5px; font-weight: 700; text-align: center; transition: background .3s, color .3s; }
+    .cc-pill:hover { color: var(--green-mid); }
+    .cc-pill[aria-pressed="true"] { color: var(--white); background: var(--green); }
+    .ind-on .cc-pill[aria-pressed="true"] { background: transparent; }
+    .cc-pill[aria-pressed="true"] span { background: var(--accent); color: var(--green-dark); }
+    .cc-pill:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+    .cc-count { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 26px; font-size: 14px; color: var(--muted); }
+    .cc-count b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; color: var(--green); }
+    .cc-hint { font-size: 12.5px; color: #8a958b; }
+    .cc-hint kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin: 0 3px; border-radius: 6px; border: 1px solid var(--border); background: var(--white); font: 600 12px/1 "Inter", sans-serif; color: var(--muted); }
+
+    /* ============ ALL COURSES: GROUPS + CARDS ============ */
+    .cc-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; padding-top: 22px; }
+    .cc-group[hidden] { display: none; }
+    .cc-ghead { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .cc-gicon { flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; color: var(--accent); background: var(--green); box-shadow: 0 12px 24px -12px rgba(16,37,18,.6); }
+    .cc-gtitle { min-width: 0; }
+    .cc-gtitle h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; color: var(--green-dark); }
+    .cc-gtitle p { font-size: 13.5px; color: #7a877b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cc-gcount { margin-left: auto; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    .cc-gcount b { color: var(--green); font-family: "Plus Jakarta Sans", sans-serif; }
+
+    .cc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .cc-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 8px; background: var(--white); border-radius: 24px; border: 1px solid var(--border); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
     .cc-card[hidden] { display: none; }
-    .cc-card:hover { box-shadow: var(--shadow-lg); border-color: var(--green-mid); }
+    /* spotlight border that follows the cursor */
+    .cc-glow { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 2;
+      background: radial-gradient(260px circle at var(--mx) var(--my), var(--accent), rgba(140,198,63,.25) 40%, transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    .cc-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(140,198,63,.12), transparent 60%); }
+    .cc-card:hover { transform: translateY(-6px); border-color: transparent; box-shadow: 0 30px 60px -30px rgba(27,58,28,.45); }
+    .cc-card:hover .cc-glow, .cc-card:hover::before { opacity: 1; }
     .cc-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .cc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--green-soft); }
-    .cc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .cc-card:hover .cc-media img { transform: scale(1.05); }
-    .cc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,37,18,.45), transparent 50%); }
-    .cc-cat { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--green); font-size: 12px; font-weight: 700; }
-    .cc-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
-    .cc-body h3 { font-size: 19px; margin-bottom: 8px; }
+    .cc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 17px; background: var(--green-soft); }
+    .cc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .cc-card:hover .cc-media img { transform: scale(1.07); }
+    .cc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,37,18,.35), transparent 45%); }
+    .cc-cat { position: absolute; z-index: 1; left: 10px; top: 10px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--green); font-size: 11.5px; font-weight: 700; }
+    .cc-body { display: flex; flex-direction: column; flex: 1; padding: 16px 12px 8px; }
+    .cc-body h3 { font-size: 18.5px; font-weight: 700; margin-bottom: 7px; color: var(--green-dark); }
     .cc-body p { color: var(--muted); font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .cc-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; color: var(--green); font-weight: 700; font-size: 14.5px; }
-    .cc-go svg { transition: transform .25s ease; }
-    .cc-card:hover .cc-go svg { transform: translateX(4px); }
-    .tc-empty { display: none; text-align: center; padding: 40px 20px; color: var(--muted); }
+    .cc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 18px; }
+    .cc-go { font-size: 14px; font-weight: 700; color: var(--green); }
+    .cc-arrow { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); font-size: 16px; transition: background .3s, color .3s, transform .45s cubic-bezier(.3,1.4,.4,1); transform: rotate(-45deg); }
+    .cc-card:hover .cc-arrow, .cc-card:focus-visible .cc-arrow { background: var(--accent); color: var(--green-dark); transform: rotate(0deg) translateX(2px); }
+
+    .tc-empty { display: none; text-align: center; padding: 60px 20px; color: var(--muted); }
     .tc-empty.show { display: block; }
     .tc-empty a { color: var(--green); font-weight: 700; text-decoration: underline; }
 
-    @media (max-width: 1024px) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) {
-      .tc-hero { padding: 40px 0 36px; }
-      .cc-section { padding: 28px 0 70px; }
-      .cc-pills { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 22px; padding: 0 20px 4px; scrollbar-width: none; }
-      .cc-pills::-webkit-scrollbar { display: none; }
-      .cc-pill { flex-shrink: 0; }
-      .cc-grid { grid-template-columns: 1fr; gap: 18px; }
+    /* ============ ADVISOR BAND ============ */
+    .cc-advisor { padding: 0; background: linear-gradient(180deg, var(--green-tint) 50%, var(--white) 50%); }
+    .adv-box { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 48px 52px; border-radius: 28px; color: var(--white);
+      background: radial-gradient(120% 160% at 100% 0%, #2e5a2f 0%, var(--green) 45%, var(--green-dark) 100%); }
+    .adv-box::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000); mask-image: linear-gradient(90deg, transparent 30%, #000); }
+    .adv-copy { position: relative; max-width: 560px; }
+    .adv-kicker { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .adv-copy h2 { color: var(--white); font-size: clamp(26px, 3.2vw, 40px); font-weight: 700; margin-bottom: 12px; }
+    .cc-advisor .hl { color: var(--accent); }
+    .adv-copy p { color: rgba(255,255,255,.8); font-size: 15.5px; }
+    .adv-actions { position: relative; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+    .adv-actions .btn { border-radius: 999px; padding: 14px 26px; }
+    .adv-wa { background: var(--accent); color: var(--green-dark); }
+    .adv-wa:hover { background: #a3d65a; transform: translateY(-2px); }
+    .adv-call { border-color: rgba(255,255,255,.35); color: var(--white); }
+    .adv-call:hover { background: var(--white); color: var(--green); }
+
+    @media (max-width: 1100px) {
+      .ch-main { grid-template-columns: 1fr; }
+      .ch-card { display: none; }
     }
+    @media (max-width: 1024px) {
+      .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cc-hint { display: none; }
+    }
+    @media (max-width: 767px) {
+      .ch-hero { padding-top: 20px; }
+      .crumbs { margin-bottom: 18px; }
+      .ch-eyebrow { gap: 8px; letter-spacing: .16em; font-size: 11px; }
+      .ch-lead { font-size: 15px; }
+      .ch-field input { height: 56px; font-size: 15px; padding-right: 22px; }
+      .ch-field kbd { display: none; }
+      .ch-marquee { margin-top: 34px; padding-bottom: 26px; }
+      .mq-chip { padding: 6px 14px 6px 6px; font-size: 13px; }
+      .mq-ic { width: 26px; height: 26px; } .mq-ic img { width: 16px; height: 16px; }
+      .cc-bar-in { padding-top: 10px; padding-bottom: 10px; }
+      .cc-bar .container { padding-left: 12px; padding-right: 12px; }
+      .cc-pills { width: 100%; }
+      .cc-groups { gap: 48px; padding-top: 16px; }
+      .cc-count { padding-top: 18px; font-size: 13px; }
+      .cc-ghead { gap: 12px; }
+      .cc-gicon { width: 44px; height: 44px; font-size: 20px; border-radius: 13px; }
+      .cc-gtitle p { display: none; }
+      .cc-gcount { padding: 6px 11px; font-size: 12px; }
+      .cc-grid { grid-template-columns: 1fr; gap: 16px; }
+      .adv-box { flex-direction: column; align-items: stretch; padding: 34px 24px; border-radius: 22px; }
+      .adv-actions .btn { width: 100%; }
+    }
+    @media (max-width: 380px) { .ch-try button:nth-of-type(n+4) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .cc-card, .cc-media img, .cc-arrow, .cc-ind { transition: none; } .cc-card:hover { transform: none; } }
   </style>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "ItemList", "name": "Greens Technologies courses in Chennai", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.greenstechnologys.com/agentic-ai-course-chennai", "item": {"@type": "Course", "name": "Agentic AI Course in Chennai", "description": "Build AI agents that plan, use tools, keep memory and ask for approval, with LangGraph, MCP and multi-agent systems.", "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 2, "url": "https://www.greenstechnologys.com/generative-ai-course-chennai", "item": {"@type": "Course", "name": "Generative AI Course in Chennai", "description": "LLM foundations, prompt engineering, LLM APIs, RAG, fine-tuning and deploying GenAI apps.", "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 3, "url": "https://www.greenstechnologys.com/ai-training-course", "item": {"@type": "Course", "name": "Artificial Intelligence Course in Chennai", "description": "Python, Machine Learning, Deep Learning, NLP, Generative AI and Agentic AI with certification.", "image": "https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 4, "url": "https://www.greenstechnologys.com/forward-deployed-engineer-course-chennai", "item": {"@type": "Course", "name": "Forward Deployed Engineer (FDE) Course in Chennai", "description": "Python, SQL, APIs, cloud, data integration, LLMs, RAG and AI agents, plus customer-facing skills.", "image": "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 5, "url": "https://www.greenstechnologys.com/data-science-mlops-course-chennai", "item": {"@type": "Course", "name": "Data Science with ML & MLOps Course in Chennai", "description": "SQL, Python, Pandas, PySpark, AWS SageMaker and Snowflake, from model building to MLOps.", "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 6, "url": "https://www.greenstechnologys.com/data-engineering-course-chennai", "item": {"@type": "Course", "name": "Data Engineering Course in Chennai", "description": "Python, SQL, PySpark, AWS, Snowflake, DBT, Airflow and Power BI with real pipelines.", "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 7, "url": "https://www.greenstechnologys.com/data-analytics-course-chennai", "item": {"@type": "Course", "name": "Data Analytics Course in Chennai", "description": "SQL Server, Power BI, Python, Excel and Tableau with real-time healthcare projects.", "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 8, "url": "https://www.greenstechnologys.com/python-course-chennai", "item": {"@type": "Course", "name": "Python Programming Course in Chennai", "description": "Python basics to OOP, NumPy, Pandas, Matplotlib, Flask and Django with hands-on labs.", "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 9, "url": "https://www.greenstechnologys.com/aws-devops-course-chennai", "item": {"@type": "Course", "name": "AWS DevOps Course in Chennai", "description": "26 AWS services and 11 DevOps tools: EC2, S3, VPC, Lambda, Jenkins, Docker, Kubernetes, Terraform.", "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 10, "url": "https://www.greenstechnologys.com/azure-devops-course-chennai", "item": {"@type": "Course", "name": "Azure DevOps Course in Chennai", "description": "Azure VMs, Entra ID, VNet, AKS and Azure DevOps, plus Git, Jenkins, Docker and Terraform.", "image": "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 11, "url": "https://www.greenstechnologys.com/gcp-devops-course-chennai", "item": {"@type": "Course", "name": "GCP & DevOps Course in Chennai", "description": "Compute Engine, Cloud Storage, IAM, Cloud Run, GKE and monitoring, with Kubernetes and Terraform.", "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 12, "url": "https://www.greenstechnologys.com/linux-administration-course-chennai", "item": {"@type": "Course", "name": "Linux Administration Course in Chennai", "description": "RHCSA-focused Red Hat Enterprise Linux 10: users, permissions, SELinux, storage and networking.", "image": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 13, "url": "https://www.greenstechnologys.com/apm-course-chennai", "item": {"@type": "Course", "name": "APM Engineering Course in Chennai", "description": "Application Performance Monitoring with AppDynamics, Dynatrace, New Relic and Splunk.", "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 14, "url": "https://www.greenstechnologys.com/production-support-course-chennai", "item": {"@type": "Course", "name": "Production Support Course in Chennai", "description": "SQL to performance tuning, Jira ticketing, cloud servers and Windows & Linux troubleshooting.", "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 15, "url": "https://www.greenstechnologys.com/full-stack-development-course-chennai", "item": {"@type": "Course", "name": "Full Stack Development Course in Chennai", "description": "Choose Java, Python, .NET, MERN or MEAN and learn frontend, backend, APIs, databases and AI.", "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 16, "url": "https://www.greenstechnologys.com/java-full-stack-course-chennai", "item": {"@type": "Course", "name": "Java Full Stack Course in Chennai", "description": "Core Java, SQL, Spring Boot, Spring Data JPA, HTML, CSS, JavaScript and React.", "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 17, "url": "https://www.greenstechnologys.com/mobile-app-development-course-chennai", "item": {"@type": "Course", "name": "Mobile App Development Course in Chennai", "description": "Flutter, Dart, Android and iOS, Firebase, REST APIs, app publishing and AI integration.", "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 18, "url": "https://www.greenstechnologys.com/salesforce-course-chennai", "item": {"@type": "Course", "name": "Salesforce Course in Chennai", "description": "Admin and Developer training: Lightning App Builder, data modelling, Flow automation and security.", "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 19, "url": "https://www.greenstechnologys.com/servicenow-course-chennai", "item": {"@type": "Course", "name": "ServiceNow Course in Chennai", "description": "ITIL and ITSM, Incident, Problem and Change Management, Service Catalog and Flow Designer.", "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 20, "url": "https://www.greenstechnologys.com/java-selenium-course-chennai", "item": {"@type": "Course", "name": "Java Selenium Course in Chennai", "description": "Core Java, Selenium WebDriver, TestNG, Cucumber BDD, Page Object Model, Maven and Jenkins.", "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 21, "url": "https://www.greenstechnologys.com/playwright-training-course", "item": {"@type": "Course", "name": "Playwright with Gen AI Course in Chennai", "description": "JavaScript, TypeScript, web and API automation, Cucumber BDD, CI/CD and Gen AI tools like Playwright MCP.", "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 22, "url": "https://www.greenstechnologys.com/ccna-course-chennai", "item": {"@type": "Course", "name": "CCNA Networking Course in Chennai", "description": "Cisco CCNA 200-301 with hands-on labs: IP addressing, subnetting, routing, switching and VLANs.", "image": "https://images.unsplash.com/photo-1606765962248-7ff407b51667?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 23, "url": "https://www.greenstechnologys.com/cyber-security-course-chennai", "item": {"@type": "Course", "name": "Cyber Security Course in Chennai", "description": "Kali Linux, Nmap, Wireshark, OWASP Top 10, penetration testing, DevSecOps and AWS security.", "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 24, "url": "https://www.greenstechnologys.com/autocad-course-chennai", "item": {"@type": "Course", "name": "AutoCAD Course in Chennai", "description": "2D drafting, layers, blocks and Xrefs, 3D modelling, rendering, layouts and plotting.", "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 25, "url": "https://www.greenstechnologys.com/graphic-design-course-chennai", "item": {"@type": "Course", "name": "Graphic Design Course in Chennai", "description": "Photoshop, Illustrator, InDesign, Canva, After Effects and Figma for branding and packaging.", "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 26, "url": "https://www.greenstechnologys.com/interior-design-course-chennai", "item": {"@type": "Course", "name": "Interior Design Course in Chennai", "description": "AutoCAD, SketchUp, 3ds Max, V-Ray, Enscape and Photoshop for space planning and renders.", "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 27, "url": "https://www.greenstechnologys.com/video-editing-course-chennai", "item": {"@type": "Course", "name": "Video & Audio Editing Course in Chennai", "description": "Premiere Pro, After Effects, DaVinci Resolve, Adobe Audition and Final Cut Pro.", "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 28, "url": "https://www.greenstechnologys.com/digital-marketing-course-chennai", "item": {"@type": "Course", "name": "Digital Marketing Course in Chennai", "description": "SEO, Google Ads, Meta Ads, WordPress, GA4, content, email and WhatsApp marketing with AI.", "image": "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 29, "url": "https://www.greenstechnologys.com/pmp-course-chennai", "item": {"@type": "Course", "name": "PMP Certification Course in Chennai", "description": "Live Project Management Professional training aligned with the PMI Exam Content Outline.", "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 30, "url": "https://www.greenstechnologys.com/workday-hcm-course-chennai", "item": {"@type": "Course", "name": "Workday HCM Course in Chennai", "description": "HCM fundamentals, staffing, jobs and positions, recruiting, compensation and payroll.", "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 31, "url": "https://www.greenstechnologys.com/rcm-course-chennai", "item": {"@type": "Course", "name": "RCM (Medical Billing & Coding) Course in Chennai", "description": "Medical billing, coding and revenue cycle management with CPB, CRCR and CPC exam prep.", "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}]}
+  {"@context": "https://schema.org", "@type": "ItemList", "name": "Greens Technologies courses in Chennai", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.greenstechnologys.com/agentic-ai-course-chennai", "item": {"@type": "Course", "name": "Agentic AI Course in Chennai", "description": "Build AI agents that plan, use tools, keep memory and ask for approval, with LangGraph, MCP and multi-agent systems.", "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 2, "url": "https://www.greenstechnologys.com/generative-ai-course-chennai", "item": {"@type": "Course", "name": "Generative AI Course in Chennai", "description": "LLM foundations, prompt engineering, LLM APIs, RAG, fine-tuning and deploying GenAI apps.", "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 3, "url": "https://www.greenstechnologys.com/ai-training-course", "item": {"@type": "Course", "name": "Artificial Intelligence Course in Chennai", "description": "Python, Machine Learning, Deep Learning, NLP, Generative AI and Agentic AI with certification.", "image": "https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 4, "url": "https://www.greenstechnologys.com/forward-deployed-engineer-course-chennai", "item": {"@type": "Course", "name": "Forward Deployed Engineer (FDE) Course in Chennai", "description": "Python, SQL, APIs, cloud, data integration, LLMs, RAG and AI agents, plus customer-facing skills.", "image": "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 5, "url": "https://www.greenstechnologys.com/data-science-mlops-course-chennai", "item": {"@type": "Course", "name": "Data Science with GenAI Course in Chennai", "description": "SQL, Python, Pandas, PySpark, AWS and Snowflake, machine learning, NLP and generative AI with RAG and agents.", "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 6, "url": "https://www.greenstechnologys.com/data-engineering-course-chennai", "item": {"@type": "Course", "name": "Data Engineering Course in Chennai", "description": "Python, SQL, PySpark, AWS, Snowflake, DBT, Airflow and Power BI with real pipelines.", "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 7, "url": "https://www.greenstechnologys.com/data-analytics-course-chennai", "item": {"@type": "Course", "name": "Data Analytics Course in Chennai", "description": "SQL Server, Power BI, Python, Excel and Tableau with real-time healthcare projects.", "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 8, "url": "https://www.greenstechnologys.com/python-course-chennai", "item": {"@type": "Course", "name": "Python Programming Course in Chennai", "description": "Python basics to OOP, NumPy, Pandas, Matplotlib, Flask and Django with hands-on labs.", "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 9, "url": "https://www.greenstechnologys.com/aws-devops-course-chennai", "item": {"@type": "Course", "name": "AWS DevOps Course in Chennai", "description": "26 AWS services and 11 DevOps tools: EC2, S3, VPC, Lambda, Jenkins, Docker, Kubernetes, Terraform.", "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 10, "url": "https://www.greenstechnologys.com/azure-devops-course-chennai", "item": {"@type": "Course", "name": "Azure DevOps Course in Chennai", "description": "Azure VMs, Entra ID, VNet, AKS and Azure DevOps, plus Git, Jenkins, Docker and Terraform.", "image": "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 11, "url": "https://www.greenstechnologys.com/gcp-devops-course-chennai", "item": {"@type": "Course", "name": "GCP & DevOps Course in Chennai", "description": "Compute Engine, Cloud Storage, IAM, Cloud Run, GKE and monitoring, with Kubernetes and Terraform.", "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 12, "url": "https://www.greenstechnologys.com/linux-administration-course-chennai", "item": {"@type": "Course", "name": "Linux Administration Course in Chennai", "description": "RHCSA-focused Red Hat Enterprise Linux 10: users, permissions, SELinux, storage and networking.", "image": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 13, "url": "https://www.greenstechnologys.com/apm-course-chennai", "item": {"@type": "Course", "name": "APM Engineering Course in Chennai", "description": "Application Performance Monitoring with AppDynamics, Dynatrace, New Relic and Splunk.", "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 14, "url": "https://www.greenstechnologys.com/production-support-course-chennai", "item": {"@type": "Course", "name": "Production Support Course in Chennai", "description": "SQL to performance tuning, Jira ticketing, cloud servers and Windows & Linux troubleshooting.", "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 15, "url": "https://www.greenstechnologys.com/full-stack-development-course-chennai", "item": {"@type": "Course", "name": "Full Stack Development Course in Chennai", "description": "Choose Java, Python, .NET, MERN or MEAN and learn frontend, backend, APIs, databases and AI.", "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 16, "url": "https://www.greenstechnologys.com/java-full-stack-course-chennai", "item": {"@type": "Course", "name": "Java Full Stack Course in Chennai", "description": "Core Java, SQL, Spring Boot, Spring Data JPA, HTML, CSS, JavaScript and React.", "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 17, "url": "https://www.greenstechnologys.com/mobile-app-development-course-chennai", "item": {"@type": "Course", "name": "Mobile App Development Course in Chennai", "description": "Flutter, Dart, Android and iOS, Firebase, REST APIs, app publishing and AI integration.", "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 18, "url": "https://www.greenstechnologys.com/salesforce-course-chennai", "item": {"@type": "Course", "name": "Salesforce Course in Chennai", "description": "Admin and Developer training: Lightning App Builder, data modelling, Flow automation and security.", "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 19, "url": "https://www.greenstechnologys.com/servicenow-course-chennai", "item": {"@type": "Course", "name": "ServiceNow Course in Chennai", "description": "ITIL and ITSM, Incident, Problem and Change Management, Service Catalog and Flow Designer.", "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 20, "url": "https://www.greenstechnologys.com/java-selenium-course-chennai", "item": {"@type": "Course", "name": "Java Selenium Course in Chennai", "description": "Core Java, Selenium WebDriver, TestNG, Cucumber BDD, Page Object Model, Maven and Jenkins.", "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 21, "url": "https://www.greenstechnologys.com/playwright-training-course", "item": {"@type": "Course", "name": "Playwright with Gen AI Course in Chennai", "description": "JavaScript, TypeScript, web and API automation, Cucumber BDD, CI/CD and Gen AI tools like Playwright MCP.", "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 22, "url": "https://www.greenstechnologys.com/ccna-course-chennai", "item": {"@type": "Course", "name": "CCNA Networking Course in Chennai", "description": "Cisco CCNA 200-301 with hands-on labs: IP addressing, subnetting, routing, switching and VLANs.", "image": "https://images.unsplash.com/photo-1606765962248-7ff407b51667?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 23, "url": "https://www.greenstechnologys.com/cyber-security-course-chennai", "item": {"@type": "Course", "name": "Cyber Security Course in Chennai", "description": "Kali Linux, Nmap, Wireshark, OWASP Top 10, penetration testing, DevSecOps and AWS security.", "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 24, "url": "https://www.greenstechnologys.com/autocad-course-chennai", "item": {"@type": "Course", "name": "AutoCAD Course in Chennai", "description": "2D drafting, layers, blocks and Xrefs, 3D modelling, rendering, layouts and plotting.", "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 25, "url": "https://www.greenstechnologys.com/graphic-design-course-chennai", "item": {"@type": "Course", "name": "Graphic Design Course in Chennai", "description": "Photoshop, Illustrator, InDesign, Canva, After Effects and Figma for branding and packaging.", "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 26, "url": "https://www.greenstechnologys.com/interior-design-course-chennai", "item": {"@type": "Course", "name": "Interior Design Course in Chennai", "description": "AutoCAD, SketchUp, 3ds Max, V-Ray, Enscape and Photoshop for space planning and renders.", "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 27, "url": "https://www.greenstechnologys.com/video-editing-course-chennai", "item": {"@type": "Course", "name": "Video & Audio Editing Course in Chennai", "description": "Premiere Pro, After Effects, DaVinci Resolve, Adobe Audition and Final Cut Pro.", "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 28, "url": "https://www.greenstechnologys.com/digital-marketing-course-chennai", "item": {"@type": "Course", "name": "Digital Marketing Course in Chennai", "description": "SEO, Google Ads, Meta Ads, WordPress, GA4, content, email and WhatsApp marketing with AI.", "image": "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 29, "url": "https://www.greenstechnologys.com/pmp-course-chennai", "item": {"@type": "Course", "name": "PMP Certification Course in Chennai", "description": "Live Project Management Professional training aligned with the PMI Exam Content Outline.", "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 30, "url": "https://www.greenstechnologys.com/workday-hcm-course-chennai", "item": {"@type": "Course", "name": "Workday HCM Course in Chennai", "description": "HCM fundamentals, staffing, jobs and positions, recruiting, compensation and payroll.", "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}, {"@type": "ListItem", "position": 31, "url": "https://www.greenstechnologys.com/rcm-course-chennai", "item": {"@type": "Course", "name": "RCM (Medical Billing & Coding) Course in Chennai", "description": "Medical billing, coding and revenue cycle management with CPB, CRCR and CPC exam prep.", "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=720&q=70", "provider": {"@type": "Organization", "name": "Greens Technologies", "sameAs": "https://www.greenstechnologys.com"}}}]}
   </script>
 </head>
 <body>
@@ -1306,31 +1438,78 @@
   </div>
 
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cat-ai-data" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-cat-cloud-devops" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></symbol>
+    <symbol id="i-cat-development" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-cat-software-testing" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></symbol>
+    <symbol id="i-cat-networking-security" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-cat-design-creative" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 5.9 17.5 3 12 3zM7.5 11.5h.01M10 7.5h.01M15 7.5h.01"/></symbol>
+    <symbol id="i-cat-business-management" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01"/></symbol>
+  </svg>
+
   <!-- ================= PAGE HERO ================= -->
-  <section class="tc-hero" id="home">
-    <div class="container">
+  <section class="ch-hero" id="home">
+    <div class="ch-bg" aria-hidden="true"></div>
+    <div class="container ch-wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="landing-page.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">All Courses</span></nav>
-      <h1 class="tc-reveal">All Courses, <em>one place</em></h1>
-      <p class="lead tc-reveal">Job-focused training from trainers who work in MNCs. Pick a course to see the full syllabus, projects, fees and placement support.</p>
-      <div class="tc-hero-row tc-reveal">
-        <label class="tc-search">
-          <span class="sr-only">Search courses</span>
-          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="search" id="ccSearch" placeholder="Search courses, e.g. Python, AWS or Selenium" autocomplete="off" />
-        </label>
-        <div class="tc-stats">
-          <span><b>31</b> Courses</span>
-          <span><b>Classroom</b> &amp; Online</span>
-          <span><b>Placement</b> Support</span>
+      <div class="ch-main">
+        <aside class="ch-card ch-left" aria-label="How we train">
+          <p class="ch-card-head">How you can learn</p>
+          <ul class="ch-facts">
+            <li><span class="fi"><svg class="i"><use href="#i-book"/></svg></span><span><b>31 Courses</b> with full syllabus</span></li>
+            <li><span class="fi"><svg class="i"><use href="#i-building"/></svg></span><span><b>25 Centres</b> or live online</span></li>
+            <li><span class="fi"><svg class="i"><use href="#i-monitor"/></svg></span><span><b>4</b> Flexible training modes</span></li>
+          </ul>
+        </aside>
+
+        <div class="ch-center">
+          <p class="ch-eyebrow ch-in"><span>Full syllabus</span><i>/</i><span>Real projects</span><i>/</i><span>Placement support</span></p>
+          <h1 class="ch-in">Every course we teach, <span class="hl">in one place</span></h1>
+          <p class="ch-lead ch-in">Job-focused training from trainers who work in MNCs. Pick a course to see the full syllabus, projects, fees and placement support.</p>
+          <div class="ch-search ch-in">
+            <label class="ch-field">
+              <span class="sr-only">Search courses</span>
+              <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="ccSearch" placeholder="Search courses, e.g. Python, AWS or Selenium" autocomplete="off" aria-describedby="ccCount" />
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <div class="ch-try" aria-label="Quick searches">
+              <span>Try</span>
+              <button type="button" data-q="Python">Python</button>
+              <button type="button" data-q="AWS">AWS</button>
+              <button type="button" data-q="Selenium">Selenium</button>
+              <button type="button" data-q="Power BI">Power BI</button>
+              <button type="button" data-q="Design">Design</button>
+            </div>
+          </div>
         </div>
+
+        <aside class="ch-card ch-right" aria-label="Placements">
+          <p class="ch-card-head">After the course</p>
+          <div class="ch-big"><b>1,00,000+</b><span>Students placed</span></div>
+          <div class="ch-split">
+            <div><b>500+</b><span>Hiring partners</span></div>
+            <div><b>₹70+ LPA</b><span>Highest salary potential</span></div>
+          </div>
+          <a class="ch-link" href="student-reviews.html">See placed students <svg class="i"><use href="#i-arrow"/></svg></a>
+        </aside>
       </div>
+    </div>
+
+    <div class="ch-marquee" aria-label="All course pages">
+      <div class="mq-row"><div class="mq-track"><a class="mq-chip" href="agentic-ai-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/langchain" alt="" width="20" height="20" decoding="async" /></span>Agentic AI</a><a class="mq-chip" href="generative-ai-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="20" height="20" decoding="async" /></span>Generative AI</a><a class="mq-chip" href="ai-training-course.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg" alt="" width="20" height="20" decoding="async" /></span>Artificial Intelligence</a><a class="mq-chip" href="forward-deployed-engineer-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" width="20" height="20" decoding="async" /></span>Forward Deployed Engineer (FDE)</a><a class="mq-chip" href="data-science-mlops-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="" width="20" height="20" decoding="async" /></span>Data Science with GenAI</a><a class="mq-chip" href="data-engineering-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/apachespark/apachespark-original.svg" alt="" width="20" height="20" decoding="async" /></span>Data Engineering</a><a class="mq-chip" href="data-analytics-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="20" height="20" decoding="async" /></span>Data Analytics</a><a class="mq-chip" href="python-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="20" height="20" decoding="async" /></span>Python Programming</a><a class="mq-chip" href="aws-devops-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" width="20" height="20" decoding="async" /></span>AWS DevOps</a><a class="mq-chip" href="azure-devops-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuredevops/azuredevops-original.svg" alt="" width="20" height="20" decoding="async" /></span>Azure DevOps</a><a class="mq-chip" href="gcp-devops-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="" width="20" height="20" decoding="async" /></span>GCP &amp; DevOps</a><a class="mq-chip" href="linux-administration-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redhat/redhat-original.svg" alt="" width="20" height="20" decoding="async" /></span>Linux Administration</a><a class="mq-chip" href="apm-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/dynatrace" alt="" width="20" height="20" decoding="async" /></span>APM Engineering</a><a class="mq-chip" href="production-support-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jira/jira-original.svg" alt="" width="20" height="20" decoding="async" /></span>Production Support</a><a class="mq-chip" href="full-stack-development-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="20" height="20" decoding="async" /></span>Full Stack Development</a><a class="mq-chip" href="java-full-stack-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" width="20" height="20" decoding="async" /></span>Java Full Stack</a><a class="mq-chip" href="agentic-ai-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/langchain" alt="" width="20" height="20" decoding="async" /></span>Agentic AI</a><a class="mq-chip" href="generative-ai-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="20" height="20" decoding="async" /></span>Generative AI</a><a class="mq-chip" href="ai-training-course.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg" alt="" width="20" height="20" decoding="async" /></span>Artificial Intelligence</a><a class="mq-chip" href="forward-deployed-engineer-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" width="20" height="20" decoding="async" /></span>Forward Deployed Engineer (FDE)</a><a class="mq-chip" href="data-science-mlops-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="" width="20" height="20" decoding="async" /></span>Data Science with GenAI</a><a class="mq-chip" href="data-engineering-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/apachespark/apachespark-original.svg" alt="" width="20" height="20" decoding="async" /></span>Data Engineering</a><a class="mq-chip" href="data-analytics-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="20" height="20" decoding="async" /></span>Data Analytics</a><a class="mq-chip" href="python-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="20" height="20" decoding="async" /></span>Python Programming</a><a class="mq-chip" href="aws-devops-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" width="20" height="20" decoding="async" /></span>AWS DevOps</a><a class="mq-chip" href="azure-devops-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuredevops/azuredevops-original.svg" alt="" width="20" height="20" decoding="async" /></span>Azure DevOps</a><a class="mq-chip" href="gcp-devops-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="" width="20" height="20" decoding="async" /></span>GCP &amp; DevOps</a><a class="mq-chip" href="linux-administration-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redhat/redhat-original.svg" alt="" width="20" height="20" decoding="async" /></span>Linux Administration</a><a class="mq-chip" href="apm-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/dynatrace" alt="" width="20" height="20" decoding="async" /></span>APM Engineering</a><a class="mq-chip" href="production-support-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jira/jira-original.svg" alt="" width="20" height="20" decoding="async" /></span>Production Support</a><a class="mq-chip" href="full-stack-development-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="20" height="20" decoding="async" /></span>Full Stack Development</a><a class="mq-chip" href="java-full-stack-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" width="20" height="20" decoding="async" /></span>Java Full Stack</a></div></div>
+      <div class="mq-row mq-rev"><div class="mq-track"><a class="mq-chip" href="mobile-app-development-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" alt="" width="20" height="20" decoding="async" /></span>Mobile App Development</a><a class="mq-chip" href="salesforce-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/salesforce/salesforce-original.svg" alt="" width="20" height="20" decoding="async" /></span>Salesforce</a><a class="mq-chip" href="servicenow-course-chennai.html"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-monitor"/></svg></span>ServiceNow</a><a class="mq-chip" href="java-selenium-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/selenium/selenium-original.svg" alt="" width="20" height="20" decoding="async" /></span>Java Selenium</a><a class="mq-chip" href="playwright-training-course.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg" alt="" width="20" height="20" decoding="async" /></span>Playwright with Gen AI</a><a class="mq-chip" href="ccna-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/cisco" alt="" width="20" height="20" decoding="async" /></span>CCNA Networking</a><a class="mq-chip" href="cyber-security-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/kalilinux" alt="" width="20" height="20" decoding="async" /></span>Cyber Security</a><a class="mq-chip" href="autocad-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/autocad" alt="" width="20" height="20" decoding="async" /></span>AutoCAD</a><a class="mq-chip" href="graphic-design-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" width="20" height="20" decoding="async" /></span>Graphic Design</a><a class="mq-chip" href="interior-design-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/sketchup" alt="" width="20" height="20" decoding="async" /></span>Interior Design</a><a class="mq-chip" href="video-editing-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/premierepro/premierepro-original.svg" alt="" width="20" height="20" decoding="async" /></span>Video &amp; Audio Editing</a><a class="mq-chip" href="digital-marketing-course-chennai.html"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/googleads" alt="" width="20" height="20" decoding="async" /></span>Digital Marketing</a><a class="mq-chip" href="pmp-course-chennai.html"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-award"/></svg></span>PMP Certification</a><a class="mq-chip" href="workday-hcm-course-chennai.html"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span>Workday HCM</a><a class="mq-chip" href="rcm-course-chennai.html"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>RCM (Medical Billing &amp; Coding)</a><a class="mq-chip" href="mobile-app-development-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" alt="" width="20" height="20" decoding="async" /></span>Mobile App Development</a><a class="mq-chip" href="salesforce-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/salesforce/salesforce-original.svg" alt="" width="20" height="20" decoding="async" /></span>Salesforce</a><a class="mq-chip" href="servicenow-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-monitor"/></svg></span>ServiceNow</a><a class="mq-chip" href="java-selenium-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/selenium/selenium-original.svg" alt="" width="20" height="20" decoding="async" /></span>Java Selenium</a><a class="mq-chip" href="playwright-training-course.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg" alt="" width="20" height="20" decoding="async" /></span>Playwright with Gen AI</a><a class="mq-chip" href="ccna-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/cisco" alt="" width="20" height="20" decoding="async" /></span>CCNA Networking</a><a class="mq-chip" href="cyber-security-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/kalilinux" alt="" width="20" height="20" decoding="async" /></span>Cyber Security</a><a class="mq-chip" href="autocad-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/autocad" alt="" width="20" height="20" decoding="async" /></span>AutoCAD</a><a class="mq-chip" href="graphic-design-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" width="20" height="20" decoding="async" /></span>Graphic Design</a><a class="mq-chip" href="interior-design-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/sketchup" alt="" width="20" height="20" decoding="async" /></span>Interior Design</a><a class="mq-chip" href="video-editing-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/premierepro/premierepro-original.svg" alt="" width="20" height="20" decoding="async" /></span>Video &amp; Audio Editing</a><a class="mq-chip" href="digital-marketing-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic" aria-hidden="true"><img src="https://cdn.simpleicons.org/googleads" alt="" width="20" height="20" decoding="async" /></span>Digital Marketing</a><a class="mq-chip" href="pmp-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-award"/></svg></span>PMP Certification</a><a class="mq-chip" href="workday-hcm-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span>Workday HCM</a><a class="mq-chip" href="rcm-course-chennai.html" aria-hidden="true" tabindex="-1"><span class="mq-ic mq-ic-gen" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>RCM (Medical Billing &amp; Coding)</a></div></div>
     </div>
   </section>
 
   <!-- ================= COURSE GRID ================= -->
   <section class="cc-section" id="all-courses">
-    <div class="container">
-      <div class="cc-pills" role="group" aria-label="Filter courses by category">
+    <div class="cc-sentinel" id="ccSentinel" aria-hidden="true"></div>
+    <div class="cc-bar" id="ccBar">
+      <div class="container cc-bar-in">
+        <div class="cc-pills" role="group" aria-label="Filter courses by category">
+          <span class="cc-ind" aria-hidden="true"></span>
           <button type="button" class="cc-pill" data-cat="all" aria-pressed="true">All <span>31</span></button>
           <button type="button" class="cc-pill" data-cat="ai-data" aria-pressed="false">AI &amp; Data <span>8</span></button>
           <button type="button" class="cc-pill" data-cat="cloud-devops" aria-pressed="false">Cloud &amp; DevOps <span>6</span></button>
@@ -1339,9 +1518,24 @@
           <button type="button" class="cc-pill" data-cat="networking-security" aria-pressed="false">Networking &amp; Security <span>2</span></button>
           <button type="button" class="cc-pill" data-cat="design-creative" aria-pressed="false">Design &amp; Creative <span>4</span></button>
           <button type="button" class="cc-pill" data-cat="business-management" aria-pressed="false">Business &amp; Management <span>4</span></button>
+        </div>
       </div>
-      <div class="cc-grid" id="ccGrid">
-        <a class="cc-card" href="agentic-ai-course-chennai.html" data-cat="ai-data" data-text="agentic ai ai &amp; data build ai agents that plan, use tools, keep memory and ask for approval, with langgraph, mcp and multi-agent systems.">
+    </div>
+    <div class="container">
+      <p class="cc-count" id="ccCount" aria-live="polite"><span>Showing <b id="ccShown">31</b> of 31 courses</span><span class="cc-hint">Press <kbd>/</kbd> to search</span></p>
+      <div class="cc-groups" id="ccGrid">
+      <section class="cc-group" data-group="ai-data" aria-labelledby="g-ai-data">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-ai-data"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-ai-data">AI &amp; Data</h2>
+            <p>Agentic AI, Generative AI, Artificial Intelligence, Forward Deployed Engineer (FDE), Data Science with GenAI, Data Engineering, Data Analytics, Python Programming</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>8</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="agentic-ai-course-chennai.html" data-cat="ai-data" data-text="agentic ai ai &amp; data build ai agents that plan, use tools, keep memory and ask for approval, with langgraph, mcp and multi-agent systems.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=720&q=70" alt="Agentic AI course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1349,10 +1543,11 @@
           <div class="cc-body">
             <h3>Agentic AI</h3>
             <p>Build AI agents that plan, use tools, keep memory and ask for approval, with LangGraph, MCP and multi-agent systems.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="generative-ai-course-chennai.html" data-cat="ai-data" data-text="generative ai ai &amp; data llm foundations, prompt engineering, llm apis, rag, fine-tuning and deploying genai apps.">
+        <a class="cc-card" data-spot href="generative-ai-course-chennai.html" data-cat="ai-data" data-text="generative ai ai &amp; data llm foundations, prompt engineering, llm apis, rag, fine-tuning and deploying genai apps.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=720&q=70" alt="Generative AI course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1360,10 +1555,11 @@
           <div class="cc-body">
             <h3>Generative AI</h3>
             <p>LLM foundations, prompt engineering, LLM APIs, RAG, fine-tuning and deploying GenAI apps.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="ai-training-course.html" data-cat="ai-data" data-text="artificial intelligence ai &amp; data python, machine learning, deep learning, nlp, generative ai and agentic ai with certification.">
+        <a class="cc-card" data-spot href="ai-training-course.html" data-cat="ai-data" data-text="artificial intelligence ai &amp; data python, machine learning, deep learning, nlp, generative ai and agentic ai with certification.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=720&q=70" alt="Artificial Intelligence course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1371,10 +1567,11 @@
           <div class="cc-body">
             <h3>Artificial Intelligence</h3>
             <p>Python, Machine Learning, Deep Learning, NLP, Generative AI and Agentic AI with certification.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="forward-deployed-engineer-course-chennai.html" data-cat="ai-data" data-text="forward deployed engineer (fde) ai &amp; data python, sql, apis, cloud, data integration, llms, rag and ai agents, plus customer-facing skills.">
+        <a class="cc-card" data-spot href="forward-deployed-engineer-course-chennai.html" data-cat="ai-data" data-text="forward deployed engineer (fde) ai &amp; data python, sql, apis, cloud, data integration, llms, rag and ai agents, plus customer-facing skills.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=720&q=70" alt="Forward Deployed Engineer (FDE) course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1382,21 +1579,23 @@
           <div class="cc-body">
             <h3>Forward Deployed Engineer (FDE)</h3>
             <p>Python, SQL, APIs, cloud, data integration, LLMs, RAG and AI agents, plus customer-facing skills.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="data-science-mlops-course-chennai.html" data-cat="ai-data" data-text="data science with ml &amp; mlops ai &amp; data sql, python, pandas, pyspark, aws sagemaker and snowflake, from model building to mlops.">
+        <a class="cc-card" data-spot href="data-science-mlops-course-chennai.html" data-cat="ai-data" data-text="data science with genai ai &amp; data sql, python, pandas, pyspark, aws and snowflake, machine learning, nlp and generative ai with rag and agents.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=720&q=70" alt="Data Science with ML &amp; MLOps course in Chennai" loading="lazy" width="720" height="450" />
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=720&q=70" alt="Data Science with GenAI course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
           </div>
           <div class="cc-body">
-            <h3>Data Science with ML &amp; MLOps</h3>
-            <p>SQL, Python, Pandas, PySpark, AWS SageMaker and Snowflake, from model building to MLOps.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <h3>Data Science with GenAI</h3>
+            <p>SQL, Python, Pandas, PySpark, AWS and Snowflake, machine learning, NLP and generative AI with RAG and agents.</p>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="data-engineering-course-chennai.html" data-cat="ai-data" data-text="data engineering ai &amp; data python, sql, pyspark, aws, snowflake, dbt, airflow and power bi with real pipelines.">
+        <a class="cc-card" data-spot href="data-engineering-course-chennai.html" data-cat="ai-data" data-text="data engineering ai &amp; data python, sql, pyspark, aws, snowflake, dbt, airflow and power bi with real pipelines.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=720&q=70" alt="Data Engineering course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1404,10 +1603,11 @@
           <div class="cc-body">
             <h3>Data Engineering</h3>
             <p>Python, SQL, PySpark, AWS, Snowflake, DBT, Airflow and Power BI with real pipelines.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="data-analytics-course-chennai.html" data-cat="ai-data" data-text="data analytics ai &amp; data sql server, power bi, python, excel and tableau with real-time healthcare projects.">
+        <a class="cc-card" data-spot href="data-analytics-course-chennai.html" data-cat="ai-data" data-text="data analytics ai &amp; data sql server, power bi, python, excel and tableau with real-time healthcare projects.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=720&q=70" alt="Data Analytics course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1415,10 +1615,11 @@
           <div class="cc-body">
             <h3>Data Analytics</h3>
             <p>SQL Server, Power BI, Python, Excel and Tableau with real-time healthcare projects.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="python-course-chennai.html" data-cat="ai-data" data-text="python programming ai &amp; data python basics to oop, numpy, pandas, matplotlib, flask and django with hands-on labs.">
+        <a class="cc-card" data-spot href="python-course-chennai.html" data-cat="ai-data" data-text="python programming ai &amp; data python basics to oop, numpy, pandas, matplotlib, flask and django with hands-on labs.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=720&q=70" alt="Python Programming course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">AI &amp; Data</span>
@@ -1426,10 +1627,23 @@
           <div class="cc-body">
             <h3>Python Programming</h3>
             <p>Python basics to OOP, NumPy, Pandas, Matplotlib, Flask and Django with hands-on labs.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="aws-devops-course-chennai.html" data-cat="cloud-devops" data-text="aws devops cloud &amp; devops 26 aws services and 11 devops tools: ec2, s3, vpc, lambda, jenkins, docker, kubernetes, terraform.">
+        </div>
+      </section>
+      <section class="cc-group" data-group="cloud-devops" aria-labelledby="g-cloud-devops">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-cloud-devops"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-cloud-devops">Cloud &amp; DevOps</h2>
+            <p>AWS DevOps, Azure DevOps, GCP &amp; DevOps, Linux Administration, APM Engineering, Production Support</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>6</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="aws-devops-course-chennai.html" data-cat="cloud-devops" data-text="aws devops cloud &amp; devops 26 aws services and 11 devops tools: ec2, s3, vpc, lambda, jenkins, docker, kubernetes, terraform.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=720&q=70" alt="AWS DevOps course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Cloud &amp; DevOps</span>
@@ -1437,10 +1651,11 @@
           <div class="cc-body">
             <h3>AWS DevOps</h3>
             <p>26 AWS services and 11 DevOps tools: EC2, S3, VPC, Lambda, Jenkins, Docker, Kubernetes, Terraform.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="azure-devops-course-chennai.html" data-cat="cloud-devops" data-text="azure devops cloud &amp; devops azure vms, entra id, vnet, aks and azure devops, plus git, jenkins, docker and terraform.">
+        <a class="cc-card" data-spot href="azure-devops-course-chennai.html" data-cat="cloud-devops" data-text="azure devops cloud &amp; devops azure vms, entra id, vnet, aks and azure devops, plus git, jenkins, docker and terraform.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=720&q=70" alt="Azure DevOps course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Cloud &amp; DevOps</span>
@@ -1448,10 +1663,11 @@
           <div class="cc-body">
             <h3>Azure DevOps</h3>
             <p>Azure VMs, Entra ID, VNet, AKS and Azure DevOps, plus Git, Jenkins, Docker and Terraform.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="gcp-devops-course-chennai.html" data-cat="cloud-devops" data-text="gcp &amp; devops cloud &amp; devops compute engine, cloud storage, iam, cloud run, gke and monitoring, with kubernetes and terraform.">
+        <a class="cc-card" data-spot href="gcp-devops-course-chennai.html" data-cat="cloud-devops" data-text="gcp &amp; devops cloud &amp; devops compute engine, cloud storage, iam, cloud run, gke and monitoring, with kubernetes and terraform.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=720&q=70" alt="GCP &amp; DevOps course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Cloud &amp; DevOps</span>
@@ -1459,10 +1675,11 @@
           <div class="cc-body">
             <h3>GCP &amp; DevOps</h3>
             <p>Compute Engine, Cloud Storage, IAM, Cloud Run, GKE and monitoring, with Kubernetes and Terraform.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="linux-administration-course-chennai.html" data-cat="cloud-devops" data-text="linux administration cloud &amp; devops rhcsa-focused red hat enterprise linux 10: users, permissions, selinux, storage and networking.">
+        <a class="cc-card" data-spot href="linux-administration-course-chennai.html" data-cat="cloud-devops" data-text="linux administration cloud &amp; devops rhcsa-focused red hat enterprise linux 10: users, permissions, selinux, storage and networking.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=720&q=70" alt="Linux Administration course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Cloud &amp; DevOps</span>
@@ -1470,10 +1687,11 @@
           <div class="cc-body">
             <h3>Linux Administration</h3>
             <p>RHCSA-focused Red Hat Enterprise Linux 10: users, permissions, SELinux, storage and networking.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="apm-course-chennai.html" data-cat="cloud-devops" data-text="apm engineering cloud &amp; devops application performance monitoring with appdynamics, dynatrace, new relic and splunk.">
+        <a class="cc-card" data-spot href="apm-course-chennai.html" data-cat="cloud-devops" data-text="apm engineering cloud &amp; devops application performance monitoring with appdynamics, dynatrace, new relic and splunk.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=720&q=70" alt="APM Engineering course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Cloud &amp; DevOps</span>
@@ -1481,10 +1699,11 @@
           <div class="cc-body">
             <h3>APM Engineering</h3>
             <p>Application Performance Monitoring with AppDynamics, Dynatrace, New Relic and Splunk.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="production-support-course-chennai.html" data-cat="cloud-devops" data-text="production support cloud &amp; devops sql to performance tuning, jira ticketing, cloud servers and windows &amp; linux troubleshooting.">
+        <a class="cc-card" data-spot href="production-support-course-chennai.html" data-cat="cloud-devops" data-text="production support cloud &amp; devops sql to performance tuning, jira ticketing, cloud servers and windows &amp; linux troubleshooting.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=720&q=70" alt="Production Support course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Cloud &amp; DevOps</span>
@@ -1492,10 +1711,23 @@
           <div class="cc-body">
             <h3>Production Support</h3>
             <p>SQL to performance tuning, Jira ticketing, cloud servers and Windows &amp; Linux troubleshooting.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="full-stack-development-course-chennai.html" data-cat="development" data-text="full stack development development choose java, python, .net, mern or mean and learn frontend, backend, apis, databases and ai.">
+        </div>
+      </section>
+      <section class="cc-group" data-group="development" aria-labelledby="g-development">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-development"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-development">Development</h2>
+            <p>Full Stack Development, Java Full Stack, Mobile App Development, Salesforce, ServiceNow</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>5</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="full-stack-development-course-chennai.html" data-cat="development" data-text="full stack development development choose java, python, .net, mern or mean and learn frontend, backend, apis, databases and ai.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=720&q=70" alt="Full Stack Development course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Development</span>
@@ -1503,10 +1735,11 @@
           <div class="cc-body">
             <h3>Full Stack Development</h3>
             <p>Choose Java, Python, .NET, MERN or MEAN and learn frontend, backend, APIs, databases and AI.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="java-full-stack-course-chennai.html" data-cat="development" data-text="java full stack development core java, sql, spring boot, spring data jpa, html, css, javascript and react.">
+        <a class="cc-card" data-spot href="java-full-stack-course-chennai.html" data-cat="development" data-text="java full stack development core java, sql, spring boot, spring data jpa, html, css, javascript and react.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=720&q=70" alt="Java Full Stack course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Development</span>
@@ -1514,10 +1747,11 @@
           <div class="cc-body">
             <h3>Java Full Stack</h3>
             <p>Core Java, SQL, Spring Boot, Spring Data JPA, HTML, CSS, JavaScript and React.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="mobile-app-development-course-chennai.html" data-cat="development" data-text="mobile app development development flutter, dart, android and ios, firebase, rest apis, app publishing and ai integration.">
+        <a class="cc-card" data-spot href="mobile-app-development-course-chennai.html" data-cat="development" data-text="mobile app development development flutter, dart, android and ios, firebase, rest apis, app publishing and ai integration.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=720&q=70" alt="Mobile App Development course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Development</span>
@@ -1525,10 +1759,11 @@
           <div class="cc-body">
             <h3>Mobile App Development</h3>
             <p>Flutter, Dart, Android and iOS, Firebase, REST APIs, app publishing and AI integration.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="salesforce-course-chennai.html" data-cat="development" data-text="salesforce development admin and developer training: lightning app builder, data modelling, flow automation and security.">
+        <a class="cc-card" data-spot href="salesforce-course-chennai.html" data-cat="development" data-text="salesforce development admin and developer training: lightning app builder, data modelling, flow automation and security.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=720&q=70" alt="Salesforce course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Development</span>
@@ -1536,10 +1771,11 @@
           <div class="cc-body">
             <h3>Salesforce</h3>
             <p>Admin and Developer training: Lightning App Builder, data modelling, Flow automation and security.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="servicenow-course-chennai.html" data-cat="development" data-text="servicenow development itil and itsm, incident, problem and change management, service catalog and flow designer.">
+        <a class="cc-card" data-spot href="servicenow-course-chennai.html" data-cat="development" data-text="servicenow development itil and itsm, incident, problem and change management, service catalog and flow designer.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=720&q=70" alt="ServiceNow course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Development</span>
@@ -1547,10 +1783,23 @@
           <div class="cc-body">
             <h3>ServiceNow</h3>
             <p>ITIL and ITSM, Incident, Problem and Change Management, Service Catalog and Flow Designer.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="java-selenium-course-chennai.html" data-cat="software-testing" data-text="java selenium software testing core java, selenium webdriver, testng, cucumber bdd, page object model, maven and jenkins.">
+        </div>
+      </section>
+      <section class="cc-group" data-group="software-testing" aria-labelledby="g-software-testing">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-software-testing"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-software-testing">Software Testing</h2>
+            <p>Java Selenium, Playwright with Gen AI</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>2</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="java-selenium-course-chennai.html" data-cat="software-testing" data-text="java selenium software testing core java, selenium webdriver, testng, cucumber bdd, page object model, maven and jenkins.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=720&q=70" alt="Java Selenium course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Software Testing</span>
@@ -1558,10 +1807,11 @@
           <div class="cc-body">
             <h3>Java Selenium</h3>
             <p>Core Java, Selenium WebDriver, TestNG, Cucumber BDD, Page Object Model, Maven and Jenkins.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="playwright-training-course.html" data-cat="software-testing" data-text="playwright with gen ai software testing javascript, typescript, web and api automation, cucumber bdd, ci/cd and gen ai tools like playwright mcp.">
+        <a class="cc-card" data-spot href="playwright-training-course.html" data-cat="software-testing" data-text="playwright with gen ai software testing javascript, typescript, web and api automation, cucumber bdd, ci/cd and gen ai tools like playwright mcp.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=720&q=70" alt="Playwright with Gen AI course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Software Testing</span>
@@ -1569,10 +1819,23 @@
           <div class="cc-body">
             <h3>Playwright with Gen AI</h3>
             <p>JavaScript, TypeScript, web and API automation, Cucumber BDD, CI/CD and Gen AI tools like Playwright MCP.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="ccna-course-chennai.html" data-cat="networking-security" data-text="ccna networking networking &amp; security cisco ccna 200-301 with hands-on labs: ip addressing, subnetting, routing, switching and vlans.">
+        </div>
+      </section>
+      <section class="cc-group" data-group="networking-security" aria-labelledby="g-networking-security">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-networking-security"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-networking-security">Networking &amp; Security</h2>
+            <p>CCNA Networking, Cyber Security</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>2</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="ccna-course-chennai.html" data-cat="networking-security" data-text="ccna networking networking &amp; security cisco ccna 200-301 with hands-on labs: ip addressing, subnetting, routing, switching and vlans.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1606765962248-7ff407b51667?auto=format&fit=crop&w=720&q=70" alt="CCNA Networking course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Networking &amp; Security</span>
@@ -1580,10 +1843,11 @@
           <div class="cc-body">
             <h3>CCNA Networking</h3>
             <p>Cisco CCNA 200-301 with hands-on labs: IP addressing, subnetting, routing, switching and VLANs.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="cyber-security-course-chennai.html" data-cat="networking-security" data-text="cyber security networking &amp; security kali linux, nmap, wireshark, owasp top 10, penetration testing, devsecops and aws security.">
+        <a class="cc-card" data-spot href="cyber-security-course-chennai.html" data-cat="networking-security" data-text="cyber security networking &amp; security kali linux, nmap, wireshark, owasp top 10, penetration testing, devsecops and aws security.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=720&q=70" alt="Cyber Security course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Networking &amp; Security</span>
@@ -1591,10 +1855,23 @@
           <div class="cc-body">
             <h3>Cyber Security</h3>
             <p>Kali Linux, Nmap, Wireshark, OWASP Top 10, penetration testing, DevSecOps and AWS security.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="autocad-course-chennai.html" data-cat="design-creative" data-text="autocad design &amp; creative 2d drafting, layers, blocks and xrefs, 3d modelling, rendering, layouts and plotting.">
+        </div>
+      </section>
+      <section class="cc-group" data-group="design-creative" aria-labelledby="g-design-creative">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-design-creative"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-design-creative">Design &amp; Creative</h2>
+            <p>AutoCAD, Graphic Design, Interior Design, Video &amp; Audio Editing</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>4</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="autocad-course-chennai.html" data-cat="design-creative" data-text="autocad design &amp; creative 2d drafting, layers, blocks and xrefs, 3d modelling, rendering, layouts and plotting.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=720&q=70" alt="AutoCAD course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Design &amp; Creative</span>
@@ -1602,10 +1879,11 @@
           <div class="cc-body">
             <h3>AutoCAD</h3>
             <p>2D drafting, layers, blocks and Xrefs, 3D modelling, rendering, layouts and plotting.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="graphic-design-course-chennai.html" data-cat="design-creative" data-text="graphic design design &amp; creative photoshop, illustrator, indesign, canva, after effects and figma for branding and packaging.">
+        <a class="cc-card" data-spot href="graphic-design-course-chennai.html" data-cat="design-creative" data-text="graphic design design &amp; creative photoshop, illustrator, indesign, canva, after effects and figma for branding and packaging.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=720&q=70" alt="Graphic Design course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Design &amp; Creative</span>
@@ -1613,10 +1891,11 @@
           <div class="cc-body">
             <h3>Graphic Design</h3>
             <p>Photoshop, Illustrator, InDesign, Canva, After Effects and Figma for branding and packaging.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="interior-design-course-chennai.html" data-cat="design-creative" data-text="interior design design &amp; creative autocad, sketchup, 3ds max, v-ray, enscape and photoshop for space planning and renders.">
+        <a class="cc-card" data-spot href="interior-design-course-chennai.html" data-cat="design-creative" data-text="interior design design &amp; creative autocad, sketchup, 3ds max, v-ray, enscape and photoshop for space planning and renders.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=720&q=70" alt="Interior Design course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Design &amp; Creative</span>
@@ -1624,10 +1903,11 @@
           <div class="cc-body">
             <h3>Interior Design</h3>
             <p>AutoCAD, SketchUp, 3ds Max, V-Ray, Enscape and Photoshop for space planning and renders.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="video-editing-course-chennai.html" data-cat="design-creative" data-text="video &amp; audio editing design &amp; creative premiere pro, after effects, davinci resolve, adobe audition and final cut pro.">
+        <a class="cc-card" data-spot href="video-editing-course-chennai.html" data-cat="design-creative" data-text="video &amp; audio editing design &amp; creative premiere pro, after effects, davinci resolve, adobe audition and final cut pro.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=720&q=70" alt="Video &amp; Audio Editing course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Design &amp; Creative</span>
@@ -1635,10 +1915,23 @@
           <div class="cc-body">
             <h3>Video &amp; Audio Editing</h3>
             <p>Premiere Pro, After Effects, DaVinci Resolve, Adobe Audition and Final Cut Pro.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="digital-marketing-course-chennai.html" data-cat="business-management" data-text="digital marketing business &amp; management seo, google ads, meta ads, wordpress, ga4, content, email and whatsapp marketing with ai.">
+        </div>
+      </section>
+      <section class="cc-group" data-group="business-management" aria-labelledby="g-business-management">
+        <header class="cc-ghead">
+          <span class="cc-gicon" aria-hidden="true"><svg class="i"><use href="#i-cat-business-management"/></svg></span>
+          <div class="cc-gtitle">
+            <h2 id="g-business-management">Business &amp; Management</h2>
+            <p>Digital Marketing, PMP Certification, Workday HCM, RCM (Medical Billing &amp; Coding)</p>
+          </div>
+          <span class="cc-gcount"><b data-gcount>4</b> <span data-gword>courses</span></span>
+        </header>
+        <div class="cc-grid">
+        <a class="cc-card" data-spot href="digital-marketing-course-chennai.html" data-cat="business-management" data-text="digital marketing business &amp; management seo, google ads, meta ads, wordpress, ga4, content, email and whatsapp marketing with ai.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=720&q=70" alt="Digital Marketing course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Business &amp; Management</span>
@@ -1646,10 +1939,11 @@
           <div class="cc-body">
             <h3>Digital Marketing</h3>
             <p>SEO, Google Ads, Meta Ads, WordPress, GA4, content, email and WhatsApp marketing with AI.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="pmp-course-chennai.html" data-cat="business-management" data-text="pmp certification business &amp; management live project management professional training aligned with the pmi exam content outline.">
+        <a class="cc-card" data-spot href="pmp-course-chennai.html" data-cat="business-management" data-text="pmp certification business &amp; management live project management professional training aligned with the pmi exam content outline.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=720&q=70" alt="PMP Certification course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Business &amp; Management</span>
@@ -1657,10 +1951,11 @@
           <div class="cc-body">
             <h3>PMP Certification</h3>
             <p>Live Project Management Professional training aligned with the PMI Exam Content Outline.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="workday-hcm-course-chennai.html" data-cat="business-management" data-text="workday hcm business &amp; management hcm fundamentals, staffing, jobs and positions, recruiting, compensation and payroll.">
+        <a class="cc-card" data-spot href="workday-hcm-course-chennai.html" data-cat="business-management" data-text="workday hcm business &amp; management hcm fundamentals, staffing, jobs and positions, recruiting, compensation and payroll.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=720&q=70" alt="Workday HCM course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Business &amp; Management</span>
@@ -1668,10 +1963,11 @@
           <div class="cc-body">
             <h3>Workday HCM</h3>
             <p>HCM fundamentals, staffing, jobs and positions, recruiting, compensation and payroll.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
-        <a class="cc-card" href="rcm-course-chennai.html" data-cat="business-management" data-text="rcm (medical billing &amp; coding) business &amp; management medical billing, coding and revenue cycle management with cpb, crcr and cpc exam prep.">
+        <a class="cc-card" data-spot href="rcm-course-chennai.html" data-cat="business-management" data-text="rcm (medical billing &amp; coding) business &amp; management medical billing, coding and revenue cycle management with cpb, crcr and cpc exam prep.">
+          <span class="cc-glow" aria-hidden="true"></span>
           <div class="cc-media">
             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=720&q=70" alt="RCM (Medical Billing &amp; Coding) course in Chennai" loading="lazy" width="720" height="450" />
             <span class="cc-cat">Business &amp; Management</span>
@@ -1679,11 +1975,30 @@
           <div class="cc-body">
             <h3>RCM (Medical Billing &amp; Coding)</h3>
             <p>Medical billing, coding and revenue cycle management with CPB, CRCR and CPC exam prep.</p>
-            <span class="cc-go">View course <svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="cc-foot"><span class="cc-go">View course</span><span class="cc-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span>
           </div>
         </a>
+        </div>
+      </section>
       </div>
-      <p class="tc-empty" id="ccEmpty" aria-live="polite">No course matches that search. <a href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies%2C%20I%20am%20looking%20for%20a%20course%20that%20is%20not%20listed." target="_blank" rel="noopener">Ask us on WhatsApp</a>, we run 200+ courses.</p>
+      <p class="tc-empty cc-empty" id="ccEmpty" aria-live="polite">No course matches that search. <a href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies%2C%20I%20am%20looking%20for%20a%20course%20that%20is%20not%20listed." target="_blank" rel="noopener">Ask us on WhatsApp</a>, we run 200+ courses.</p>
+    </div>
+  </section>
+
+  <!-- ================= ADVISOR BAND ================= -->
+  <section class="cc-advisor" aria-labelledby="advTitle">
+    <div class="container">
+      <div class="adv-box">
+        <div class="adv-copy">
+          <p class="adv-kicker">Free career counselling</p>
+          <h2 id="advTitle">Not sure which course <span class="hl">fits you?</span></h2>
+          <p>Tell an advisor your background and the job you want. They will suggest the right course and walk you through the syllabus, fees and batch timings.</p>
+        </div>
+        <div class="adv-actions">
+          <a class="btn adv-wa" href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies%2C%20please%20help%20me%20choose%20the%20right%20course." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
+          <a class="btn adv-call" href="tel:+918939915577"><svg class="i"><use href="#i-phone"/></svg> Call +91 89399 15577</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1709,7 +2024,7 @@
             <label class="enq-field"><span>Full name *</span><input name="name" autocomplete="name" required minlength="2" placeholder="Your name" /></label>
             <label class="enq-field"><span>Mobile number *</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile" /></label>
             <label class="enq-field enq-wide"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
-            <label class="enq-field"><span>Course *</span><select name="course" required><option value="">Select a course</option><option>Java Full Stack</option><option>Data Engineering</option><option>Data Analytics</option><option>Data Science with ML &amp; MLOps</option><option>Artificial Intelligence</option><option>AWS DevOps</option><option>Azure DevOps</option><option>GCP &amp; DevOps</option><option>Cyber Security</option><option>CCNA Networking</option><option>Linux Administration</option><option>Production Support</option><option>APM Engineering</option><option>Playwright with Gen AI</option><option>Workday HCM</option><option>AutoCAD</option><option>Graphic Design</option><option>Interior Design</option><option>Video &amp; Audio Editing</option><option>Python Programming</option><option>Digital Marketing</option><option>Other / Not sure</option></select></label>
+            <label class="enq-field"><span>Course *</span><select name="course" required><option value="">Select a course</option><option>Java Full Stack</option><option>Data Engineering</option><option>Data Analytics</option><option>Data Science with GenAI</option><option>Artificial Intelligence</option><option>AWS DevOps</option><option>Azure DevOps</option><option>GCP &amp; DevOps</option><option>Cyber Security</option><option>CCNA Networking</option><option>Linux Administration</option><option>Production Support</option><option>APM Engineering</option><option>Playwright with Gen AI</option><option>Workday HCM</option><option>AutoCAD</option><option>Graphic Design</option><option>Interior Design</option><option>Video &amp; Audio Editing</option><option>Python Programming</option><option>Digital Marketing</option><option>Other / Not sure</option></select></label>
             <label class="enq-field"><span>Training mode</span><select name="mode"><option>Classroom</option><option>Live Online</option><option>Not sure yet</option></select></label>
             <label class="enq-field enq-wide"><span>Preferred centre</span><select name="branch" id="enqBranch"><option value="">Nearest to me</option></select></label>
           </div>
@@ -1821,48 +2136,104 @@
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const waLink = msg => WA + encodeURIComponent(msg);
 
-    /* ---------- Category filter + search ---------- */
+    /* ---------- Category filter + search (grouped view) ---------- */
     const ccCards = [...document.querySelectorAll('.cc-card')];
+    const ccGroups = [...document.querySelectorAll('.cc-group')];
     const ccPills = [...document.querySelectorAll('.cc-pill')];
+    const ccPillBox = document.querySelector('.cc-pills');
+    const ccInd = document.querySelector('.cc-ind');
     const ccSearch = document.getElementById('ccSearch');
     const ccEmpty = document.getElementById('ccEmpty');
+    const ccShown = document.getElementById('ccShown');
+    const ccBar = document.getElementById('ccBar');
     let ccCat = 'all';
+    const moveInd = (instant) => {
+      const p = ccPills.find(x => x.dataset.cat === ccCat); if (!p || !ccInd) return;
+      if (instant) ccInd.style.transition = 'none';
+      ccInd.style.width = p.offsetWidth + 'px'; ccInd.style.transform = `translateX(${p.offsetLeft}px)`;
+      if (instant) { ccInd.offsetWidth; ccInd.style.transition = ''; }
+      ccPillBox.classList.add('ind-on');
+      const box = ccPillBox, l = p.offsetLeft, r = l + p.offsetWidth;
+      if (l < box.scrollLeft + 10 || r > box.scrollLeft + box.clientWidth - 10) box.scrollTo({ left: l - (box.clientWidth - p.offsetWidth) / 2, behavior: instant || reduceMotion ? 'auto' : 'smooth' });
+    };
+    let revealDone = false;   // set once the user filters: from then on every card is simply visible
+    const showAll = () => { if (revealDone) return; revealDone = true; if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.vars && t.vars.id === 'ccReveal' && t.kill()); if (window.gsap) { gsap.killTweensOf('.cc-card, .cc-ghead, .adv-box'); gsap.set('.cc-card, .cc-ghead, .adv-box', { clearProps: 'opacity,transform,transition' }); } };
     const applyFilter = () => {
+      showAll();
       const q = ccSearch.value.trim().toLowerCase();
       const shown = ccCards.filter(c => {
         const hit = (ccCat === 'all' || c.dataset.cat === ccCat) && (!q || c.dataset.text.includes(q));
         c.hidden = !hit; return hit;
       });
+      ccGroups.forEach(g => {
+        const n = g.querySelectorAll('.cc-card:not([hidden])').length;
+        g.hidden = !n;
+        g.querySelector('[data-gcount]').textContent = n;
+        g.querySelector('[data-gword]').textContent = n === 1 ? 'course' : 'courses';
+      });
+      ccShown.textContent = shown.length;
       ccEmpty.classList.toggle('show', !shown.length);
-      if (window.gsap && !reduceMotion && shown.length) gsap.fromTo(shown, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .035, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity' });
+    };
+    const toGrid = () => {
+      const top = document.getElementById('all-courses').getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(ccBar).top) || 0);
+      if (scrollY > top + 4) scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
     ccPills.forEach(p => p.addEventListener('click', () => {
       ccCat = p.dataset.cat;
       ccPills.forEach(x => x.setAttribute('aria-pressed', String(x === p)));
       history.replaceState(null, '', ccCat === 'all' ? location.pathname : '#' + ccCat);
-      applyFilter();
+      moveInd(); applyFilter(); toGrid();
     }));
     let ccT; ccSearch.addEventListener('input', () => { clearTimeout(ccT); ccT = setTimeout(applyFilter, 120); });
+    document.querySelectorAll('.ch-try button').forEach(b => b.addEventListener('click', () => { ccSearch.value = b.dataset.q; applyFilter(); ccSearch.focus(); }));
+    // "/" focuses the search, Escape clears it
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+        e.preventDefault(); ccSearch.focus({ preventScroll: true }); ccSearch.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    });
+    ccSearch.addEventListener('keydown', e => { if (e.key === 'Escape' && ccSearch.value) { ccSearch.value = ''; applyFilter(); } });
     // Deep link: courses#cloud-devops opens with that category selected
     const startPill = ccPills.find(p => location.hash && p.dataset.cat === location.hash.slice(1));
-    if (startPill) { ccCat = startPill.dataset.cat; ccPills.forEach(x => x.setAttribute('aria-pressed', String(x === startPill))); ccCards.forEach(c => { c.hidden = c.dataset.cat !== ccCat; }); }
+    if (startPill) { ccCat = startPill.dataset.cat; ccPills.forEach(x => x.setAttribute('aria-pressed', String(x === startPill))); applyFilter(); }
+    // sliding indicator under the active pill
+    if (ccInd) { moveInd(true); addEventListener('resize', () => moveInd(true)); if (document.fonts) document.fonts.ready.then(() => moveInd(true)); }
+    // sticky bar sits under the sticky navbar (and the pinned top strip on desktop)
+    const setBarTop = () => {
+      const nav = document.getElementById('navbar'), strip = document.querySelector('body > .topbar');
+      const stripPinned = strip && getComputedStyle(strip).position === 'sticky';
+      document.documentElement.style.setProperty('--cc-top', ((nav ? nav.offsetHeight : 0) + (stripPinned ? strip.offsetHeight : 0)) + 'px');
+    };
+    setBarTop(); addEventListener('resize', setBarTop);
+    // shadow under the bar once it sticks: watch a 1px sentinel instead of measuring on every scroll
+    const stickIO = () => { const t = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cc-top')) || 0;
+      if (window._ccIO) _ccIO.disconnect();
+      window._ccIO = new IntersectionObserver(([e]) => ccBar.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < t + 2), { rootMargin: `-${t + 1}px 0px 0px 0px` });
+      _ccIO.observe(document.getElementById('ccSentinel')); };
+    stickIO(); addEventListener('resize', stickIO);
+    // spotlight that follows the cursor on each card
+    if (matchMedia('(hover: hover)').matches) ccCards.forEach(c => {
+      let raf = 0, ev;
+      c.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); c.style.setProperty('--my', (ev.clientY - r.top) + 'px'); }); });
+    });
 
-    /* ---------- GSAP: hero rises in, course cards cascade as they scroll in ---------- */
+    /* ---------- Scroll reveals ----------
+       The hero animates with CSS. Here only elements that are still BELOW the fold when this runs are hidden
+       (the user has not seen them yet), then revealed once as they scroll in. Nothing already on screen is touched,
+       and filtering or searching never re-runs these. */
     if (window.gsap && window.ScrollTrigger && !reduceMotion) {
       gsap.registerPlugin(ScrollTrigger);
-      document.documentElement.classList.add('gsap-on');
-      const clear = { clearProps: 'transform,opacity' };
-      gsap.from('.tc-hero .crumbs, .tc-reveal', { y: 30, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', ...clear });
-      gsap.from('.cc-pill', { y: 14, opacity: 0, duration: .45, stagger: .05, delay: .4, ease: 'back.out(1.6)', ...clear });
-      ScrollTrigger.batch('.cc-card', { start: 'top 92%', once: true,
-        onEnter: els => gsap.from(els, { y: 40, opacity: 0, duration: .65, stagger: .08, ease: 'power3.out', ...clear }) });
-      ScrollTrigger.batch('.reveal', { start: 'top 88%', once: true,
-        onEnter: els => gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .12, overwrite: true, ...clear }) });
-      gsap.from('.enq-form', { scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }, y: 40, opacity: 0, duration: .8, ease: 'power3.out', ...clear });
-    } else {
-      const ro = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('show'); ro.unobserve(x.target); } }), { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+      const below = el => el.getBoundingClientRect().top > innerHeight + 10;
+      const items = [...document.querySelectorAll('.cc-ghead, .cc-card:not([hidden]), .adv-box')].filter(below);
+      gsap.set(items, { opacity: 0, y: 36, transition: 'none' });   // no CSS transition fighting the tween
+      ScrollTrigger.batch(items, { id: 'ccReveal', start: 'top 95%', once: true,
+        onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: .7, stagger: .07, ease: 'power3.out', overwrite: true, clearProps: 'opacity,transform,transition' }) });
+      // images finishing loading change page height: re-measure trigger points without replaying anything
+      addEventListener('load', () => ScrollTrigger.refresh());
     }
+    // enquiry section: the existing CSS fade (opacity 0 until .show), driven by one observer, never by GSAP as well
+    const ro = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('show'); ro.unobserve(x.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 
         /* ---------- Navbar + mobile menu ---------- */
     const navbar = document.getElementById('navbar');
@@ -2077,16 +2448,6 @@
     })();
   </script>
 
-  <!-- Graphics: Motion (vanilla-JS Framer Motion) for springy card lift on hover -->
-  <script type="module">
-    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.cc-card').forEach(el => {
-        el.addEventListener('pointerenter', () => animate(el, { y: -6 }, { type: 'spring', stiffness: 380, damping: 18 }));
-        el.addEventListener('pointerleave', () => animate(el, { y: 0 }, { type: 'spring', stiffness: 300, damping: 22 }));
-      });
-    }
-  </script>
     <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
   <style>
     .fv-bad, .fv-bad:focus { border-color: #D93025 !important; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12) !important; }

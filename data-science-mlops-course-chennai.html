@@ -9,7 +9,7 @@
   })(window,document,'script','dataLayer','GTM-KXRHZCZW');</script>
   <!-- End Google Tag Manager -->
   <!-- ============================================================
-       GREENS TECHNOLOGIES — DATA SCIENCE WITH MACHINE LEARNING & MLOPS COURSE IN CHENNAI
+       GREENS TECHNOLOGIES — DATA SCIENCE WITH GENAI COURSE IN CHENNAI
        Modern, High-Conversion, Clean & Responsive Layout
        ============================================================ -->
   <meta charset="UTF-8" />
@@ -17,9 +17,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
   <!-- Primary SEO Meta Tags -->
-  <title>Data Science with Machine Learning &amp; MLOps Course in Chennai | SQL, Python, PySpark, AWS SageMaker | Greens Technologies</title>
-  <meta name="description" content="Data Science with Machine Learning &amp; MLOps course in Chennai at Greens Technologies: a 33-day curriculum covering SQL, Python, NumPy, Pandas, PySpark, AWS, Snowflake, Scikit-learn machine learning and MLOps with Amazon SageMaker, Step Functions and CloudWatch, with an end-to-end capstone project." />
-  <meta name="keywords" content="Data Science course in Chennai, Machine Learning course Chennai, MLOps course Chennai, MLOps training, Amazon SageMaker course, PySpark course Chennai, Greens Technologies data science" />
+  <title>Data Science with GenAI Course in Chennai | SQL, Python, PySpark, AWS, ML &amp; Generative AI | Greens Technologies</title>
+  <meta name="description" content="Data Science with GenAI course in Chennai at Greens Technologies: a day-wise programme from DAY 1 to DAY 32 covering SQL, Python, NumPy and Pandas, PySpark, cloud data engineering on AWS and Snowflake, machine learning, NLP and generative AI with LangChain, RAG and AI agents, closing with a capstone project." />
+  <meta name="keywords" content="Data Science course in Chennai, Data Science with GenAI course, Generative AI course Chennai, Machine Learning course Chennai, NLP course Chennai, RAG and LangChain training, PySpark course Chennai, Greens Technologies data science" />
   <meta name="author" content="Greens Technologies" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.greenstechnologys.com/data-science-mlops-course-chennai.html" />
@@ -37,8 +37,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Course",
-    "name": "Data Science with Machine Learning & MLOps Course in Chennai",
-    "description": "Data Science with Machine Learning & MLOps course in Chennai at Greens Technologies: a 33-day curriculum covering SQL, Python, NumPy, Pandas, PySpark, AWS, Snowflake, Scikit-learn machine learning and MLOps with Amazon SageMaker, Step Functions and CloudWatch, with an end-to-end capstone project.",
+    "name": "Data Science with GenAI Course in Chennai",
+    "description": "Data Science with GenAI course in Chennai at Greens Technologies: a day-wise programme from DAY 1 to DAY 32 covering SQL, Python, NumPy and Pandas, PySpark, cloud data engineering on AWS and Snowflake, machine learning, NLP and generative AI with LangChain, RAG and AI agents, closing with a capstone project.",
     "provider": {
       "@type": "EducationalOrganization",
       "name": "Greens Technologies",
@@ -5606,6 +5606,133 @@
       .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
     }
 
+    .project-pdf-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-pdf-sub { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1023px) { .project-pdf-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .project-pdf-list.cols-3 { grid-template-columns: 1fr; } }
+    /* ---------- PDF popup */
+    .pdf-modal { position: fixed; inset: 0; z-index: 4000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-backdrop { position: absolute; inset: 0; background: rgba(2, 38, 27, 0.62); backdrop-filter: blur(4px); }
+    .pdf-dialog {
+      position: relative; width: min(980px, 100%); height: min(90vh, 1100px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-modal.css-pop .pdf-backdrop { animation: pdfFade .3s ease both; }
+    .pdf-modal.css-pop .pdf-dialog { animation: pdfPop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes pdfFade { from { opacity: 0; } }
+    @keyframes pdfPop { from { opacity: 0; transform: translateY(18px) scale(.88); } }
+    .pdf-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border-color); }
+    .pdf-head-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF6E3; color: var(--brand-primary); font-size: 19px; }
+    .pdf-head-text { flex: 1; min-width: 0; }
+    .pdf-head-title { margin: 0; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 800; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-head-sub { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); color: var(--brand-primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pdf-open:hover { border-color: var(--brand-primary); }
+    .pdf-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-color); background: #FFFFFF; color: var(--brand-dark); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pdf-close:hover { background: var(--cream-surface); }
+    .pdf-body { flex: 1; overflow: auto; background: #EEF2EA; padding: 20px 16px; -webkit-overflow-scrolling: touch; }
+    .pdf-body canvas { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(2, 38, 27, 0.12); }
+    .pdf-body iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #FFFFFF; }
+    .pdf-status { padding: 60px 20px; text-align: center; color: var(--text-light); font-weight: 600; }
+    .pdf-status::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #D7E6C6; border-top-color: var(--brand-forest); animation: pdfSpin .8s linear infinite; }
+    @keyframes pdfSpin { to { transform: rotate(360deg); } }
+    body.pdf-lock { overflow: hidden; }
+    @media (max-width: 640px) {
+      .pdf-modal { padding: 0; align-items: flex-end; }
+      .pdf-dialog { height: 92vh; border-radius: 20px 20px 0 0; }
+      .pdf-head { padding: 12px 12px 12px 14px; gap: 10px; }
+      .pdf-head-icon { display: none; }
+      .pdf-open span { display: none; }
+      .pdf-open { padding: 10px; }
+      .pdf-body { padding: 12px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pdf-modal.css-pop .pdf-dialog, .pdf-modal.css-pop .pdf-backdrop { animation: none; }
+      .pdf-item { transition: none; }
+    }
+  
+    /* ---------- Course-content PDF dropdowns */
+    .journey-title-first { margin-top: 8px; }
+    .pdf-count { margin-left: 4px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+    .pdf-row { cursor: pointer; }
+    .pdf-row-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.8rem; font-weight: 700; transition: background .2s ease; }
+    .pdf-row:hover .pdf-row-go, .pdf-row:focus-visible .pdf-row-go { background: var(--brand-forest); }
+    @media (max-width: 640px) {
+      .pdf-count { display: none; }
+      .pdf-row-go span { display: none; }
+      .pdf-row-go { padding: 9px; }
+    }
+  
+    /* ---------- Single trainer: full-width card */
+    .faculty-grid.single { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .faculty-grid.single .faculty-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "head details" "badge details" "bio details";
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        column-gap: 44px; row-gap: 14px; align-items: start;
+        padding: 34px 40px;
+      }
+      .faculty-grid.single .faculty-card:not(:has(.faculty-placed-badge)) { grid-template-areas: "head details" "bio details"; grid-template-rows: auto 1fr; }
+      .faculty-grid.single .faculty-header { grid-area: head; }
+      .faculty-grid.single .faculty-placed-badge { grid-area: badge; justify-self: start; }
+      .faculty-grid.single .faculty-bio { grid-area: bio; font-size: 0.95rem; }
+      .faculty-grid.single .faculty-details-list { grid-area: details; align-self: start; justify-content: flex-start; gap: 12px; padding: 20px 22px; font-size: 0.88rem; }
+      .faculty-grid.single .faculty-detail-label { min-width: 150px; }
+    }
+    @media (max-width: 767px) {
+      .faculty-grid.single { grid-auto-columns: 100%; overflow: visible; margin: 0; padding: 4px 0 12px; }
+    }
+
+    /* ---------- Real-time project PDFs */
+    .project-pdf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .project-pdf {
+      width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 14px; padding: 26px;
+      background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-pdf:hover, .project-pdf:focus-visible { transform: translateY(-3px); border-color: var(--brand-forest); box-shadow: 0 16px 34px rgba(2, 38, 27, 0.1); outline: none; }
+    .project-pdf-top { display: flex; align-items: center; gap: 14px; }
+    .project-pdf-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--brand-primary); color: var(--brand-lime); font-size: 24px; }
+    .project-pdf-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-pdf-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-forest); }
+    .project-pdf-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
+    .project-pdf-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .project-pdf-names li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--text-muted); }
+    .project-pdf-names b { flex-shrink: 0; font-size: 0.75rem; color: var(--brand-forest); }
+    .project-pdf-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-pdf-meta { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .project-pdf-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-full); background: var(--brand-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; transition: background .2s ease; }
+    .project-pdf:hover .project-pdf-go { background: var(--brand-forest); }
+    @media (max-width: 767px) {
+      .project-pdf-list { grid-template-columns: 1fr; gap: 12px; }
+      .project-pdf { padding: 20px 18px; }
+      .project-pdf-icon { width: 44px; height: 44px; font-size: 20px; }
+    }
+
+    .project-pdf-list.single { grid-template-columns: 1fr; }
+    .project-pdf-list.single .project-pdf-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+    .project-pdf-names small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-light); }
+    @media (max-width: 767px) { .project-pdf-list.single .project-pdf-names { grid-template-columns: 1fr; } }
+    .pdf-row .accordion-header-left, .pdf-row .track-module-head { min-width: 0; }
+    .pdf-row .track-module-meta span { white-space: normal; }
+    .project-pdf-go, .project-pdf-meta { white-space: nowrap; }
+    .project-pdf-foot { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .pdf-accordion .phase-item .phase-body { padding-left: 10px; padding-right: 10px; }
+      .pdf-accordion .phase-item .phase-header { padding-left: 14px; padding-right: 14px; }
+      .pdf-accordion .pdf-row { padding: 13px 12px 13px 14px; gap: 10px; }
+      .pdf-accordion .pdf-row .module-num { display: none; }
+      .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
+    }
+    .project-pdf, .project-pdf-list li { min-width: 0; }
+    .pdf-flat { max-width: 960px; margin: 0 auto 36px; display: grid; gap: 12px; }
+    .pdf-flat .accordion-item { margin: 0; }
   </style>
 </head>
 <body>
@@ -6125,16 +6252,16 @@
           <!-- Left Hero Column -->
           <div class="hero-content">
             <h1 class="hero-title">
-              Data Science with ML &amp; MLOps Course
+              Data Science with GenAI Course
               <span class="hero-title-accent">in Chennai</span>
             </h1>
 
             <p class="hero-subtitle">
-              Learn Data Science, Machine Learning and MLOps in Chennai with Real Projects and Placement Support.
+              Learn Data Science, Machine Learning and Generative AI in Chennai with Real Projects and Placement Support.
             </p>
 
             <p class="hero-description">
-              A 33-day industry-focused course that takes you from data to production models. Learn SQL, Python, NumPy and Pandas, process big data with PySpark, build cloud data pipelines on AWS and Snowflake, train machine learning models with Scikit-learn, and run them in production with MLOps on Amazon SageMaker, Step Functions and CloudWatch.
+              A day-wise course from DAY 1 to DAY 32 that takes you from data to GenAI applications. Learn SQL, Python, NumPy and Pandas, process big data with PySpark, build cloud data pipelines on AWS and Snowflake, train machine learning models, apply NLP, and build GenAI apps with LangChain, RAG and AI agents.
             </p>
 
             <ul class="hero-features">
@@ -6161,7 +6288,7 @@
                 <span>Explore Curriculum</span>
                 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </a>
-              <a href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies,%20I%20would%20like%20to%20book%20a%20Free%20Demo%20Class%20for%20the%20Data%20Science%20with%20ML%20%26%20MLOps%20Course%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="btn-hero-outline" title="Book a Free Demo on WhatsApp">
+              <a href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies,%20I%20would%20like%20to%20book%20a%20Free%20Demo%20Class%20for%20the%20Data%20Science%20with%20GenAI%20Course%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="btn-hero-outline" title="Book a Free Demo on WhatsApp">
                 <svg class="whatsapp-btn-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
@@ -6181,10 +6308,10 @@
             </div>
 
             <form class="hero-form" onsubmit="handleModalSubmit(event)">
-              <h3 class="hero-form-title">Build Your Future in Data Science with ML &amp; MLOps</h3>
+              <h3 class="hero-form-title">Build Your Future in Data Science with GenAI</h3>
               <p class="hero-form-sub">Speak with our training team to explore the skills, certifications and support you need to get started.</p>
               <ul class="hero-form-points">
-                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> End-to-End MLOps &amp; Capstone Projects</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Hands-On Labs &amp; Capstone Project</li>
                 <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Dedicated Mock Interviews &amp; Resume Building</li>
               </ul>
               <input type="text" class="modal-input" placeholder="Full Name *" aria-label="Full Name" required />
@@ -6256,7 +6383,7 @@
     <section class="section-spacing why-choose-section" id="why-choose">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Why Choose Greens Technologies for Data Science with ML &amp; MLOps Training in Chennai?</h2>
+          <h2 class="section-title">Why Choose Greens Technologies for Data Science with GenAI Training in Chennai?</h2>
           <p class="section-subtitle">
             Greens Technologies provides IT training for students and working professionals seeking to develop practical, job-relevant technical skills.
           </p>
@@ -6582,14 +6709,14 @@
           <div class="cert-copy">
             <h2 class="cert-title">Get Industry Recognized Certification</h2>
             <p class="cert-lead">
-              Talk to our counsellor about the course completion certificate available for the Data Science with ML &amp; MLOps course, and how it can showcase your hands-on skills in SQL, Python, PySpark, AWS, machine learning and MLOps, backed by an end-to-end capstone project.
+              Talk to our counsellor about the course completion certificate available for the Data Science with GenAI course, and how it can showcase your hands-on skills in SQL, Python, PySpark, AWS, machine learning, NLP and generative AI, backed by a capstone project.
             </p>
-            <h3 class="cert-benefits-title">Benefits of Data Science with ML &amp; MLOps Certification</h3>
+            <h3 class="cert-benefits-title">Benefits of Data Science with GenAI Certification</h3>
             <ul class="cert-benefits">
-              <li>To demonstrate your skills in building, deploying and monitoring machine learning models,</li>
+              <li>To demonstrate your skills in data engineering, machine learning and generative AI,</li>
               <li>To add weightage to your professional resume &amp; LinkedIn profile,</li>
               <li>To prepare for AWS machine learning and data certifications,</li>
-              <li>To stand out in interviews with an end-to-end MLOps project.</li>
+              <li>To stand out in interviews with a capstone that integrates data engineering, ML and GenAI.</li>
             </ul>
             <button class="btn-hero-primary" onclick="openLeadModal('Ask About Certification')">
               <span>Ask About Certification</span>
@@ -6624,12 +6751,12 @@
                 <span class="cert-pathway-logo"><img src="https://kjcpdxztddusodithjvh.supabase.co/storage/v1/object/public/Greens-technology/assets/GreensTechnologyLogo.png" alt="Greens Technologies logo" loading="lazy" /></span>
                 <span class="cert-pathway-text">
                   <span class="cert-vendor">Greens Technologies</span>
-                  <span class="cert-pathway-title">Data Science with ML &amp; MLOps - Course Completion Certificate</span>
+                  <span class="cert-pathway-title">Data Science with GenAI - Course Completion Certificate</span>
                 </span>
                 <span class="cert-pathway-chevron"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
               </button>
               <div class="cert-pathway-body">
-                <div><p class="cert-pathway-desc">Ask our counsellor about the course completion certificate available for this course, covering SQL, Python, PySpark, AWS, machine learning, MLOps and the capstone project.</p></div>
+                <div><p class="cert-pathway-desc">Ask our counsellor about the course completion certificate available for this course, covering SQL, Python, PySpark, AWS, machine learning, NLP, generative AI and the capstone project.</p></div>
               </div>
             </div>
             <div class="cert-pathway-card">
@@ -6642,7 +6769,7 @@
                 <span class="cert-pathway-chevron"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
               </button>
               <div class="cert-pathway-body">
-                <div><p class="cert-pathway-desc">An optional AWS exam on building, deploying and monitoring ML workloads with SageMaker, building on the Machine Learning and MLOps modules.</p></div>
+                <div><p class="cert-pathway-desc">An optional AWS exam on building, deploying and monitoring ML workloads with SageMaker, building on the Machine Learning module and the SageMaker topics in the course.</p></div>
               </div>
             </div>
             <div class="cert-pathway-card">
@@ -6683,843 +6810,125 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Course Curriculum 2026 - One Course. A Clear Sequence.</h2>
-          <p class="section-subtitle">A 33-day industry-focused curriculum taken from the official Greens Technologies Data Science with Machine Learning &amp; MLOps syllabus: from SQL and Python to PySpark, AWS, machine learning and production MLOps, ending with an end-to-end capstone project.</p>
+          <p class="section-subtitle">Taken from the official Greens Technologies Data Science with GenAI syllabus: 8 modules delivered day-wise from DAY 1 to DAY 32, from SQL and Python to PySpark, AWS and Snowflake, machine learning, NLP and generative AI, ending with a capstone project. Open any module to see its day-by-day topics.</p>
         </div>
 
-        <div class="curriculum-panel" id="currMain">
-          <div class="phase-accordion">
-            <div class="phase-item active">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 1</span>
-                  <span>SQL Foundations</span>
-                  <span class="phase-meta">&middot; 7 Days</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-              </button>
-              <div class="phase-body">
-                <p class="module-intro">Query, combine and optimise data with SQL.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>SQL &amp; DBMS Intro</span>
-                          <span class="track-module-meta"><span>Day 1</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>SQL introduction, DBMS vs RDBMS</li>
-                      <li>DDL, DML, DQL, TCL and DCL commands</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Constraints &amp; Operations</span>
-                          <span class="track-module-meta"><span>Day 2</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Data types and constraints: PK, FK, UNIQUE</li>
-                      <li>Create/drop tables and import data</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Filtering &amp; Aggregations</span>
-                          <span class="track-module-meta"><span>Day 3</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>WHERE clause and logical operators</li>
-                      <li>ORDER BY, LIMIT and aggregate functions</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Joins &amp; Set Operations</span>
-                          <span class="track-module-meta"><span>Day 4</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Inner, left, right and full joins</li>
-                      <li>UNION, INTERSECT and EXCEPT</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Functions &amp; Subqueries</span>
-                          <span class="track-module-meta"><span>Day 5</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Subqueries in clauses</li>
-                      <li>Text, date/time and window functions</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>Advanced Objects</span>
-                          <span class="track-module-meta"><span>Day 6</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>CTEs, views and indexing strategies</li>
-                      <li>Stored procedure basics</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>SQL Optimization</span>
-                          <span class="track-module-meta"><span>Day 7</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Sample interview questions</li>
-                      <li>Query optimization tips</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+        <div class="modules-accordion track-accordion pdf-rows pdf-flat">
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-01-sql-foundations.pdf" data-pdf-title="SQL Foundations" data-pdf-track="Data Science with GenAI &middot; Module 1 &middot; DAY 1–7" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">01</span>
+                  <span class="track-module-head">
+                    <span>SQL Foundations</span>
+                    <span class="track-module-meta"><span>Module 1 &middot; DAY 1–7 &middot; PDF &middot; 1 page</span></span>
+                  </span>
                 </div>
-              </div>
-            </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 2</span>
-                  <span>Python, NumPy &amp; Pandas</span>
-                  <span class="phase-meta">&middot; 5 Days</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Program in Python and manipulate data with NumPy and Pandas.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>Python Basics &amp; Syntax</span>
-                          <span class="track-module-meta"><span>Day 8</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Setup, data types, variables and operators</li>
-                      <li>Simple programs and I/O</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Data Structures</span>
-                          <span class="track-module-meta"><span>Day 9</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Strings, lists, tuples, sets and dictionaries</li>
-                      <li>Hands-on exercises</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Functions &amp; Files</span>
-                          <span class="track-module-meta"><span>Day 10</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>User-defined and anonymous functions</li>
-                      <li>File I/O and regex basics</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>NumPy &amp; Pandas</span>
-                          <span class="track-module-meta"><span>Day 11</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Arrays, indexing and broadcasting</li>
-                      <li>Pandas Series and DataFrames</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Advanced Analytics</span>
-                          <span class="track-module-meta"><span>Day 12</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Missing-data and duplicate handling</li>
-                      <li>Visualization, merging, joining and pivot tables</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 3</span>
-                  <span>Big Data &amp; Cloud Data Engineering</span>
-                  <span class="phase-meta">&middot; 5 Days</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-02-python-programming.pdf" data-pdf-title="Python Programming" data-pdf-track="Data Science with GenAI &middot; Module 2 &middot; DAY 8–10" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">02</span>
+                  <span class="track-module-head">
+                    <span>Python Programming</span>
+                    <span class="track-module-meta"><span>Module 2 &middot; DAY 8–10 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Process big data with PySpark and build data pipelines on AWS and Snowflake.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>PySpark Architecture &amp; Core Mechanics</span>
-                          <span class="track-module-meta"><span>Day 13</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Introduction to Big Data and Spark evolution</li>
-                      <li>RDD concepts: immutability, partitioning and lazy evaluation</li>
-                      <li>DAG and execution hierarchy: jobs, stages and tasks</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>PySpark Data Ops &amp; Performance</span>
-                          <span class="track-module-meta"><span>Day 14</span> &middot; <span>4 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>SparkSession and data ingestion</li>
-                      <li>Transformations, filtering, SQL functions and window analytics</li>
-                      <li>Caching, persistence, broadcast joins and AQE</li>
-                      <li>Hands-on data processing lab</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Storage &amp; IAM</span>
-                          <span class="track-module-meta"><span>Day 15</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>IAM security and S3 storage</li>
-                      <li>Snowflake modern warehouse architecture</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Compute &amp; Monitoring</span>
-                          <span class="track-module-meta"><span>Day 16</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>AWS Lambda serverless functions</li>
-                      <li>CloudWatch Logs and EventBridge automation</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>ETL &amp; Warehousing</span>
-                          <span class="track-module-meta"><span>Day 17</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>AWS Glue: crawlers, jobs and pipelines</li>
-                      <li>Snowflake data loading and warehouse concepts</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 4</span>
-                  <span>Machine Learning Engineering</span>
-                  <span class="phase-meta">&middot; 7 Days</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-03-pandas.pdf" data-pdf-title="Pandas for Data Manipulation" data-pdf-track="Data Science with GenAI &middot; Module 3 &middot; DAY 11–12" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">03</span>
+                  <span class="track-module-head">
+                    <span>Pandas for Data Manipulation</span>
+                    <span class="track-module-meta"><span>Module 3 &middot; DAY 11–12 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Build, evaluate and tune machine learning models with Scikit-learn.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>ML Fundamentals</span>
-                          <span class="track-module-meta"><span>Day 18</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Supervised and unsupervised learning</li>
-                      <li>Training, validation and test data; evaluation concepts</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Regression Basics</span>
-                          <span class="track-module-meta"><span>Day 19</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Supervised learning and linear regression</li>
-                      <li>Metrics and evaluation</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>Decision Trees</span>
-                          <span class="track-module-meta"><span>Day 20</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Trees and ensembles</li>
-                      <li>Random forests</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Classification &amp; Ensemble Learning</span>
-                          <span class="track-module-meta"><span>Day 21</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Classification concepts and evaluation</li>
-                      <li>Ensemble model comparison</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Clustering</span>
-                          <span class="track-module-meta"><span>Day 22</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>K-Means and DBSCAN techniques</li>
-                      <li>Clustering use cases</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>Feature Engineering</span>
-                          <span class="track-module-meta"><span>Day 23</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Feature preparation and selection</li>
-                      <li>PCA and dimensionality reduction</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>ML Pipelines</span>
-                          <span class="track-module-meta"><span>Day 24</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Hyperparameter tuning</li>
-                      <li>Scikit-learn pipelines and model selection</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 5</span>
-                  <span>MLOps on AWS</span>
-                  <span class="phase-meta">&middot; 7 Days</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-04-pyspark.pdf" data-pdf-title="Big Data with PySpark" data-pdf-track="Data Science with GenAI &middot; Module 4 &middot; DAY 13–14" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">04</span>
+                  <span class="track-module-head">
+                    <span>Big Data with PySpark</span>
+                    <span class="track-module-meta"><span>Module 4 &middot; DAY 13–14 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Train, version, deploy, monitor and retrain models in production with Amazon SageMaker.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>MLOps Fundamentals</span>
-                          <span class="track-module-meta"><span>Day 25</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>ML lifecycle and reproducibility</li>
-                      <li>Model and dataset versioning</li>
-                      <li>Training, validation and monitoring workflow</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>SageMaker Training</span>
-                          <span class="track-module-meta"><span>Day 26</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>SageMaker training jobs</li>
-                      <li>Training data, configurations, evaluation and artifacts</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">03</span>
-                        <span class="track-module-head">
-                          <span>SageMaker Pipelines</span>
-                          <span class="track-module-meta"><span>Day 27</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Pipeline steps and parameters</li>
-                      <li>Data processing, training and evaluation workflow</li>
-                      <li>Automated pipeline execution</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">04</span>
-                        <span class="track-module-head">
-                          <span>Model Registry &amp; Versioning</span>
-                          <span class="track-module-meta"><span>Day 28</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Model Registry</li>
-                      <li>Model versions, metadata and approval workflow</li>
-                      <li>Model lifecycle management</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">05</span>
-                        <span class="track-module-head">
-                          <span>Monitoring &amp; Data Drift</span>
-                          <span class="track-module-meta"><span>Day 29</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Data quality and model monitoring</li>
-                      <li>Data drift and performance monitoring</li>
-                      <li>CloudWatch metrics, logs and alerts</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">06</span>
-                        <span class="track-module-head">
-                          <span>MLOps Automation</span>
-                          <span class="track-module-meta"><span>Day 30</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>AWS Step Functions</li>
-                      <li>EventBridge-driven ML workflows</li>
-                      <li>Retries, failure handling and workflow monitoring</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">07</span>
-                        <span class="track-module-head">
-                          <span>Production ML Operations</span>
-                          <span class="track-module-meta"><span>Day 31</span> &middot; <span>3 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Model retraining strategy</li>
-                      <li>Training-data and model validation</li>
-                      <li>Auditability and operational best practices</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="phase-item">
-              <button class="phase-header" onclick="togglePhase(this)">
-                <span class="phase-header-left">
-                  <span class="track-phase-label">Phase 6</span>
-                  <span>Projects</span>
-                  <span class="phase-meta">&middot; 2 Days</span>
-                </span>
-                <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-05-cloud-data-engineering.pdf" data-pdf-title="Cloud Data Engineering (AWS &amp; Snowflake)" data-pdf-track="Data Science with GenAI &middot; Module 5 &middot; DAY 15–18" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">05</span>
+                  <span class="track-module-head">
+                    <span>Cloud Data Engineering (AWS &amp; Snowflake)</span>
+                    <span class="track-module-meta"><span>Module 5 &middot; DAY 15–18 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
               </button>
-              <div class="phase-body">
-                <p class="module-intro">Bring the whole course together in an end-to-end MLOps project and a capstone.</p>
-                <div class="modules-accordion track-accordion">
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">01</span>
-                        <span class="track-module-head">
-                          <span>End-to-End MLOps Project</span>
-                          <span class="track-module-meta"><span>Day 32</span> &middot; <span>2 Topics</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>Data validation → feature engineering → training → evaluation → registry → monitoring → retraining</li>
-                      <li>AWS S3, SageMaker, CloudWatch and workflow orchestration</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item">
-                    <button class="accordion-header" onclick="toggleAccordion(this)">
-                      <div class="accordion-header-left">
-                        <span class="module-num">02</span>
-                        <span class="track-module-head">
-                          <span>Capstone Project</span>
-                          <span class="track-module-meta"><span>Day 33</span> &middot; <span>1 Topic</span></span>
-                        </span>
-                      </div>
-                      <span class="accordion-icon"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                    </button>
-                    <div class="accordion-body">
-                      <div class="track-groups">
-                        <div class="track-group wide">
-                          <ul>
-                      <li>End-to-end project integrating SQL, Python, Pandas, PySpark, AWS/Snowflake, machine learning and MLOps</li>
-                    </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-06-machine-learning.pdf" data-pdf-title="Machine Learning Engineering" data-pdf-track="Data Science with GenAI &middot; Module 6 &middot; DAY 19–23" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">06</span>
+                  <span class="track-module-head">
+                    <span>Machine Learning Engineering</span>
+                    <span class="track-module-meta"><span>Module 6 &middot; DAY 19–23 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-07-nlp.pdf" data-pdf-title="Natural Language Processing" data-pdf-track="Data Science with GenAI &middot; Module 7 &middot; DAY 24–26" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">07</span>
+                  <span class="track-module-head">
+                    <span>Natural Language Processing</span>
+                    <span class="track-module-meta"><span>Module 7 &middot; DAY 24–26 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-08-generative-ai.pdf" data-pdf-title="Generative AI &amp; Agentic Systems" data-pdf-track="Data Science with GenAI &middot; Module 8 &middot; DAY 27–32" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">08</span>
+                  <span class="track-module-head">
+                    <span>Generative AI &amp; Agentic Systems</span>
+                    <span class="track-module-meta"><span>Module 8 &middot; DAY 27–32 &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header pdf-row" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-09-practicals-projects.pdf" data-pdf-title="Practicals &amp; Projects" data-pdf-track="Data Science with GenAI &middot; DAY 10, 14, 18 &amp; 32 &middot; Labs + Capstone" onclick="openPdf(this)">
+                <div class="accordion-header-left">
+                  <span class="module-num">09</span>
+                  <span class="track-module-head">
+                    <span>Practicals &amp; Projects</span>
+                    <span class="track-module-meta"><span>DAY 10, 14, 18 &amp; 32 &middot; Labs + Capstone &middot; PDF &middot; 1 page</span></span>
+                  </span>
+                </div>
+                <span class="pdf-row-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View PDF</span></span>
+              </button>
+            </div>
         </div>
 
         <!-- Curriculum CTAs -->
         <div class="curriculum-cta-box">
           <!-- Syllabus PDF: the enquiry form is shown first, the file downloads after it is submitted -->
-          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/syllabus/data-science-mlops-syllabus.pdf" download="Greens-Technologies-Data-Science-with-ML-MLOps-Syllabus.pdf">
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Data Science with ML &amp; MLOps Syllabus (PDF)</span>
+          <a class="btn btn-primary" id="brochureDownload" onclick="gateBrochureDownload(event)" href="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-syllabus-2026.pdf" download="Greens-Technologies-Data-Science-with-GenAI-Syllabus.pdf">
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> <span>Download Data Science with GenAI Syllabus (PDF)</span>
           </a>
           <button class="btn btn-outline" onclick="openLeadModal('Book Free Counselling')">
             <svg class="ico" aria-hidden="true"><use href="#i-message"/></svg> Book Free Counselling
@@ -7534,72 +6943,84 @@
         <section class="section-spacing projects-section" id="projects">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Build Real Data Science &amp; MLOps Projects</h2>
-          <p class="section-subtitle">Hands-on labs and projects taken from the syllabus, ending with an end-to-end MLOps project and a capstone you can show in interviews.</p>
+          <h2 class="section-title">Build Real Data Science &amp; GenAI Projects</h2>
+          <p class="section-subtitle">The hands-on work named in the syllabus: three labs on DAY 10, 14 and 18, and the DAY 32 capstone that brings data engineering, machine learning and GenAI together. Open each one to see its focus and the syllabus day it uses.</p>
         </div>
 
-        <div class="projects-grid">
-          <div class="project-card">
-            <span class="project-number">Lab 01</span>
-            <h3 class="project-title">Big Data Processing with PySpark</h3>
-            <div class="project-platform">Platform: PySpark</div>
-            <p class="project-desc">
-              Ingest a dataset with SparkSession, apply transformations, SQL functions and window analytics, and tune the job with caching, broadcast joins and AQE.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">PySpark</span>
-              <span class="project-tag-pill">Spark SQL</span>
-              <span class="project-tag-pill">Performance</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Lab 02</span>
-            <h3 class="project-title">Cloud ETL Pipeline on AWS &amp; Snowflake</h3>
-            <div class="project-platform">Platform: AWS Glue, S3, Lambda &amp; Snowflake</div>
-            <p class="project-desc">
-              Store raw data in S3, catalogue and transform it with AWS Glue crawlers and jobs, automate with Lambda and EventBridge, and load the result into Snowflake.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">AWS Glue</span>
-              <span class="project-tag-pill">S3</span>
-              <span class="project-tag-pill">Snowflake</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Project 03</span>
-            <h3 class="project-title">End-to-End MLOps Pipeline</h3>
-            <div class="project-platform">Platform: Amazon SageMaker, Step Functions &amp; CloudWatch</div>
-            <p class="project-desc">
-              Build the full lifecycle: data validation, feature engineering, training, evaluation, Model Registry, monitoring for data drift and automated retraining on AWS.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">SageMaker</span>
-              <span class="project-tag-pill">Model Registry</span>
-              <span class="project-tag-pill">Drift Monitoring</span>
-            </div>
-          </div>
-          <div class="project-card">
-            <span class="project-number">Capstone 04</span>
-            <h3 class="project-title">Data Science &amp; MLOps Capstone</h3>
-            <div class="project-platform">Platform: SQL, Python, PySpark, AWS, ML &amp; MLOps</div>
-            <p class="project-desc">
-              An end-to-end project integrating SQL, Python, Pandas, PySpark, AWS/Snowflake, machine learning and MLOps into one production-style solution.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag-pill">End-to-End</span>
-              <span class="project-tag-pill">Machine Learning</span>
-              <span class="project-tag-pill">MLOps</span>
-            </div>
-          </div>
-        </div>
+        <ul class="project-pdf-list">
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-lab-01.pdf" data-pdf-title="Lab 01: Email Extraction Project" data-pdf-track="Data Science with GenAI &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 01</span>
+                  <span class="project-pdf-title">Email Extraction Project</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Python • DAY 10</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-lab-02.pdf" data-pdf-title="Lab 02: PySpark Hands-On Lab" data-pdf-track="Data Science with GenAI &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 02</span>
+                  <span class="project-pdf-title">PySpark Hands-On Lab</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">PySpark • DAY 14</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-lab-03.pdf" data-pdf-title="Lab 03: Workflow Building Labs on AWS" data-pdf-track="Data Science with GenAI &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Lab 03</span>
+                  <span class="project-pdf-title">Workflow Building Labs on AWS</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">Step Functions &amp; SageMaker • DAY 18</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-pdf" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-lab-04.pdf" data-pdf-title="Capstone 04: Integrating Data Eng, ML and GenAI" data-pdf-track="Data Science with GenAI &middot; Hands-On Lab" onclick="openPdf(this)">
+              <span class="project-pdf-top">
+                <span class="project-pdf-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                <span class="project-pdf-head">
+                  <span class="project-pdf-label">Capstone 04</span>
+                  <span class="project-pdf-title">Integrating Data Eng, ML and GenAI</span>
+                </span>
+              </span>
+              <span class="project-pdf-sub">All modules • DAY 32</span>
+              <span class="project-pdf-foot">
+                <span class="project-pdf-meta">PDF &middot; 1 page</span>
+                <span class="project-pdf-go"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View PDF</span>
+              </span>
+            </button>
+          </li>
+        </ul>
 
         <div class="portfolio-callout-card">
           <div class="portfolio-callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
           <p>
-            <strong>Your portfolio tells the story:</strong> In interviews, walk through your data pipeline, your model choices and metrics, and how your model is versioned, monitored and retrained in production. An end-to-end MLOps project is what ML and MLOps hiring managers look for.
+            <strong>Your portfolio tells the story:</strong> In interviews, walk through your data pipeline, your model choices and metrics, and how your capstone brings data engineering, machine learning and GenAI together in one solution.
           </p>
-          <button class="btn btn-accent btn-sm" onclick="openLeadModal('Portfolio Review Request')">
-            Review Sample Portfolio
+          <button type="button" class="btn btn-accent btn-sm" data-pdf="https://greenstechnology-files.s3.ap-south-1.amazonaws.com/data%20science%20mlops/dsg-sample-resume.pdf" data-pdf-title="Sample Resume - Data Science and GenAI Engineer" data-pdf-track="Data Science with GenAI" onclick="openPdf(this)">
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> View Sample Resume
           </button>
         </div>
       </div>
@@ -7625,8 +7046,8 @@
             <a href="tel:+918939915572" class="btn btn-outline-white">
               <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call +91 8939915572
             </a>
-            <button class="btn btn-outline-white" onclick="openLeadModal('Book Free Data Science with ML &amp; MLOps Career Counselling')">
-              Book Free Data Science with ML &amp; MLOps Career Counselling
+            <button class="btn btn-outline-white" onclick="openLeadModal('Book Free Data Science with GenAI Career Counselling')">
+              Book Free Data Science with GenAI Career Counselling
             </button>
           </div>
         </div>
@@ -7639,7 +7060,7 @@
     <section class="section-spacing batches-section" id="batches">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Upcoming Data Science with ML &amp; MLOps Training Batches</h2>
+          <h2 class="section-title">Upcoming Data Science with GenAI Training Batches</h2>
           <div class="batch-info-row">
             <span class="batch-info-chip"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg> New batch every Monday &amp; Friday</span>
             <span class="batch-info-chip"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> Classroom &amp; Online Live</span>
@@ -7833,8 +7254,8 @@
     <section class="section-spacing audience-section" id="audience">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Who Should Take This Data Science with ML &amp; MLOps Course?</h2>
-          <p class="section-subtitle">For freshers, developers, analysts and data professionals who want to move into data science, machine learning and MLOps roles.</p>
+          <h2 class="section-title">Who Should Take This Data Science with GenAI Course?</h2>
+          <p class="section-subtitle">For freshers, developers, analysts and data professionals who want to move into data science, machine learning and GenAI roles.</p>
         </div>
 
         <!-- Course Prerequisites Banner -->
@@ -7842,7 +7263,7 @@
           <div class="prereq-icon"><svg class="ico" aria-hidden="true"><use href="#i-grad"/></svg></div>
           <div class="prereq-content">
             <h3 class="prereq-title">Course Prerequisites</h3>
-            <p class="prereq-text">Basic computer knowledge is enough to start. The course begins with SQL and Python from the basics before moving into big data, cloud, machine learning and MLOps.</p>
+            <p class="prereq-text">Basic computer knowledge is enough to start. The course begins with SQL and Python from the basics before moving into big data, cloud, machine learning, NLP and generative AI.</p>
             <div class="prereq-perks">
               <span class="prereq-tags">
                 <span class="prereq-tag">SQL &amp; Python from Day 1</span>
@@ -7903,7 +7324,7 @@
           <div class="mini-card">
             <span class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></span>
             <div>
-              <h3 class="mini-title">Professionals Upskilling to MLOps</h3>
+              <h3 class="mini-title">Professionals Upskilling to GenAI</h3>
             </div>
           </div>
         </div>
@@ -7918,7 +7339,7 @@
         <div class="section-header">
           <h2 class="section-title">Placement Support - Learn. Prepare. Get Placed.</h2>
           <p class="section-subtitle">
-            Practical training, project preparation and career services in one course. Our dedicated placement cell bridges the gap between your training and your first Data Science with ML &amp; MLOps role.
+            Practical training, project preparation and career services in one course. Our dedicated placement cell bridges the gap between your training and your first Data Science with GenAI role.
           </p>
           <div style="margin-top: 14px;">
             <span class="section-badge placement-badge">
@@ -8068,17 +7489,17 @@
     </section>
 
     <!-- ============================================================
-         DATA SCIENCE WITH ML AND MLOPS INTERVIEW QUESTIONS
+         DATA SCIENCE WITH GENAI INTERVIEW QUESTIONS
          ============================================================ -->
     <section class="section-spacing interview-questions-section" id="interview-guide">
       <div class="container">
         <div class="interview-box">
-          <h3 class="interview-title">Data Science with ML &amp; MLOps Top Interview Questions &amp; Answers</h3>
+          <h3 class="interview-title">Data Science with GenAI Top Interview Questions &amp; Answers</h3>
           <p class="interview-subtitle">
-            Practise the interview questions data science, ML and MLOps roles ask on SQL, Python, Pandas, PySpark, AWS, machine learning algorithms, model evaluation and SageMaker MLOps, so you can walk into technical rounds with confidence.
+            Practise the interview questions data science, ML and GenAI roles ask on SQL, Python, Pandas, PySpark, AWS, machine learning algorithms, model evaluation, NLP and GenAI, so you can walk into technical rounds with confidence.
           </p>
           <div class="interview-action">
-            <button class="btn btn-primary" onclick="openLeadModal('Download Data Science with ML &amp; MLOps Interview Questions PDF')">
+            <button class="btn btn-primary" onclick="openLeadModal('Download Data Science with GenAI Interview Questions PDF')">
               <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Download Interview Questions
             </button>
           </div>
@@ -8087,13 +7508,13 @@
     </section>
 
     <!-- ============================================================
-         WHERE DATA SCIENCE WITH ML AND MLOPS CREATES BUSINESS VALUE
+         WHERE DATA SCIENCE WITH GENAI CREATES BUSINESS VALUE
          ============================================================ -->
         <section class="section-spacing business-value-section">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Where Data Science with ML &amp; MLOps Creates Business Value</h2>
-          <p class="section-subtitle">Companies need people who can turn data into models and keep those models working in production. Our training focuses on the work Chennai and pan-India employers hire for:</p>
+          <h2 class="section-title">Where Data Science with GenAI Creates Business Value</h2>
+          <p class="section-subtitle">Companies need people who can turn data into models and build useful GenAI applications on top of it. Our training focuses on the work Chennai and pan-India employers hire for:</p>
         </div>
 
         <div class="mini-grid is-detailed">
@@ -8108,35 +7529,35 @@
             <span class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span>
             <div>
               <h3 class="mini-title">Predictive Models for Business</h3>
-              <p class="mini-sub">Build regression, classification and clustering models that support real decisions.</p>
+              <p class="mini-sub">Build regression, decision tree and clustering models that support real decisions.</p>
             </div>
           </div>
           <div class="mini-card is-detailed">
             <span class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
             <div>
-              <h3 class="mini-title">Production-Ready ML with SageMaker</h3>
-              <p class="mini-sub">Train, register and deploy models with repeatable SageMaker pipelines.</p>
+              <h3 class="mini-title">ML Pipelines on AWS</h3>
+              <p class="mini-sub">Orchestrate workflows with Step Functions and build ML pipelines with AWS SageMaker.</p>
             </div>
           </div>
           <div class="mini-card is-detailed">
             <span class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>
             <div>
-              <h3 class="mini-title">Automated ML Workflows</h3>
-              <p class="mini-sub">Orchestrate training and retraining with Step Functions and EventBridge.</p>
+              <h3 class="mini-title">Text Understanding with NLP</h3>
+              <p class="mini-sub">Turn text into features with TF-IDF and embeddings, and extract entities with SpaCy NER.</p>
             </div>
           </div>
           <div class="mini-card is-detailed">
             <span class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
             <div>
-              <h3 class="mini-title">Model Monitoring &amp; Drift Detection</h3>
-              <p class="mini-sub">Catch data drift and performance drops early with monitoring and CloudWatch alerts.</p>
+              <h3 class="mini-title">GenAI Apps with RAG</h3>
+              <p class="mini-sub">Build LangChain apps that answer from your own data with RAG on FAISS and ChromaDB.</p>
             </div>
           </div>
           <div class="mini-card is-detailed">
             <span class="mini-icon"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg></span>
             <div>
-              <h3 class="mini-title">Governed, Auditable ML</h3>
-              <p class="mini-sub">Version models and data, manage approvals and keep ML operations auditable.</p>
+              <h3 class="mini-title">AI Agents &amp; Automation</h3>
+              <p class="mini-sub">Automate AI workflows with n8n and independent AI agents, and deploy an MCP server.</p>
             </div>
           </div>
         </div>
@@ -8199,7 +7620,7 @@
         <div class="section-header">
           <h2 class="section-title" id="faqTitle">Course FAQs</h2>
           <p class="section-subtitle" id="faqSub">
-            Everything you need to know about the Data Science with ML &amp; MLOps programme, certification, placements and how we handle your data.
+            Everything you need to know about the Data Science with GenAI programme, certification, placements and how we handle your data.
           </p>
         </div>
 
@@ -8215,24 +7636,24 @@
         <div class="faqs-accordion" id="faqPanel" role="tabpanel">
           <div class="faq-item active">
             <button class="faq-question" onclick="toggleFaq(this)">
-              <span>Q1. Why take a Data Science with ML &amp; MLOps course?</span>
+              <span>Q1. Why take a Data Science with GenAI course?</span>
               <span class="faq-toggle-icon"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span>
             </button>
-            <div class="faq-answer"><p>Companies need people who can build machine learning models and also run them reliably in production. This course prepares you for Data Scientist, ML Engineer and MLOps Engineer roles by combining data skills, machine learning and MLOps on AWS in one programme.</p></div>
+            <div class="faq-answer"><p>Companies need people who can work with data, build machine learning models and apply generative AI. This course prepares you for data science, machine learning and GenAI roles by combining SQL, Python, big data, cloud data engineering, machine learning, NLP and generative AI in one programme.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question" onclick="toggleFaq(this)">
               <span>Q2. What will I learn during the training?</span>
               <span class="faq-toggle-icon"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span>
             </button>
-            <div class="faq-answer"><p>SQL, Python, NumPy, Pandas, PySpark, AWS (S3, IAM, Lambda, Glue, CloudWatch, EventBridge, Step Functions), Snowflake, Scikit-learn machine learning (regression, decision trees, classification, clustering, feature engineering, pipelines) and MLOps with Amazon SageMaker training, pipelines, Model Registry and monitoring.</p></div>
+            <div class="faq-answer"><p>SQL, Python, NumPy, Pandas, Matplotlib and Seaborn, PySpark, AWS (IAM, S3, Lambda, CloudWatch, EventBridge, Glue, Redshift, Step Functions, SageMaker), Snowflake, machine learning (regression, decision trees and random forests, K-Means and DBSCAN, PCA, hyperparameter tuning and pipelines), NLP (text preprocessing, TF-IDF, embeddings, SpaCy NER, BERT) and generative AI (LangChain, RAG with FAISS and ChromaDB, LLaMA3, n8n, AI agents and MCP server deployment).</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question" onclick="toggleFaq(this)">
               <span>Q3. How long is the course?</span>
               <span class="faq-toggle-icon"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span>
             </button>
-            <div class="faq-answer"><p>The curriculum runs for 33 days, ending with an end-to-end MLOps project and a capstone project. Talk to our counsellor about batch timings.</p></div>
+            <div class="faq-answer"><p>The curriculum runs day-wise from DAY 1 to DAY 32 in 8 modules, ending with a capstone project that integrates data engineering, machine learning and GenAI. Talk to our counsellor about batch timings.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question" onclick="toggleFaq(this)">
@@ -8243,10 +7664,10 @@
           </div>
           <div class="faq-item">
             <button class="faq-question" onclick="toggleFaq(this)">
-              <span>Q5. What is MLOps?</span>
+              <span>Q5. What GenAI topics are covered?</span>
               <span class="faq-toggle-icon"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span>
             </button>
-            <div class="faq-answer"><p>MLOps applies DevOps practices to machine learning: versioning data and models, automating training pipelines, deploying models, monitoring them for data drift and retraining them when needed. The course teaches this with Amazon SageMaker, Step Functions and CloudWatch.</p></div>
+            <div class="faq-answer"><p>The Generative AI &amp; Agentic Systems module (DAY 27–32) covers BERT and GPT concepts, evaluation and fine-tuning basics, LangChain with conversational memory, RAG on FAISS and ChromaDB with LLaMA3, n8n AI workflows and independent AI agents, fine-tuning techniques and MCP server deployment, ending with the capstone project.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question" onclick="toggleFaq(this)">
@@ -8272,7 +7693,7 @@
         </div>
 
         <div class="faqs-accordion" id="privacyPanel" role="tabpanel" hidden>
-          <div class="privacy-card" data-course="Data Science with ML &amp; MLOps Course in Chennai">
+          <div class="privacy-card" data-course="Data Science with GenAI Course in Chennai">
             <div class="privacy-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
             <div class="privacy-card-body">
               <div class="privacy-card-meta">
@@ -8280,7 +7701,7 @@
                 <span class="privacy-card-date">Updated 17 October 2026</span>
               </div>
               <h3 class="privacy-card-title">Privacy Policy &ndash; Greens Technologies</h3>
-              <p class="privacy-card-text">How Greens Technologies handles the personal data of Data Science with ML &amp; MLOps students: enquiries and admissions, classroom &amp; online training (Zoom/Teams), LMS access, fee payment security, placement assistance for data science, machine learning and MLOps roles, safeguards for students under 18, and your data privacy rights.</p>
+              <p class="privacy-card-text">How Greens Technologies handles the personal data of Data Science with GenAI students: enquiries and admissions, classroom &amp; online training (Zoom/Teams), LMS access, fee payment security, placement assistance for data science, machine learning and GenAI roles, safeguards for students under 18, and your data privacy rights.</p>
             </div>
             <div class="privacy-card-actions">
               <button type="button" class="privacy-btn" aria-expanded="false" aria-controls="privacyFull" onclick="togglePrivacyPolicy(this)">
@@ -8672,7 +8093,7 @@
     <section class="final-cta-section">
       <div class="container">
         <div class="final-cta-content">
-          <h2 class="final-cta-title">Your Dream Job in Data Science with ML &amp; MLOps Starts with the Right Training.</h2>
+          <h2 class="final-cta-title">Your Dream Job in Data Science with GenAI Starts with the Right Training.</h2>
           <p class="final-cta-text">
             Get the skills, practical experience and interview preparation you need to pursue better job opportunities. Start your training with Greens Technologies and benefit from dedicated placement assistance along the way.
           </p>
@@ -8719,7 +8140,7 @@
             <h4 style="margin: 0; font-size: 1.2rem;">Greens Technologies</h4>
           </div>
           <p class="footer-about-blurb">
-            India’s leading IT training institution providing high-demand training in Data Science, Machine Learning, MLOps, Data Engineering, Artificial Intelligence and Cloud Technologies with dedicated placement support.</p>
+            India’s leading IT training institution providing high-demand training in Data Science, Machine Learning, Generative AI, Data Engineering, Artificial Intelligence and Cloud Technologies with dedicated placement support.</p>
           <ul class="footer-contact-list">
             <li class="footer-contact-item">
               <span>Hotline:</span>
@@ -8776,7 +8197,7 @@
       <div class="footer-bottom-bar">
         <div>
           <p style="color: var(--brand-lime); font-weight: 600; margin-bottom: 4px;">
-            Data Science with Machine Learning &amp; MLOps Course in Chennai with Real Projects and Placement Support.
+            Data Science with GenAI Course in Chennai with Real Projects and Placement Support.
           </p>
           <p>&copy; 2026 Greens Technologies. All Rights Reserved.</p>
         </div>
@@ -8807,7 +8228,7 @@
        FLOATING CALL / WHATSAPP / CHAT
        ============================================================ -->
   <div class="float-actions">
-    <a href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies,%20I%20would%20like%20to%20know%20more%20about%20the%20Data%20Science%20with%20ML%20%26%20MLOps%20Course%20in%20Chennai." class="float-btn float-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp us">
+    <a href="https://wa.me/918939915577?text=Hi%20Greens%20Technologies,%20I%20would%20like%20to%20know%20more%20about%20the%20Data%20Science%20with%20GenAI%20Course%20in%20Chennai." class="float-btn float-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp us">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
     <button type="button" class="float-btn float-chat" id="chatToggle" onclick="toggleChat()" aria-label="Open chat assistant" aria-controls="chatPanel" aria-expanded="false" title="Chat with us">
@@ -8821,7 +8242,7 @@
       <span class="chat-avatar"><svg class="ico" aria-hidden="true"><use href="#i-message"/></svg></span>
       <div class="chat-head-text">
         <strong>Greens Course Assistant</strong>
-        <span>Data Science with ML &amp; MLOps Course in Chennai</span>
+        <span>Data Science with GenAI Course in Chennai</span>
       </div>
       <button type="button" class="chat-close" onclick="toggleChat(false)" aria-label="Close chat"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
@@ -8840,7 +8261,7 @@
       <button class="modal-close-btn" onclick="closeLeadModal()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
       <h3 class="modal-title" id="modalTitleText">Book a Free Demo Class</h3>
       <p class="modal-subtitle" id="modalSubtitleText">
-        Connect with our senior Data Science with ML &amp; MLOps counsellor and reserve your seat.
+        Connect with our senior Data Science with GenAI counsellor and reserve your seat.
       </p>
 
       <form class="modal-form" onsubmit="handleModalSubmit(event)">
@@ -9002,7 +8423,7 @@
     // Chat assistant: canned answers from this page; typed questions are emailed to an advisor
     const CHAT_TOPICS = {
       'Upcoming batches': 'New batches start every Monday and Friday. Weekday and weekend batches are available, in classroom or online live. <a href="#batches" onclick="toggleChat(false)">See batch timings</a>',
-      'Course curriculum': 'The course runs for 33 days in 6 phases: SQL foundations, Python with NumPy and Pandas, big data and cloud data engineering (PySpark, AWS, Snowflake), machine learning engineering, MLOps on AWS with SageMaker, and an end-to-end MLOps project plus capstone. <a href="#curriculum" onclick="toggleChat(false)">View the curriculum</a>',
+      'Course curriculum': 'The course runs day-wise from DAY 1 to DAY 32 in 8 modules: SQL foundations, Python programming, Pandas for data manipulation, big data with PySpark, cloud data engineering on AWS and Snowflake, machine learning engineering, natural language processing, and generative AI and agentic systems, ending with a capstone project. <a href="#curriculum" onclick="toggleChat(false)">View the curriculum</a>',
       'Placement support': 'Our placement cell helps with resume preparation, mock interviews and interview coordination, through 500+ hiring partners. <a href="#placements" onclick="toggleChat(false)">See placement details</a>',
       'Course fees': 'Fees depend on the level and batch you choose. Share your details and an advisor will send you the current fees and offers. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Course Fee Details\')">Get fee details</a>',
       'Book a free demo': 'Great! Fill in your name, mobile number and email and we will confirm your free demo class. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Book a Free Demo Class\')">Book free demo</a>'
@@ -9046,7 +8467,7 @@
       btn.classList.add('opened');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && !document.getElementById('chatBody').children.length) {
-        addChatMsg('Hi! I am the Greens course assistant. What would you like to know about the Data Science with ML &amp; MLOps course?', 'bot');
+        addChatMsg('Hi! I am the Greens course assistant. What would you like to know about the Data Science with GenAI course?', 'bot');
         addChatOptions();
       }
       if (open) {
@@ -9197,6 +8618,23 @@
         .catch(() => window.open(url, '_blank', 'noopener'));
     }
 
+    // Every download asks for the visitor's details first; the file downloads as soon as the form is submitted
+    function directDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const label = link.textContent.replace(/\s+/g, ' ').replace(' (PDF)', '').trim();
+      requestDownload(label, () => downloadFile(link.href, link.getAttribute('download')));
+    }
+
+    // PDF popup: "Download PDF" closes the popup and asks for details before downloading
+    function downloadFromPdf(e) {
+      e.preventDefault();
+      const link = e.currentTarget, title = document.getElementById('pdfTitle').textContent;
+      const url = link.href, name = 'Greens-Technologies-' + title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      closePdf();
+      setTimeout(() => requestDownload('Download ' + title, () => downloadFile(url, name)), 260);
+    }
+
     function gateBrochureDownload(e) {
       e.preventDefault();
       const link = e.currentTarget;
@@ -9213,10 +8651,10 @@
 
       if (purpose) {
         title.textContent = purpose;
-        subtitle.textContent = "Please fill in your details. Our Data Science with ML &amp; MLOps coordinator will send your access links immediately.";
+        subtitle.textContent = "Please fill in your details. Our Data Science with GenAI coordinator will send your access links immediately.";
       } else {
         title.textContent = "Book a Free Demo Class";
-        subtitle.textContent = "Connect with our senior Data Science with ML &amp; MLOps counsellor and reserve your seat.";
+        subtitle.textContent = "Connect with our senior Data Science with GenAI counsellor and reserve your seat.";
       }
       modal.classList.add('active');
     }
@@ -9554,6 +8992,7 @@
       if (window.ResizeObserver) new ResizeObserver(set).observe(strip);
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     // Pay After Placement: gentle entrance when it scrolls into view
     (() => {
@@ -9569,6 +9008,103 @@
           .to(card.querySelectorAll('.pap-actions > *'), { opacity: 1, y: 0, duration: .4, stagger: .08, ease: 'power2.out' }, '-=.3');
       }), { threshold: .3 }).observe(card);
     })();
+  </script>
+  <!-- PDF popup (course content) -->
+  <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+    <div class="pdf-backdrop" onclick="closePdf()"></div>
+    <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="pdf-head">
+        <span class="pdf-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <div class="pdf-head-text">
+          <h3 class="pdf-head-title" id="pdfTitle">Course Content</h3>
+          <div class="pdf-head-sub" id="pdfSub">Greens Technologies</div>
+        </div>
+        <a class="pdf-open" id="pdfOpen" href="#" onclick="downloadFromPdf(event)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Download PDF</span></a>
+        <button type="button" class="pdf-close" id="pdfClose" onclick="closePdf()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pdf-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Course-content PDF popup (pages drawn with PDF.js so it works on phones too)
+    let pdfJsLoad = null, pdfToken = 0, pdfLastFocus = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      return pdfJsLoad || (pdfJsLoad = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); };
+        sc.onerror = () => { pdfJsLoad = null; rej(new Error('pdf.js')); };
+        document.head.appendChild(sc);
+      }));
+    }
+    async function renderPdf(url, body, token) {
+      await loadPdfJs();
+      const doc = await pdfjsLib.getDocument(url).promise;
+      if (token !== pdfToken) return;
+      body.innerHTML = '';
+      const width = Math.min(body.clientWidth - 16, 860);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (token !== pdfToken) return;
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height; c.style.width = width + 'px';
+        c.setAttribute('aria-label', `Page ${n} of ${doc.numPages}`);
+        body.appendChild(c);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+    function openPdf(btn) {
+      const modal = document.getElementById('pdfModal'), body = document.getElementById('pdfBody');
+      const url = btn.dataset.pdf, token = ++pdfToken;
+      pdfLastFocus = btn;
+      document.getElementById('pdfTitle').textContent = btn.dataset.pdfTitle;
+      document.getElementById('pdfSub').textContent = btn.dataset.pdfTrack + ' \u00b7 Greens Technologies';
+      document.getElementById('pdfOpen').href = url;
+      body.innerHTML = '<div class="pdf-status">Loading course content\u2026</div>';
+      body.scrollTop = 0;
+      modal.classList.remove('css-pop');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('pdf-lock');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduce) {
+        gsap.fromTo(modal.querySelector('.pdf-backdrop'), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' });
+        gsap.fromTo(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' });
+      } else if (!reduce) { void modal.offsetWidth; modal.classList.add('css-pop'); }
+      document.getElementById('pdfClose').focus({ preventScroll: true });
+      renderPdf(url, body, token).catch(() => {
+        if (token !== pdfToken) return;
+        body.innerHTML = `<iframe src="${url}" title="${btn.dataset.pdfTitle}"></iframe>`;
+      });
+    }
+    function closePdf() {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      pdfToken++;
+      const done = () => { modal.classList.remove('open', 'css-pop'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('pdfBody').innerHTML = ''; };
+      document.body.classList.remove('pdf-lock');
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(modal.querySelector('.pdf-backdrop'), { opacity: 0, duration: .2 });
+        gsap.to(modal.querySelector('.pdf-dialog'), { opacity: 0, scale: .94, y: 12, duration: .22, ease: 'power2.in', onComplete: done });
+      } else done();
+      if (pdfLastFocus) pdfLastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('pdfModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePdf(); }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   </script>
   <!-- form-validation: name = letters only, mobile = 10 digits, email = valid address, messages under each field -->
   <style>
