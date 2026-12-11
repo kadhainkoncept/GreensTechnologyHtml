@@ -454,6 +454,27 @@
       .top-pill-btn .ico {
         display: none;
       }
+
+      /* Smallest phones: keep the pills and phone number on one row */
+      .top-announcement .container {
+        padding-left: 8px;
+        padding-right: 8px;
+        gap: 4px;
+      }
+
+      .top-hire-actions {
+        gap: 4px;
+      }
+
+      .top-pill-btn,
+      .top-phone-chip {
+        font-size: 0.68rem;
+        padding: 3px 7px;
+      }
+
+      .top-phone-chip .ico {
+        display: none;
+      }
     }
 
     .top-centers-link {
@@ -3084,6 +3105,13 @@
         align-items: stretch;
         gap: 12px;
       }
+      /* Long labels wrap instead of pushing the page wider than the phone */
+      .curriculum-cta-box .btn {
+        white-space: normal;
+        text-align: center;
+        padding-left: 18px;
+        padding-right: 18px;
+      }
     }
 
     /* ============================================================
@@ -5579,6 +5607,24 @@
       .pdf-accordion .pdf-row .track-module-head > span:first-child { font-size: 0.98rem; }
     }
     .project-pdf, .project-pdf-list li { min-width: 0; }
+    /* Training highlights: 1-1 Training and Training in Tamil & English */
+    .top-promo { display: none; align-items: center; gap: 8px; }
+    .top-promo-chip, .nav-promo-chip { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; cursor: pointer; font-family: inherit; color: #fff; font-weight: 700; white-space: nowrap; }
+    .top-promo-chip { font-size: 0.78rem; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(190, 242, 100, 0.35); transition: var(--transition); }
+    .top-promo-chip:hover { border-color: var(--brand-lime); color: var(--brand-lime); }
+    .top-promo-chip .ico, .nav-promo-chip .ico { color: var(--brand-lime); }
+    .nav-promo { display: none; }
+    @media (min-width: 1024px) { .top-promo { display: inline-flex; } }
+    @media (max-width: 1023px) {
+      .nav-promo { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px; background: rgba(0, 0, 0, 0.22); border-top: 1px solid rgba(190, 242, 100, 0.18); }
+      .nav-promo-chip { font-size: 0.78rem; padding: 0; }
+      .nav-promo-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); flex-shrink: 0; }
+      html { scroll-padding-top: 120px; }
+    }
+    @media (max-width: 374px) {
+      .nav-promo { gap: 7px; padding: 6px 8px; }
+      .nav-promo-chip { font-size: 0.72rem; gap: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -5667,6 +5713,11 @@
           <svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>
           <span>We Are Hiring</span>
         </button>
+      </div>
+
+      <!-- Centre: training highlights (desktop) -->
+      <div class="top-promo" aria-label="Training highlights">
+        <button type="button" class="top-promo-chip" onclick="openLeadModal('1-1 Training Enquiry')"><svg class="ico" aria-hidden="true"><use href="#i-user-check"/></svg><span>1-1 Training</span></button><button type="button" class="top-promo-chip" onclick="openLeadModal('Training in Tamil &amp; English Enquiry')"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span>Training in Tamil &amp; English</span></button>
       </div>
 
       <!-- Right: Contact Helpline & Centers -->
@@ -5878,6 +5929,11 @@
           <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
       </div>
+    </div>
+
+    <!-- Training highlights strip: stays visible with the sticky header on mobile and tablet -->
+    <div class="nav-promo" aria-label="Training highlights">
+      <button type="button" class="nav-promo-chip" onclick="openLeadModal('1-1 Training Enquiry')"><svg class="ico" aria-hidden="true"><use href="#i-user-check"/></svg><span>1-1 Training</span></button><span class="nav-promo-dot" aria-hidden="true"></span><button type="button" class="nav-promo-chip" onclick="openLeadModal('Training in Tamil &amp; English Enquiry')"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span>Training in Tamil &amp; English</span></button>
     </div>
 
     <!-- Mobile Navigation Drawer Overlay -->
