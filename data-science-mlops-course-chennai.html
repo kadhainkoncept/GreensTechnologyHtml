@@ -6344,7 +6344,6 @@
               </ul>
               <input type="text" class="modal-input" placeholder="Full Name *" aria-label="Full Name" required />
               <input type="tel" class="modal-input" placeholder="Mobile Number (WhatsApp) *" aria-label="Mobile Number" required />
-              <input type="email" class="modal-input" placeholder="Email Address *" aria-label="Email Address" required />
               <button type="submit" class="btn btn-accent hero-form-btn">Book Free Counselling</button>
             </form>
           </div>
@@ -8295,7 +8294,6 @@
       <form class="modal-form" onsubmit="handleModalSubmit(event)">
         <input type="text" class="modal-input" placeholder="Full Name *" required />
         <input type="tel" class="modal-input" placeholder="Mobile Number (WhatsApp) *" required />
-        <input type="email" class="modal-input" placeholder="Email Address *" required />
 
         <button type="submit" class="btn btn-accent" id="modalSubmitBtn" style="width:100%; margin-top:6px;">
           Confirm Request
@@ -8454,7 +8452,7 @@
       'Course curriculum': 'The course runs day-wise from DAY 1 to DAY 32 in 8 modules: SQL foundations, Python programming, Pandas for data manipulation, big data with PySpark, cloud data engineering on AWS and Snowflake, machine learning engineering, natural language processing, and generative AI and agentic systems, ending with a capstone project. <a href="#curriculum" onclick="toggleChat(false)">View the curriculum</a>',
       'Placement support': 'Our placement cell helps with resume preparation, mock interviews and interview coordination, through 500+ hiring partners. <a href="#placements" onclick="toggleChat(false)">See placement details</a>',
       'Course fees': 'Fees depend on the level and batch you choose. Share your details and an advisor will send you the current fees and offers. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Course Fee Details\')">Get fee details</a>',
-      'Book a free demo': 'Great! Fill in your name, mobile number and email and we will confirm your free demo class. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Book a Free Demo Class\')">Book free demo</a>'
+      'Book a free demo': 'Great! Fill in your name and mobile number and we will confirm your free demo class. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Book a Free Demo Class\')">Book free demo</a>'
     };
 
     function addChatMsg(html, who) {
@@ -8774,7 +8772,7 @@
         deliver();
         showThanks(formName(e.target), 'Your download has started. Our counsellor will also reach out to help you with the next steps.');
       } else if (inModal && /^Download/.test(purpose)) {
-        showThanks(formName(e.target), 'We have received your request and will share the PDF with you on WhatsApp and email shortly.');
+        showThanks(formName(e.target), 'We have received your request and will share the PDF with you on WhatsApp shortly.');
       } else {
         showThanks(formName(e.target), 'Your request has been received. Our counsellor will call you within 15 minutes.');
       }

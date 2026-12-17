@@ -6371,7 +6371,6 @@
               </ul>
               <input type="text" class="modal-input" placeholder="Full Name *" aria-label="Full Name" required />
               <input type="tel" class="modal-input" placeholder="Mobile Number (WhatsApp) *" aria-label="Mobile Number" required />
-              <input type="email" class="modal-input" placeholder="Email Address *" aria-label="Email Address" required />
               <button type="submit" class="btn btn-accent hero-form-btn">Book a Free Demo Class</button>
               <a class="hero-form-call" href="tel:+918939915560"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call 89399 15560</a>
               <p class="hero-form-trust">Since 2008 | 5,00,000+ careers launched | Branches across Chennai, Bengaluru, Coimbatore, Salem and Trichy</p>
@@ -8237,7 +8236,6 @@
       <form class="modal-form" onsubmit="handleModalSubmit(event)">
         <input type="text" class="modal-input" placeholder="Full Name *" required />
         <input type="tel" class="modal-input" placeholder="Mobile Number (WhatsApp) *" required />
-        <input type="email" class="modal-input" placeholder="Email Address *" required />
 
         <button type="submit" class="btn btn-accent" id="modalSubmitBtn" style="width:100%; margin-top:6px;">
           Confirm Request
@@ -8399,7 +8397,7 @@
       'Course curriculum': 'The Python course has two parts: Basic Python Programming (9 modules, from setup and data types to OOP, file handling, scripting and a File Automation System project) and Advanced Python (22 modules: NumPy, Pandas, data cleaning, Matplotlib and Seaborn with a Sales Data Analysis capstone, then web development with Flask and Django). <a href="#curriculum" onclick="toggleChat(false)">View the curriculum</a>',
       'Placement support': 'Our placement cell helps with resume preparation, mock interviews and interview coordination, through 500+ hiring partners. <a href="#placements" onclick="toggleChat(false)">See placement details</a>',
       'Course fees': 'Fees depend on the level and batch you choose. Share your details and an advisor will send you the current fees and offers. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Course Fee Details\')">Get fee details</a>',
-      'Book a free demo': 'Great! Fill in your name, mobile number and email and we will confirm your free demo class. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Book a Free Demo Class\')">Book free demo</a>'
+      'Book a free demo': 'Great! Fill in your name and mobile number and we will confirm your free demo class. <a href="javascript:void(0)" onclick="toggleChat(false); openLeadModal(\'Book a Free Demo Class\')">Book free demo</a>'
     };
 
     function addChatMsg(html, who) {
@@ -8719,7 +8717,7 @@
         deliver();
         showThanks(formName(e.target), 'Your download has started. Our counsellor will also reach out to help you with the next steps.');
       } else if (inModal && /^Download/.test(purpose)) {
-        showThanks(formName(e.target), 'We have received your request and will share the PDF with you on WhatsApp and email shortly.');
+        showThanks(formName(e.target), 'We have received your request and will share the PDF with you on WhatsApp shortly.');
       } else {
         showThanks(formName(e.target), 'Your request has been received. Our counsellor will call you within 15 minutes.');
       }
